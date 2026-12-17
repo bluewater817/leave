@@ -323,13 +323,22 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #sheet .sbox{padding:16px 14px 20px}#sheet .sh1{font-size:18px}#sheetS{max-height:25vh}#sheet .muted{font-size:14px;margin-bottom:4px!important}#sheet input{padding:10px 12px}#sheet .sbtn{margin-top:8px}
 #lineBtn{font-size:19px}
 .tabs button{font-size:16px;padding:12px 16px}
-}</style>
+}
+.spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.stale{opacity:.55;pointer-events:none}</style>
 </head>
 <body>
 <header><span id="title">線上劃假系統</span><button id="logout" class="hide">登出</button></header>
 <main>
   <!-- 登入 -->
-  <div id="login" class="card" style="max-width:520px;margin:20px auto">
+  <!-- 登入過的人打開時先看到這個（等後台回應），不再閃出登入說明 -->
+  <div id="splash" class="hide" style="text-align:center;padding:72px 16px 20px">
+    <img src="icon-192-v3.png" alt="" onerror="this.style.display='none'" style="width:84px;height:84px;border-radius:20px;box-shadow:0 4px 14px #0002">
+    <h2 id="splashT" style="margin:18px 0 6px">歡迎回來！</h2>
+    <p class="muted" style="margin:0">正在打開你的假表…</p>
+    <div class="spin"></div>
+  </div>
+  <div id="login" class="card hide" style="max-width:520px;margin:20px auto">
     <h3 style="margin-top:0">登入</h3>
     <p class="muted">使用你的 LINE 帳號登入，系統會自動辨識你是誰，不用輸入姓名。</p>
     <p class="muted"><b>已經通過核准的人：</b>直接按下面的綠色按鈕就好，不需要再申請。<br><b>第一次使用的人：</b>按下按鈕登入後，依畫面指示送出加入申請，等周副核准。</p>
@@ -369,7 +378,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
   <!-- 管理員頁 -->
   <div id="admin" class="hide">
     <div class="tabs" id="atabs">
-      <button data-t="mine" id="t-mine" class="hide">我的假表</button>
+      <button data-t="mine" id="t-mine" class="hide">← 返回我的假表</button>
       <button data-t="pending" class="on">待確認</button>
       <button data-t="month">假表總覽</button>
       <button data-t="flex">彈休安排</button>
@@ -381,7 +390,6 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 <button data-t="log">修改紀錄</button>
 <button data-t="settings">設定</button>
     </div>
-    <div id="a-mine" class="hide"></div>
     <div id="a-pending" class="card"></div>
     <div id="a-month" class="card hide"></div>
     <div id="a-flex" class="card hide"></div>
@@ -412,7 +420,8 @@ function call(fn){var a=[].slice.call(arguments,1);
   return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(new Error((e&&e.message||String(e)).replace(/^Error:\s*/,'')))})[fn].apply(null,a)})}
 function toast(t){var e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},2600)}
 function show(id){var sf=$('staff'),ad=$('admin');if(sf.parentNode!==ad.parentNode)ad.parentNode.insertBefore(sf,ad);
-  ['login','bind','staff','admin'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$('logout').classList.toggle('hide',id==='login')}
+  ['splash','login','bind','staff','admin'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$('logout').classList.toggle('hide',id==='login'||id==='splash');
+  if(id==='login')prepLogin()}
 function fillCodes(list){$('codes').innerHTML=(list||[]).map(function(c){return'<option value="'+esc(c)+'">'}).join('')}
 function cls(v){if(!v)return'';if(v==='休')return'off';if(v==='必休')return'must';if(v==='上課'||v==='上班')return'class';if(v==='待問')return'ask';if(v==='全')return'full';return'shift'}
 var TM0={'1a':'0630~0930','1':'0630~1200','12a':'0630~1500','12':'0630~1800','23':'1200~2230','2p13':'1330~2230','2b3':'1500~2230','3p4':'1600~2230','3p5':'1700~2230','3':'1800~2230'};
@@ -426,9 +435,14 @@ var WKN=['日','一','二','三','四','五','六'],WKM=['一','二','三','四'
 var APIN='',INIT=null,ADM=null,TOKEN=BOOT.token||'';
 
 /* ---------- 登入 ---------- */
-$('logout').onclick=function(){APIN='';TOKEN='';localStorage.removeItem('tk');show('login')};
+$('logout').onclick=function(){APIN='';TOKEN='';localStorage.removeItem('tk');localStorage.removeItem('sdc');show('login')};
+/* 只有真的要顯示登入畫面時，才準備「使用 LINE 登入」按鈕（登入過的人不用多等這一趟） */
+var LOGIN_READY=false;
+function prepLogin(){if(LOGIN_READY)return;LOGIN_READY=true;
 $('lineBtn').style.display='none';
-fetch(API_URL+'?api=boot').then(function(r){return r.json()}).then(function(j){if(j.loginUrl){$('lineBtn').href=j.loginUrl;$('lineBtn').style.display='inline-block'}if(j.msg&&!$('lmsg').textContent)$('lmsg').textContent=j.msg}).catch(function(){if(!$('lmsg').textContent)$('lmsg').textContent='連線失敗，請確認網路後重新整理'});
+fetch(API_URL+'?api=boot').then(function(r){return r.json()}).then(function(j){if(j.loginUrl){$('lineBtn').href=j.loginUrl;$('lineBtn').style.display='inline-block'}if(j.msg&&!$('lmsg').textContent)$('lmsg').textContent=j.msg}).catch(function(){if(!$('lmsg').textContent)$('lmsg').textContent='連線失敗，請確認網路後重新整理'});}
+/* 從登入憑證讀出 LINE 暱稱（歡迎畫面用） */
+function tokenNick(t){try{var p=String(t).split('.')[0].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';var b=atob(p),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);var n=JSON.parse(new TextDecoder().decode(u)).n||'';return /^\?+$/.test(n)?'':n}catch(e){return''}}
 $('lmsg').textContent=BOOT.msg||'';
 if(TOKEN)localStorage.setItem('tk',JSON.stringify({t:TOKEN,at:Date.now()}));
 else{try{var sv=JSON.parse(localStorage.getItem('tk')||'null');if(sv&&sv.t)TOKEN=sv.t}catch(e){}}   // 登入一直有效，直到按「登出」或被解除綁定（後台會擋）
@@ -463,18 +477,31 @@ var VIEWYM=null;
 function gms(){return call('getMySchedule',TOKEN,VIEWYM)}
 function navBind(d){var a=$('vprev'),b=$('vnext');if(a)a.onclick=function(){VIEWYM=d.navPrev;enterStaff()};if(b)b.onclick=function(){VIEWYM=d.navNext;enterStaff()}}
 function enterStaff(){
-  return gms().then(function(d){renderStaff(d);show('staff')}).catch(function(e){
+  var def=VIEWYM===null;   // 打開時的預設月份才記起來，下次先秒開
+  return gms().then(function(d){
+    renderStaff(d);show('staff');$('schedCard').classList.remove('stale');
+    if(def)try{localStorage.setItem('sdc',JSON.stringify({t:TOKEN,d:d}))}catch(e){}
+  }).catch(function(e){
+    $('schedCard').classList.remove('stale');localStorage.removeItem('sdc');
     if(e.message==='NOT_BOUND'){showBind()}
     else{localStorage.removeItem('tk');TOKEN='';$('lmsg').textContent=e.message;show('login')}
   });
 }
-if(TOKEN){localStorage.removeItem('lgSt');enterStaff()}else claimPending();
+if(TOKEN){
+  localStorage.removeItem('lgSt');
+  var nk=tokenNick(TOKEN);$('splashT').textContent=(nk?nk+'，':'')+'歡迎回來！';
+  /* 先用上次的假表秒開（淡淡的、不能按），後台的新資料到了再換上 */
+  var sdc=null;try{sdc=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}
+  if(sdc&&sdc.t===TOKEN&&sdc.d){try{renderStaff(sdc.d);VIEWYM=null;show('staff');$('schedCard').classList.add('stale')}catch(e){show('splash')}}
+  else show('splash');
+  enterStaff();
+}else{show('login');claimPending()}
 $('brefresh').onclick=enterStaff;
 function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.name)toast('你好，'+d.name);
       $('t-mine').classList.toggle('hide',pin.indexOf('line:')!==0);
       document.body.classList.toggle('viewer',!!d.noApprove);
       if(d.noApprove&&!$('vwBn')){var bn=document.createElement('div');bn.id='vwBn';bn.className='banner warn';bn.textContent='你的帳號不負責審批：「待確認」的核准／駁回按鈕已隱藏，其他功能都能使用。';$('admin').insertBefore(bn,$('admin').firstChild)}
-      loadPending()}
+      document.querySelector('#atabs [data-t="pending"]').click()}   // 每次進管理頁都從「待確認」開始
 $('toAdmin').onclick=function(){call('adminLogin','line:'+TOKEN).then(function(d){adminEnter(d,'line:'+TOKEN)}).catch(function(e){alert(e.message)})};
 
 /* ---------- 員工（只顯示自己的假） ---------- */
@@ -1261,9 +1288,10 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
 
 /* ---------- 管理員 ---------- */
 [].forEach.call($('atabs').children,function(b){b.onclick=function(){
+  if(b.dataset.t==='mine'){backToStaff();return}   // 「← 返回我的假表」：離開管理頁，回到員工畫面（上面有「進入管理頁」）
   [].forEach.call($('atabs').children,function(x){x.classList.toggle('on',x===b)});
-  ['mine','pending','month','flex','people','term','qr','itin','hours','log','settings'].forEach(function(t){$('a-'+t).classList.toggle('hide',t!==b.dataset.t)});
-  ({mine:loadMine,pending:loadPending,month:loadMonth,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[b.dataset.t]();
+  ['pending','month','flex','people','term','qr','itin','hours','log','settings'].forEach(function(t){$('a-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  ({pending:loadPending,month:loadMonth,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[b.dataset.t]();
 }});
 function willBtns(n,r){
   var b=function(v,t,c){return'<button class="'+(c||'g')+'" style="font-size:12px" data-w="'+esc(n)+'" data-will="'+v+'">'+t+'</button>'};
@@ -1295,10 +1323,9 @@ function loadTerm(){
     [].forEach.call($('a-term').querySelectorAll('[data-rm]'),function(b){b.onclick=function(){b.disabled=true;call('adminRemindTerm',APIN,b.dataset.rm).then(function(){toast('已提醒 '+b.dataset.rm)}).catch(err).then(function(){b.disabled=false})}});
   }).catch(err);
 }
-/* 管理頁裡直接顯示「我的假表」（LINE 登入的管理員）：把員工頁搬進這個分頁 */
-function loadMine(){
-  var sf=$('staff');$('a-mine').appendChild(sf);sf.classList.remove('hide');sf.style.margin='0';
-  gms().then(function(d){renderStaff(d);$('toAdminBar').classList.add('hide')}).catch(err);
+/* 管理員按「← 返回我的假表」：回到自己的員工畫面（重新讀一次，上面會有「進入管理頁」可以再回來） */
+function backToStaff(){
+  $('staff').style.margin='';window.scrollTo(0,0);enterStaff();
 }
 function err(e){alert(e.message)}
 
