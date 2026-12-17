@@ -1757,7 +1757,8 @@ function drawPeople(){
         '<div class="prow" style="background:#f4f6fb"><b>整個部門統一顏色</b><span class="sw"><label>底色<input type="color" data-dbg="'+esc(D)+'" value="'+dcv[0]+'"></label><label>字色<input type="color" data-dfg="'+esc(D)+'" value="'+dcv[1]+'"></label><button class="p" data-dall="'+esc(D)+'">套用給全部 '+ps.length+' 人</button></span><span class="muted">新人加入或換部門時，會自動用這個部門最多人用的顏色</span></div>';
       ps.forEach(function(s,i){
         byName[s.name]=s;var N=esc(s.name),open=!!PO[s.name];
-        var sched=(s.months?esc(s.months)+' 月':'全年')+((s.pfrom||s.pto)?'｜專屬開放 '+(s.pfrom||1)+'～'+(s.pto||31)+' 日':'');
+        var seas=s.type==='寒暑假工讀',pfx=(s.pfrom||s.pto)?'｜專屬開放 '+(s.pfrom||1)+'～'+(s.pto||31)+' 日':'';
+        var sched=(seas?'依寒暑假日期'+(s.months?'（<span style="color:#c0392b">還有舊的 '+esc(s.months)+' 月</span>）':''):s.months?esc(s.months)+' 月':'全年')+pfx;   // 寒暑假工讀：照他回報的寒暑假日期排，不用排班月份
         var meta=[sched,s.bound?'LINE ✓':'<b>LINE 未綁定</b>',s.longLeave?'<b style="color:#7c3aed">長期休假中</b>':s.active?(s.submitted?'本月已填':'<b>本月未填</b>'):'本月無排班'];
         if(s.dept==='大主管'||s.admMain)meta.push(s.admMain?'主管理員':'管理頁 '+(s.admOn?'開':'關'));
         if(s.flexDept)meta.push('彈休 '+(s.flexOn?'開':'關'));
@@ -1772,7 +1773,8 @@ function drawPeople(){
             line('姓名','<input class="pin" data-rnv="'+N+'" value="'+N+'"><button class="g" data-rn="'+N+'">改名</button><small>所有月份假表會一起改</small>')+
             line('長期休假中','<input type="checkbox" class="gsw" data-llsw="'+N+'"'+(s.longLeave?' checked':'')+'><small>'+(s.longLeave?'<b style="color:#7c3aed">開啟中</b>：':'')+'開啟後到你關掉前，這個人都不用劃假（劃假月份的假表不會有他）、也不會收到任何 LINE 通知</small>')+
             line('部門','<select data-dept="'+N+'">'+ADM.depts.map(function(a){return'<option'+(a===s.dept?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select><span class="lb" style="min-width:0;margin-left:10px">順序</span><button class="g" data-up="'+N+'"'+(i===0?' disabled':'')+'>▲ 上移</button><button class="g" data-dn="'+N+'"'+(i===ps.length-1?' disabled':'')+'>▼ 下移</button>')+
-            line('排班月份','<b>'+sched+'</b><button class="g" data-sc="'+N+'">修改</button><small>工讀生才需要設；也可以設這個人專屬的開放填寫日</small>')+
+            (seas?line('排班月份','<b>'+sched+'</b><button class="g" data-sc="'+N+'">設定專屬開放日</button><small>寒暑假工讀不用設排班月份：系統照他回報的寒暑假日期排（假期外自動填「上課」）。這裡只能設他專屬的開放填寫日</small>')
+              :line('排班月份','<b>'+sched+'</b><button class="g" data-sc="'+N+'">修改</button><small>工讀生才需要設；也可以設這個人專屬的開放填寫日</small>'))+
             (s.eligible?line('身分','<select data-type="'+N+'"><option'+(s.type==='學生'?' selected':'')+'>學生</option><option'+(s.type==='寒暑假工讀'?' selected':'')+'>寒暑假工讀</option><option'+(s.type==='在職'?' selected':'')+'>在職</option><option'+(s.type==='無'?' selected':'')+'>無</option></select>'):''))+
           sec('假表上的顏色',line('','<span>底色</span><input type="color" data-bg="'+N+'" value="'+(s.bg||'#ffffff')+'"><span>字色</span><input type="color" data-fg="'+N+'" value="'+(s.fg||'#000000')+'"><button class="g" data-nobg="'+N+'">無底色</button><select data-cp="'+N+'" title="把這個人的顏色改成和某人一樣">'+cpOpts+'</select><span style="margin-left:6px">預覽 '+nameChip(s.name,s.bg,s.fg,true)+'</span>'))+
           sec('每週固定班',(function(){var fd=s.fixedDays||['','','','','','',''],cs=['上班','上課','待問'].concat((ADM.codes||[]).filter(function(c){return['上班','上課','待問','全'].indexOf(c)<0}));
@@ -1837,8 +1839,9 @@ function drawPeople(){
     q('select[data-type]').forEach(function(s){s.onchange=function(){pSet(s.dataset.type,'type',s.value)}});
     q('[data-sc]').forEach(function(b){b.onclick=function(){
       var s=byName[b.dataset.sc];
-      var m=prompt('「'+s.name+'」的排班月份\n例：1,2,7,8 或 1-2,7-8（留空＝全年）',s.months||'');if(m===null)return;
-      var f=prompt('專屬開放起日（1～31，留空＝跟全域設定）',s.pfrom||'');if(f===null)return;
+      var seas=s.type==='寒暑假工讀';   // 寒暑假工讀：不問排班月份（存的時候順便清掉舊的，免得把寒暑假的日子擋掉）
+      var m=seas?'':prompt('「'+s.name+'」的排班月份\n例：1,2,7,8 或 1-2,7-8（留空＝全年）',s.months||'');if(m===null)return;
+      var f=prompt((seas?'「'+s.name+'」的':'')+'專屬開放起日（1～31，留空＝跟全域設定）',s.pfrom||'');if(f===null)return;
       var t=prompt('專屬開放迄日（1～31，留空＝跟全域設定）',s.pto||'');if(t===null)return;
       var st=pFind(s.name);if(st&&!PCH[s.name]){PCH[s.name]={};PSNAP[s.name]=JSON.parse(JSON.stringify(st))}   // 先記下原本的，按「取消」才能還原
       if(st){st.months=m.trim();st.pfrom=f.trim();st.pto=t.trim()}
