@@ -1826,7 +1826,7 @@ function drawPeople(){
         var meta=[sched,s.bound?'LINE ✓':'<b>LINE 未綁定</b>',s.longLeave?'<b style="color:#7c3aed">長期休假中</b>':s.active?(s.submitted?'本月已填':'<b>本月未填</b>'):'本月無排班'];
         if(s.dept==='大主管'||s.admMain)meta.push(s.admMain?'主管理員':'管理頁 '+(s.admOn?'開':'關'));
         if(s.flexDept)meta.push('彈休 '+(s.flexOn?'開':'關'));
-        if(s.eligible)meta.push(s.canAvail?(s.avail?'可上班時間 開':'<b>可上班時間未填</b>'):'可上班時間 不顯示');
+        if(s.eligible&&s.type!=='寒暑假工讀')meta.push(s.canAvail?(s.avail?'可上班時間 開':'<b>可上班時間未填</b>'):'可上班時間 不顯示');
         if(s.will)meta.push('寒暑假：'+(s.will==='要'?'回來上班':s.will==='不要'?'不回來':'等待回覆'));
         h+='<div class="psr'+(open?' open':'')+'" data-po="'+N+'"><span class="no">'+(i+1)+'</span><span class="nm">'+nameChip(s.name,s.bg,s.fg)+'</span><span class="prm">'+meta.map(function(x){return'<span>'+x+'</span>'}).join('')+'</span>'+
           '<span class="prd"><i class="'+(s.bound?'g':'')+'" title="LINE '+(s.bound?'已綁定':'未綁定')+'"></i><i class="'+(s.active?(s.submitted?'g':'o'):'')+'" title="本月'+(s.active?(s.submitted?'已填':'未填'):'無排班')+'"></i></span><span class="chev">'+(open?'▲':'▼')+'</span></div>';
@@ -1846,8 +1846,9 @@ function drawPeople(){
           sec('功能開關',
             (s.dept==='大主管'||s.admMain?(s.admMain?line('','<span class="ppill ok">主管理員</span><span class="lb" style="min-width:96px;margin-left:8px">管理頁</span><small>固定可以進管理頁</small>'):line('','<input type="checkbox" class="gsw" data-admsw="'+N+'"'+(s.admOn?' checked':'')+(ADM.main?'':' disabled')+'><span class="lb" style="min-width:96px">可進管理頁</span><small>'+(ADM.main?'打開後，他用 LINE 登入會多一顆「進入管理頁」按鈕':'只有周副可以修改')+'</small>')):'')+
             (s.flexDept?line('','<input type="checkbox" class="gsw" data-fxsw="'+N+'"'+(s.flexOn?' checked':'')+'><span class="lb" style="min-width:96px">彈性休假</span><small>打開才會出現在「彈休安排」和「設定 → 彈休設定」①～⑤ 的人員名單；關掉會從 ①～⑤ 全部拿掉</small>'):'')+
+            (s.type==='寒暑假工讀'?line('','<span class="ppill ok">寒暑假回報</span><small style="margin-left:8px">寒暑假工讀不用每週可上班時間：他自己在「寒暑假」分頁回報支援日期和每週時段，系統照那份排</small>'):   // 寒暑假工讀：沒有可上班時間開關
             line('','<input type="checkbox" class="gsw" data-avsw="'+N+'"'+(s.availFixed?(s.canAvail?' checked':'')+' data-avfix="1"':(s.eligible?' checked':''))+'><span class="lb" style="min-width:96px">可上班時間</span>'+(s.canAvail?'<button class="g avob'+(AVO[s.name]?' on':'')+'" data-avo="'+N+'">'+(AVO[s.name]?'收起':'查看／編輯')+'</button>':'')+'<small>'+avNote+'</small>')+
-            (s.canAvail&&AVO[s.name]?avEdBox(s):''))+
+            (s.canAvail&&AVO[s.name]?avEdBox(s):'')))+
           (ADM.main&&!s.admMain&&s.bound&&(s.dept==='大主管'||s.dept==='小主管')?sec('主管理員',line('','<button class="g" data-xfer="'+N+'">把主管理員交給 '+N+'</button><small>交付後由他審核、收員工申請通知；你會變成一般管理員（他可以再關掉）</small>')):'')+
           (s.will?sec('寒暑假意願',line('',willBtns(s.name,s.will))):'')+
           sec('LINE',line('',s.bound?'<span class="ppill ok">已綁定</span><button class="g" data-ub="'+N+'">解除綁定</button><small>解除後要重新申請加入</small>':'<span class="ppill">未綁定</span><small>請本人用 LINE 登入申請加入，再到「待確認」核准</small>'))+
