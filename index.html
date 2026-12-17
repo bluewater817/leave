@@ -251,6 +251,8 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 #sheet .sh1{margin-bottom:10px;font-size:16px}#sheet .sbtn{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
 /* 管理員：總表 */
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.gt th small.lu{color:#c2410c;font-weight:700}
+.bar.itbar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}.bar.itbar>:first-child{justify-self:end}.bar.itbar>:last-child{justify-self:start}   /* 預計行程月曆：月份永遠在正中間（第一個月左邊按鈕隱藏也不會歪） */
 .mon{font-size:18px;font-weight:700}
 .btn{border:1px solid #cdd4e6;background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
 .seg{display:inline-flex;border:1px solid #cdd4e6;border-radius:10px;overflow:hidden}
@@ -452,6 +454,7 @@ html{scrollbar-gutter:stable}
       <button data-t="mine" id="t-mine" class="hide">← 返回我的假表</button>
       <button data-t="pending" class="on">待確認</button>
       <button data-t="month">假表總覽</button>
+      <button data-t="cny" id="t-cny" class="hide">過年假表</button>
       <button data-t="flex">彈休安排</button>
       <button data-t="people">人員管理</button>
       <button data-t="term">學生學期</button>
@@ -463,6 +466,7 @@ html{scrollbar-gutter:stable}
     </div>
     <div id="a-pending" class="card"></div>
     <div id="a-month" class="card hide"></div>
+    <div id="a-cny" class="card hide"></div>
     <div id="a-flex" class="card hide"></div>
     <div id="fxpop" class="hide"></div>
     <div id="a-people" class="card hide"></div>
@@ -488,7 +492,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 /* 儲存鍵的狀態：按下去先呼叫 busy(this)，接著的那個請求會讓按鈕顯示「儲存中…」→「✓ 已儲存」（失敗就恢復原樣） */
 var BUSYB=null;function busy(b){BUSYB=b;return b}
 /* 自動「處理中」：記住剛點的按鈕或開關，接下來第一個「寫入」請求就讓它變灰並顯示處理中（只讀資料的請求不算，所以切分頁、切月份不受影響） */
-var RD_FNS=['getInit','getJoinState','getMySchedule','getMyAvail','getMyItin','getMyCny','getMyHours','adminLogin','adminStaff','adminPending','adminPendingAll','adminGetMonth','adminTerm','adminItin','adminLog','adminFlex','adminHours','adminGetSettings','adminGetCny','adminOpenStatus','adminGetFlexMsg','adminGetBonus','adminReqNotifyList','adminItinPending','adminGetExportTpl','adminJoins','adminCardFor','adminSchedPreview','adminAvailPending'];
+var RD_FNS=['adminCnyOverview','getInit','getJoinState','getMySchedule','getMyAvail','getMyItin','getMyCny','getMyHours','adminLogin','adminStaff','adminPending','adminPendingAll','adminGetMonth','adminTerm','adminItin','adminLog','adminFlex','adminHours','adminGetSettings','adminGetCny','adminOpenStatus','adminGetFlexMsg','adminGetBonus','adminReqNotifyList','adminItinPending','adminGetExportTpl','adminJoins','adminCardFor','adminSchedPreview','adminAvailPending'];
 var LASTB=null,LASTT=0;
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button,input[type=checkbox]');LASTB=(t&&!t.closest('#atabs,#stabs')&&!t.classList.contains('mnv'))?t:null;LASTT=Date.now()},true);   // 點的不是按鈕（格子、輸入框…）就清掉，免得打字存檔時把之前按過的按鈕變成「處理中」
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='checkbox')))LASTB=null},true);
@@ -601,6 +605,7 @@ if(TOKEN){
 }else{show('login');claimPending()}
 $('brefresh').onclick=function(){pfClear();enterStaff()};   /* 重新整理：不用預先讀好的，一定重讀 */
 function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.name)toast('你好，'+d.name);
+      $('t-cny').classList.toggle('hide',!d.cnyTab);   /* 過年假表分頁：有設定過年、還沒到過年最後一天所在的月份才顯示 */
       $('t-mine').classList.toggle('hide',pin.indexOf('line:')!==0);
       document.body.classList.toggle('viewer',!!d.noApprove);
       if(d.noApprove&&!$('vwBn')){var bn=document.createElement('div');bn.id='vwBn';bn.className='banner warn';bn.textContent='你的帳號不負責審批：「待確認」的核准／駁回按鈕已隱藏，其他功能都能使用。';$('admin').insertBefore(bn,$('admin').firstChild)}
@@ -611,16 +616,16 @@ function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.
 $('toAdmin').onclick=function(){
   var pin='line:'+TOKEN,c=null;try{c=JSON.parse(localStorage.getItem('admc')||'null')}catch(e){}
   var fresh=call('adminLogin',pin).then(function(d){try{localStorage.setItem('admc',JSON.stringify({t:TOKEN,d:d}))}catch(e){}return d});
-  if(c&&c.t===TOKEN&&c.d){adminEnter(c.d,pin);fresh.then(function(d){ADM=d;fillCodes(d.codes);document.body.classList.toggle('viewer',!!d.noApprove)}).catch(function(e){localStorage.removeItem('admc');alert(e.message);backToStaff()})}
+  if(c&&c.t===TOKEN&&c.d){adminEnter(c.d,pin);fresh.then(function(d){ADM=d;fillCodes(d.codes);$('t-cny').classList.toggle('hide',!d.cnyTab);document.body.classList.toggle('viewer',!!d.noApprove)}).catch(function(e){localStorage.removeItem('admc');alert(e.message);backToStaff()})}
   else fresh.then(function(d){adminEnter(d,pin)}).catch(function(e){alert(e.message)});
 };
 /* ---- 管理頁加速：記住每個分頁上次的畫面、背景預先載入 ---- */
-var ATABS=['pending','month','flex','people','term','qr','itin','hours','log','settings'],ALAST={},AOBS=false,ACAP=null;
+var ATABS=['pending','month','cny','flex','people','term','qr','itin','hours','log','settings'],ALAST={},AOBS=false,ACAP=null;
 var call0=call;call=function(){var p=call0.apply(this,arguments);if(ACAP)ACAP.push(p);return p};   // 記下分頁載入時發出的請求，全部回來才解鎖
 function aLoad(t,force){if(!force&&ALAST[t]&&Date.now()-ALAST[t]<20000)return;ALAST[t]=Date.now();
-  ACAP=[];try{({pending:loadPending,month:loadMonth,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[t]()}finally{var ps=ACAP;ACAP=null}
+  ACAP=[];try{({pending:loadPending,month:loadMonth,cny:loadCnyAdmin,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[t]()}finally{var ps=ACAP;ACAP=null}
   var p=$('a-'+t);Promise.all(ps.map(function(x){return x.catch(function(){})})).then(function(){setTimeout(function(){p.classList.remove('stale')},50)})}
-function prefetchTabs(){if($('admin').classList.contains('hide'))return;ATABS.forEach(function(t){if(t!=='pending')aLoad(t)})}
+function prefetchTabs(){if($('admin').classList.contains('hide'))return;ATABS.forEach(function(t){if(t!=='pending'&&!(t==='cny'&&$('t-cny').classList.contains('hide')))aLoad(t)})}
 function restorePanes(){
   ATABS.forEach(function(t){var p=$('a-'+t);if(p.firstChild&&!/^\s*(載入中|資料讀取中)/.test(p.textContent))return;
     try{var c=JSON.parse(localStorage.getItem('adc_'+t)||'null');if(c&&c.t===TOKEN&&c.h){p.innerHTML=c.h;p.classList.add('stale')}}catch(e){}});
@@ -803,7 +808,7 @@ function drawItin(){
     h+=it2Col(a.from,a.to,a.items,itRow);
   }else{ // 手機：單月＋當月說明
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
-    h+='<div class="bar"><span class="btn mnv" id="itPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="itNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
+    h+='<div class="bar itbar"><span class="btn mnv" id="itPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="itNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(a.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),a.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(function(x){return itRow(x)}).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }
@@ -1752,6 +1757,44 @@ function showTip(title,sub,warn){var e=$('svtip');if(!e){e=document.createElemen
   e.classList.toggle('warn',!!warn);e.classList.toggle('long',String(title).length>16);e.querySelector('b').textContent=title;var sp=e.querySelector('span');sp.textContent=sub||'';sp.style.display=sub?'':'none';
   e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(SVT);SVT=setTimeout(function(){e.classList.remove('on')},3000)}
 function saveTip(name,lbl,v){showTip('✓ 已儲存',name+'　'+lbl+' → '+(v||'（清空）'))}
+/* ---- 管理頁「過年假表」：人員 × 過年每一天（就是月假表上的格子，打字直接存；過年跨月也排在同一張表） ---- */
+var ACNY=null;
+function loadCnyAdmin(){ld('a-cny');call('adminCnyOverview',APIN).then(function(d){ACNY=d;drawCnyAdmin()}).catch(function(e){$('a-cny').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
+function cnyCellHtml(v,name,i,we){var mp=String(v).split(/\s*(?:[\/+或和&]|or|and)\s*/i).filter(Boolean);
+  return '<td class="'+(we?'we':'')+'">'+(mp.length>1?'<textarea class="ci shift'+(isOr(v)?' or':'')+'" data-j="'+(isOr(v)?'/':'+')+'" rows="'+mp.length+'" data-o="'+esc(v)+'" data-n="'+esc(name)+'" data-i="'+i+'">'+esc(mp.join('\n'))+'</textarea>':'<input class="ci '+cls(v)+'" autocomplete="off" value="'+esc(v)+'" data-o="'+esc(v)+'" data-n="'+esc(name)+'" data-i="'+i+'">')+'</td>'}
+function cellJoin(inp){var j=inp.value.indexOf('/')>=0?'/':inp.value.indexOf('+')>=0?'+':(inp.dataset.j||'+');inp.value=inp.value.split(/[\n\/+]/).map(function(s){return s.trim()}).filter(Boolean).join(j)}   /* 多個班：有「/」＝或、其他＝和（單一格打的也一樣，不會變成逗號） */
+function drawCnyAdmin(){var d=ACNY,el=$('a-cny');
+  if(!d||!d.configured){el.innerHTML='<div class="banner warn">還沒設定過年假表的日期，請到「設定」填好。</div>';return}
+  var md=function(s){var p=s.split('-');return +p[1]+'/'+(+p[2])},cross=d.days.some(function(x){return x.m!==d.days[0].m}),tot=0,filled=0,isWe=function(x){return x.wd==='六'||x.wd==='日'};
+  d.groups.forEach(function(g){g.rows.forEach(function(p){tot++;if(p.v.some(function(x){return String(x||'').trim()}))filled++})});
+  var h='<div class="bar" style="justify-content:space-between"><h3 style="margin:0">過年假表（'+md(d.from)+'～'+md(d.to)+'）</h3><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted">有填的 <b>'+filled+'</b> / '+tot+' 人</span><button class="p" id="cxls" style="width:auto">匯出 Excel</button></span></div>';
+  if(d.missing&&d.missing.length)h+='<div class="banner warn">'+esc(d.missing.join('、'))+'的假表還沒建立，那幾天先空著。</div>';
+  h+='<div class="muted" style="margin:0 0 6px;font-size:12.5px">格子就是月假表上的那一格：點一下直接打字，按 Enter 或離開格子就存好（跟假表總覽一樣）。進到 '+(+d.to.slice(5,7))+' 月，這個分頁會自動收起來。</div>';
+  h+='<div style="overflow:auto"><table class="gt"><thead><tr><th style="text-align:left;padding-left:10px;position:sticky;left:0;z-index:3;background:#fff">姓名</th><th class="t">休假天數</th>';
+  d.days.forEach(function(x){h+='<th class="'+(isWe(x)?'we ':'')+(x.hol?'hl':'')+'"'+(x.hol?' title="'+esc(x.hol)+'"':'')+'>'+(cross?x.m+'/':'')+x.d+'<small>'+x.wd+'</small>'+(x.lu?'<small class="lu">'+esc(x.lu)+'</small>':'')+'</th>'});
+  h+='<th class="ne">姓名</th></tr></thead><tbody>';
+  d.groups.forEach(function(g){var st=ADM.deptStyle[g.dept]||ADM.deptStyle['未分組']||['#eef2ff','#223'];
+    h+='<tr class="g" style="background:'+st[0]+';color:'+st[1]+'"><td style="background:'+st[0]+'"><b class="ghn">'+esc(g.dept)+'</b></td><td style="background:'+st[0]+'"></td>';
+    d.days.forEach(function(x){h+='<td class="gd'+(isWe(x)?' gw':'')+'" style="background:'+st[0]+'">'+(cross?x.m+'/':'')+x.d+'<small>'+(x.lu||x.wd)+'</small></td>'});
+    h+='<td style="background:'+st[0]+'"></td></tr>';
+    g.rows.forEach(function(p){var off=p.v.filter(function(x){return x==='休'||x==='必休'}).length;
+      h+='<tr><td class="n">'+nameChip(p.name,p.bg,p.fg)+'</td><td class="t">'+off+' 天</td>';
+      p.v.forEach(function(v,i){h+=cnyCellHtml(v,p.name,i,isWe(d.days[i]))});
+      h+='<td class="ne">'+nameChip(p.name,p.bg,p.fg)+'</td></tr>'})});
+  el.innerHTML=h+'</tbody></table></div>';
+  [].forEach.call(el.querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){cellJoin(inp);saveCnyCell(inp,inp.dataset.n,+inp.dataset.i)}});
+  $('cxls').onclick=function(){var b=$('cxls');b.disabled=true;b.textContent='匯出中…';
+    call('adminExportCny',APIN).then(function(r){b.disabled=false;b.textContent='匯出 Excel';
+      if(r.b64)dlB64(r.name,r.b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      fxConfirm('已匯出 Excel',r.name+(r.b64?'（已開始下載）':'（測試頁不會真的產生檔案）')+(r.url?'。也存了一份在你的 Google 雲端「'+esc(r.path||'劃假系統假表')+'」，手機下載不了可以從那裡開。':''),r.url?'開啟雲端檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出 Excel';err(e)})}}
+function saveCnyCell(inp,name,i){var x=ACNY.days[i],ym=x.ds.slice(0,4)+x.ds.slice(5,7);
+  call('adminSetCell',APIN,ym,name,x.d,inp.value).then(function(){
+    var p=null;ACNY.groups.forEach(function(g){g.rows.forEach(function(r){if(r.name===name)p=r})});if(p)p.v[i]=inp.value.trim();
+    inp.dataset.o=inp.value;if(inp.tagName==='INPUT')inp.className='ci '+cls(inp.value.trim());
+    var t=inp.closest('tr').querySelector('td.t');if(t&&p)t.textContent=p.v.filter(function(v){return v==='休'||v==='必休'}).length+' 天';
+    delete MCACHE[ym];ALAST.month=0;   /* 假表總覽那個月要重讀 */
+    saveTip(name,x.m+'/'+x.d+'（'+x.wd+'）'+(x.lu?' '+x.lu:''),inp.value.trim());
+  }).catch(function(e){inp.value=inp.dataset.o;err(e)})}
 function saveCell(inp,name,day){
   call('adminSetCell',APIN,MON.ym,name,day,inp.value).then(function(res){
     var r=MON.data.rows.filter(function(x){return x.name===name})[0];r.values[day-1]=inp.value.trim();if(res&&res.updated)r.updated=res.updated;
@@ -1797,7 +1840,7 @@ function toToday(w,ym,key){if(!w||!ym)return;var tb=w.querySelector('table');if(
   if(GTD[key]===sig){if(+w.dataset.want&&w.scrollLeft<+w.dataset.want-2)w.scrollLeft=+w.dataset.want;return}
   GTD[key]=sig;w.dataset.want=0;w.scrollLeft=0;if(th)w.scrollLeft=Math.max(0,th.getBoundingClientRect().left-ths[0].getBoundingClientRect().right);GSL[key]=w.scrollLeft}
 function gtoday(w){toToday(w,MON&&MON.ym,'month')}
-function bindTable(){gtopSync();[].forEach.call($('a-month').querySelectorAll('[data-cd]'),function(b){b.onclick=function(){MON.col[b.dataset.cd]=!MON.col[b.dataset.cd];drawMonth()}});[].forEach.call($('a-month').querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){if(inp.tagName==='TEXTAREA')var j=inp.value.indexOf('/')>=0?'/':inp.value.indexOf('+')>=0?'+':(inp.dataset.j||'+');inp.value=inp.value.split(/[\n\/+]/).map(function(x){return x.trim()}).filter(Boolean).join(j);saveCell(inp,inp.dataset.n,+inp.dataset.d)}})}
+function bindTable(){gtopSync();[].forEach.call($('a-month').querySelectorAll('[data-cd]'),function(b){b.onclick=function(){MON.col[b.dataset.cd]=!MON.col[b.dataset.cd];drawMonth()}});[].forEach.call($('a-month').querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){cellJoin(inp);saveCell(inp,inp.dataset.n,+inp.dataset.d)}})}
 function calHtml(){
   var d=MON.data,rows=filtered().filter(function(r){return!r.head});
   var sel=MON.sel||1;
@@ -2015,7 +2058,7 @@ function drawItinAdmin(){
   if(!AITW){ /* 手機：和員工的預計行程同一個樣子（單月＋當月說明） */
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
     h='<div class="bar"><h3 style="margin:0">預計行程</h3></div>'+ctl+'<div class="banner ok" style="margin-top:8px">'+intro+'</div>'+
-      '<div class="bar"><span class="btn mnv" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
+      '<div class="bar itbar"><span class="btn mnv" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(d.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),d.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(aiRow).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }else{ /* 電腦：和員工一樣，左月曆、右所有行程 */
