@@ -327,8 +327,13 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 }
 /* 員工畫面上方分頁：「管理頁」也放在同一列（框線樣式，和一般分頁分開） */
 #stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
+/* 上面的分頁固定 640 寬、置中：切到預計行程（寬版）也不會跟著變寬或移動；捲軸位置先留好，頁面長短變化時不會左右跳 */
+#stabs{max-width:640px;margin-left:auto;margin-right:auto}
+html{scrollbar-gutter:stable}
 .ldx{text-align:center;padding:30px 10px 34px}.ldx .ldv{margin:0 auto;width:clamp(230px,72vw,340px);aspect-ratio:560/287;background:url(loading-cat-v.webp) 0 0/1800% 200% no-repeat;animation:ldv 3739ms infinite step-end}@keyframes ldv{0%{background-position:0% 0%}13.373%{background-position:5.8824% 0%}15.592%{background-position:11.7647% 0%}17.812%{background-position:17.6471% 0%}20.032%{background-position:23.5294% 0%}22.252%{background-position:29.4118% 0%}24.472%{background-position:35.2941% 0%}26.692%{background-position:41.1765% 0%}28.911%{background-position:47.0588% 0%}31.131%{background-position:52.9412% 0%}33.351%{background-position:58.8235% 0%}35.571%{background-position:64.7059% 0%}37.791%{background-position:70.5882% 0%}40.011%{background-position:76.4706% 0%}42.231%{background-position:82.3529% 0%}44.45%{background-position:88.2353% 0%}46.67%{background-position:94.1176% 0%}48.89%{background-position:100% 0%}51.11%{background-position:0% 100%}53.33%{background-position:5.8824% 100%}55.55%{background-position:11.7647% 100%}57.769%{background-position:17.6471% 100%}59.989%{background-position:23.5294% 100%}62.209%{background-position:29.4118% 100%}64.429%{background-position:35.2941% 100%}66.649%{background-position:41.1765% 100%}68.869%{background-position:47.0588% 100%}71.089%{background-position:52.9412% 100%}73.308%{background-position:58.8235% 100%}75.528%{background-position:64.7059% 100%}77.748%{background-position:70.5882% 100%}79.968%{background-position:76.4706% 100%}82.188%{background-position:82.3529% 100%}84.408%{background-position:88.2353% 100%}86.627%{background-position:94.1176% 100%}100%{background-position:0% 0%}}.ldx .ldt{margin-top:10px;color:#64748b;font-size:16px;font-weight:600}.ldx .spin{margin-top:14px}@keyframes ldb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{pointer-events:none}.stale>*{opacity:.45}
+.aied{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;padding:10px 12px;background:#fff7e0;border:1.5px solid #f5c04a;border-radius:12px;font-size:14px}.aied.off{background:none;border:0;padding:2px 0}.aied b{color:#8a5a00}.aied button{width:auto;padding:8px 14px}.aied .ok{background:#16a34a;color:#fff;border:0;border-radius:8px;font-weight:700}.aied .muted{flex:1;min-width:200px;font-size:13px}
+.aibt{display:flex;flex-direction:column;gap:6px;flex:none}.aibt button{width:auto;padding:6px 12px;font-size:13px}
 .aimon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;padding:10px 12px;background:#f4f7ff;border:1px solid #dfe6fb;border-radius:12px;font-size:14px}.aimon>span:first-child{font-weight:700;color:#1d2433}.aimon input{width:4.5em;margin:0;text-align:center;padding:6px}.aimon button{width:auto;padding:7px 14px}.aimon .muted{font-size:13px}
 /* 舊畫面先顯示、背景在等新資料：超過 0.6 秒還沒好，就在畫面中間浮出貓咪翻桌曆 */
 .stale::before{content:'資料讀取中…';position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,86vw);padding:calc(clamp(230px,72vw,340px)*287/560 + 26px) 0 18px;background:#fff;border-radius:16px;box-shadow:0 6px 24px #0003;text-align:center;font-weight:600;color:#555;z-index:50;animation:ldin .2s .6s both}
@@ -671,7 +676,8 @@ function itRow(x){
   var mine=x.name===ITN.name;
   return'<div class="itrow"><div style="min-width:0"><div>'+itChip(x)+' <b>'+esc(x.text)+'</b>'+(x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+(x.pend?'<span class="ipd">等待周副確認</span>':'')+'</div><div class="muted" style="margin-top:2px">'+esc(fmtRS(x.s,x.e))+'</div>'+itNote(x,mine)+'</div>'+(mine?'<button class="r" data-d="'+esc(x.id)+'">'+(x.pend?'取消申請':'刪除')+'</button>':'')+'</div>';
 }
-function itWide(){return window.innerWidth>=1000} /* 電腦版：左邊月曆往下排、右邊列出所有預計行程 */
+function itWide(){return window.innerWidth>700}   /* 電腦（比手機寬）就用左右兩欄；員工和管理員同一個規則 */
+var AITW=null;window.addEventListener('resize',function(){if(window.AITD&&AITW!==null&&!$('a-itin').classList.contains('hide')&&itWide()!==AITW)drawItinAdmin()}); /* 電腦版：左邊月曆往下排、右邊列出所有預計行程 */
 /* 電腦版兩欄：左＝可填期間的每個月月曆往下排；右＝所有預計行程（固定在畫面上，可自己捲） */
 function it2Col(from,to,items,rowFn){
   var fp=from.split('-'),tp=to.split('-'),y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1],L='';
@@ -720,7 +726,7 @@ function drawItin(){
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(function(x){return itRow(x)}).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }
   $('itinCard').innerHTML=h;
-  $('staff').style.maxWidth=wide?'1280px':'640px';
+  if($('st-itin').classList.contains('on'))$('staff').style.maxWidth=wide?'1280px':'640px';   // 只有正在看預計行程才放寬（資料晚回來時人可能已經切到別的分頁）
   $('itNew').onclick=function(){itForm()};it2Bind($('itinCard'));
   if($('itPrev'))$('itPrev').onclick=function(){IM.m--;if(IM.m<1){IM.m=12;IM.y--}drawItin()};
   if($('itNext'))$('itNext').onclick=function(){IM.m++;if(IM.m>12){IM.m=1;IM.y++}drawItin()};
@@ -735,17 +741,20 @@ window.addEventListener('resize',function(){
 });
 var ITK={o:['✈️','出行','選目的地'],s:['🕘','指定班','選班別'],e:['📝','其他','填事由']};
 function itShiftOpts(a,none){return(none?'<option value="">不指定</option>':'')+(a.shifts||[]).map(function(x){return'<option value="'+esc(x.code)+'">'+esc(x.code+(x.time?'（'+x.time+'）':''))+'</option>'}).join('')}
-function itForm(){
-  var a=ITN,m=$('itModal'),KIND='o';
+/* o＝管理員用：{admin:1}＝替人新增；{admin:1,edit:行程}＝修改那一筆（可以換人、日期、類型、內容） */
+function itForm(o){
+  var ED=o&&o.edit,a=o?AITD:ITN,m=$('itModal'),KIND=ED?(ED.kind==='出行'?'o':ED.kind==='指定班'?'s':'e'):'o';
   if(!m){m=document.createElement('div');m.id='itModal';m.className='itm';document.body.appendChild(m)}
-  var d0=ISEL>=a.from?ISEL:a.from;
-  m.innerHTML='<div class="box"><div class="bar"><h3 style="margin:0">新增我的行程</h3><button class="x" id="itX">✕</button></div>'+
+  var d0=ED?ED.s:(ISEL>=a.from?ISEL:a.from),mn=ED&&ED.s<a.from?ED.s:a.from;
+  var fx=ED&&ED._fx||[],pre0=(fx.filter(function(c){return c.s===itAddDay(ED.s,-1)})[0]||{}).text||'',post0=(fx.filter(function(c){return c.s===itAddDay(ED.e,1)})[0]||{}).text||'';
+  var who=o?'<label>人員</label><select id="itWho"><option value="">請選擇</option>'+(a.people||[]).map(function(p){return'<option value="'+esc(p.name)+'"'+(ED&&ED.name===p.name?' selected':'')+'>'+esc(p.name)+'（'+esc(p.dept)+'）</option>'}).join('')+'</select>':'';
+  m.innerHTML='<div class="box"><div class="bar"><h3 style="margin:0">'+(ED?'修改行程':o?'替人新增行程':'新增我的行程')+'</h3><button class="x" id="itX">✕</button></div>'+who+
    '<div class="lb">類型</div><div class="cards" id="itC">'+['o','s','e'].map(function(k){return'<div class="cd'+(k===KIND?' on':'')+'" data-k="'+k+'"><div class="ico">'+ITK[k][0]+'</div><b>'+ITK[k][1]+'</b><small>'+ITK[k][2]+'</small></div>'}).join('')+'</div>'+
    '<div id="itF"></div>'+
-   '<div class="two"><div><label>開始日期</label><input type="date" id="itS" min="'+a.from+'" max="'+a.to+'" value="'+d0+'"></div><div><label>結束日期</label><input type="date" id="itE" min="'+a.from+'" max="'+a.to+'"></div></div>'+
-   '<div class="hint">只有一天，結束日期可以不填</div><div id="itW"></div><p><button class="p" id="itAdd" style="width:100%">加入行程</button></p></div>';
+   '<div class="two"><div><label>開始日期</label><input type="date" id="itS" min="'+mn+'" max="'+a.to+'" value="'+d0+'"></div><div><label>結束日期</label><input type="date" id="itE" min="'+mn+'" max="'+a.to+'" value="'+(ED&&ED.e!==ED.s?ED.e:'')+'"></div></div>'+
+   '<div class="hint">只有一天，結束日期可以不填</div><div id="itW"></div><p><button class="p" id="itAdd" style="width:100%">'+(ED?'儲存修改':'加入行程')+'</button></p></div>';
   m.classList.remove('hide');
-  var vals={o:'',s:'',e:''};
+  var vals={o:ED&&KIND==='o'?ED.text:'',s:'',e:ED&&KIND==='e'?ED.text:''};
   function field(){
     var f=$('itF');
     if(KIND==='o')f.innerHTML='<label>目的地</label><input id="itT" maxlength="20" placeholder="例：國內 台東、日本 東京" value="'+esc(vals.o)+'"><div class="itq">'+a.dests.map(function(x){return'<button class="g" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'+
@@ -753,6 +762,8 @@ function itForm(){
     else if(KIND==='s')f.innerHTML='<label>指定班別</label><select id="itT">'+itShiftOpts(a,false)+'</select>';
     else f.innerHTML='<label>事由</label><input id="itT" maxlength="20" placeholder="例：特休、出差、請假、回診" value="'+esc(vals.e)+'">';
     [].forEach.call(f.querySelectorAll('[data-q]'),function(b){b.onclick=function(){$('itT').value=b.dataset.q}});
+    if(ED&&KIND==='s'&&ED.kind==='指定班')$('itT').value=ED.text;
+    if(ED&&KIND==='o'){$('itPre').value=pre0;$('itPost').value=post0}
     labels();chk();
   }
   function labels(){
@@ -760,8 +771,8 @@ function itForm(){
     $('itPl').textContent='出發前一天'+(s?'（'+fmtS(dayAddJs(s,-1))+'）':'');$('itQl').textContent='回來隔天'+(e?'（'+fmtS(dayAddJs(e,1))+'）':'');
   }
   function chk(){
-    var s=$('itS').value,e=$('itE').value||s,w='';
-    if(s&&KIND!=='s'){var hit=a.items.filter(function(x){return x.kind!=='指定班'&&x.name!==a.name&&x.s<=e&&s<=x.e});
+    var s=$('itS').value,e=$('itE').value||s,w='',me=o?($('itWho').value||''):a.name;
+    if(s&&KIND!=='s'){var hit=a.items.filter(function(x){return x.kind!=='指定班'&&x.name!==me&&(!ED||x.id!==ED.id)&&x.s<=e&&s<=x.e});
       if(hit.length){var lo='9999',hi='0',names=[];hit.forEach(function(x){var o1=x.s>s?x.s:s,o2=x.e<e?x.e:e;if(o1<lo)lo=o1;if(o2>hi)hi=o2;if(names.indexOf(x.name)<0)names.push(x.name)});
         w='<div class="banner warn" style="margin-top:12px">'+(lo===hi?fmtM(lo):fmtM(lo)+'~'+fmtM(hi))+' '+names.map(esc).join('、')+'已預排行程，建議先與施總、周副確認。</div>'}}
     $('itW').innerHTML=w;labels();
@@ -771,13 +782,18 @@ function itForm(){
   [].forEach.call(m.querySelectorAll('[data-k]'),function(c){c.onclick=function(){
     if($('itT')&&KIND!=='s')vals[KIND]=$('itT').value;
     KIND=c.dataset.k;[].forEach.call(m.querySelectorAll('[data-k]'),function(o){o.classList.toggle('on',o===c)});field()}});
-  $('itS').onchange=function(){if(!$('itE').value||$('itE').value<$('itS').value)$('itE').value=$('itS').value;chk()};$('itE').onchange=chk;
+  $('itS').onchange=function(){if(!$('itE').value||$('itE').value<$('itS').value)$('itE').value=$('itS').value;chk()};$('itE').onchange=chk;if(o)$('itWho').onchange=chk;
   field();
   $('itAdd').onclick=function(){
     var s=$('itS').value,e=$('itE').value||s,x=($('itT').value||'').trim(),kn=ITK[KIND][1];
     if(!s){alert('請選擇開始日期');return}
     if(!x){alert(KIND==='o'?'請填寫目的地（例：日本）':KIND==='s'?'請選擇指定的班別':'請填寫事由（例：特休）');return}
     var pre=KIND==='o'?$('itPre').value:'',post=KIND==='o'?$('itPost').value:'';
+    if(o){var nm=$('itWho').value;if(!nm){alert('請選擇人員');return}
+      $('itAdd').disabled=true;
+      (ED?call('adminEditItin',APIN,ED.id,nm,s,e,x,kn,pre,post):call('adminAddItin',APIN,nm,s,e,x,kn,pre,post)).then(function(r){m.classList.add('hide');AIDIRTY=true;
+        toast((ED?'已修改':'已新增')+(r&&r.filled?'，也填進已建立的假表 '+r.filled+' 格':'')+'（按「完成編輯」再一起通知）');ALAST.itin=0;loadItinAdmin()}).catch(function(er){alert(er.message);$('itAdd').disabled=false});
+      return}
     $('itAdd').disabled=true;
     call('saveMyItin',TOKEN,s,e,x,kn,pre,post).then(function(r){m.classList.add('hide');ISEL=s;var p=s.split('-');IM={y:+p[0],m:+p[1]};if(r&&r.pending)okBox('已送出行程申請','周副確認後才會生效，並用 LINE 通知你結果。行程清單上會先標「等待周副確認」。');else okBox('已加入預計行程',r&&r.filled?'也已經填進已建立的假表 '+r.filled+' 格。':'大家在「預計行程」都看得到。');loadItin()}).catch(function(er){alert(er.message);$('itAdd').disabled=false});
   };
@@ -1446,6 +1462,7 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
 
 /* ---------- 管理員 ---------- */
 [].forEach.call($('atabs').children,function(b){b.onclick=function(){
+  if(AIED&&b.dataset.t!=='itin'){AIED=false;aiFlush()}   // 編輯預計行程時切到別的分頁：自動當作「完成編輯」，把變動整理通知
   if(b.dataset.t==='mine'){backToStaff();return}   // 「← 返回我的假表」：離開管理頁，回到員工畫面（上面有「進入管理頁」）
   [].forEach.call($('atabs').children,function(x){x.classList.toggle('on',x===b)});
   ATABS.forEach(function(t){$('a-'+t).classList.toggle('hide',t!==b.dataset.t)});
@@ -1788,34 +1805,38 @@ function loadItinAdmin(){
     drawItinAdmin();
   }).catch(function(e){$('a-itin').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
 }
-function aiRow(x){return'<div class="itrow"><div style="min-width:0"><div>'+itChip(x)+' <b>'+esc(x.text)+'</b>'+(x.kind&&x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+' <span class="muted">'+esc(x.dept||'')+'</span></div><div class="muted" style="margin-top:2px">'+esc(fmtRS(x.s,x.e))+'</div>'+itNote(x,true)+'</div><button class="r" data-d="'+esc(x.id)+'">刪除</button></div>'}
+function aiRow(x){return'<div class="itrow"><div style="min-width:0"><div>'+itChip(x)+' <b>'+esc(x.text)+'</b>'+(x.kind&&x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+' <span class="muted">'+esc(x.dept||'')+'</span></div><div class="muted" style="margin-top:2px">'+esc(fmtRS(x.s,x.e))+'</div>'+itNote(x,AIED)+'</div>'+(AIED?'<div class="aibt"><button class="g" data-ae="'+esc(x.id)+'">修改</button><button class="r" data-d="'+esc(x.id)+'">刪除</button></div>':'')+'</div>'}   // 平常不放按鈕；按「編輯預計行程」才出現修改／刪除
+var AIED=false,AIDIRTY=false;
+/* 編輯中做的新增／修改／刪除，整理成一則 LINE 通知給周副 */
+function aiFlush(){if(!AIDIRTY)return Promise.resolve();AIDIRTY=false;return call('adminItinFlush',APIN).then(function(r){if(r&&r.sent)toast('已把這次 '+r.sent+' 筆變動整理好，傳到你的 LINE')}).catch(function(e){AIDIRTY=true;alert('LINE 通知沒傳出去：'+e.message)})}
+window.addEventListener('pagehide',function(){if(AIDIRTY&&typeof API_URL!=='undefined'&&API_URL)try{fetch(API_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'adminItinFlush',args:[APIN]})})}catch(e){}});
 function drawItinAdmin(){
   var d=AITD,fp=d.from.split('-'),tp=d.to.split('-'),h='';
   var intro='大主管、小主管、櫃台、PT櫃台人員預先填的行程，和員工看到的畫面一樣。虛線框是指定班。每月新假表建立時會自動帶入空格；也可以在假表總覽按「補入固定指定」補進已建立的月份。';
   /* 開放期間：周副自己改（往後幾個月）；人員看不到這個日期 */
   var ctl='<div class="aimon"><span>開放期間：今天往後</span><input type="number" id="aiMon" min="1" max="24" value="'+(d.months||6)+'"><span>個月</span><button class="p" id="aiMonSave">儲存</button><span class="muted">目前可填到 <b>'+esc(fmtD(d.to))+'</b>（預設 '+(d.monthsDef||6)+' 個月，例如 1/1 開放到 7/1；人員看不到這個日期）</span></div>';
-  if(window.innerWidth<=700){ /* 手機：和員工的預計行程同一個樣子（單月＋當月說明） */
+  ctl+=AIED?'<div class="aied"><b>✏️ 編輯中</b><span class="muted">可以替任何人新增、修改、刪除行程。改完按「完成編輯」，這次的變動會整理成一則 LINE 傳給你。</span><button class="p" id="aiAdd">＋ 新增行程</button><button class="ok" id="aiDone">✅ 完成編輯</button></div>'
+    :'<div class="aied off"><button class="p" id="aiEdit">✏️ 編輯預計行程</button><span class="muted">新增、修改、刪除任何人的行程</span></div>';
+  AITW=itWide();
+  if(!AITW){ /* 手機：和員工的預計行程同一個樣子（單月＋當月說明） */
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
     h='<div class="bar"><h3 style="margin:0">預計行程</h3></div>'+ctl+'<div class="banner ok" style="margin-top:8px">'+intro+'</div>'+
       '<div class="bar"><span class="btn" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(d.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),d.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(aiRow).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
-  }else if(window.innerWidth>=1000){ /* 電腦：左月曆、右所有行程 */
+  }else{ /* 電腦：和員工一樣，左月曆、右所有行程 */
     h='<div class="bar"><span class="mon">預計行程</span></div>'+ctl+'<p class="muted" style="margin:4px 0 10px">'+intro+'</p>'+it2Col(d.from,d.to,d.items,aiRow);
-  }else{
-    var y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1];
-    h='<div class="bar"><span class="mon">預計行程</span></div>'+ctl+'<p class="muted" style="margin:4px 0 6px">'+intro+'</p>'+
-      '<div class="ilg"><span><span class="ich" style="background:#CC99FF">雅涵 日本</span>出行</span><span><span class="ich" style="background:#e2e8f0;color:#334155">于靖 出差</span>其他</span><span><span class="ich sh">品若 12a</span>指定班</span><span><span class="ich" style="background:#e03131;color:#fff;border-radius:50%;width:18px;height:18px;padding:0;display:inline-flex;align-items:center;justify-content:center">5</span>今天</span></div><div class="itms">';
-    while(y*12+m<=end){h+='<div class="itmc"><h4>'+m+'月'+(m===1||(y===+fp[0]&&m===+fp[1])?'<small>'+y+'</small>':'')+'</h4>'+itMonth(y,m,3,true)+'</div>';m++;if(m>12){m=1;y++}}
-    h+='</div><h3 style="margin:16px 0 6px">行程說明</h3>';
-    h+=d.items.length?'<div class="itlg">'+itGroup(d.items).map(function(x){return'<div class="itl"><div class="k" style="background:'+(x.bg||'#fff')+';color:'+(x.fg||'#000')+'">'+esc(x.name)+'</div><div class="t">'+esc(fmtRS(x.s,x.e))+'　<b>'+esc(x.text)+'</b>'+(x.kind&&x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+' <span class="muted">'+esc(x.dept||'')+'</span>'+itNote(x,true)+'</div><button class="r" data-d="'+esc(x.id)+'">刪除</button></div>'}).join('')+'</div>':'<div class="muted">目前沒有預計行程。</div>';
   }
   $('a-itin').innerHTML=h;it2Bind($('a-itin'));
   $('aiMonSave').onclick=function(){var b=this,k=parseInt($('aiMon').value,10);if(!(k>=1&&k<=24)){alert('請填 1～24 個月');return}b.disabled=true;
     call('adminSetItinMonths',APIN,k).then(function(r){toast('已改成往後 '+r.months+' 個月，可填到 '+fmtD(r.to));ALAST.itin=0;loadItinAdmin()}).catch(function(e){b.disabled=false;alert(e.message)})};
   if($('aiPrev'))$('aiPrev').onclick=function(){IM.m--;if(IM.m<1){IM.m=12;IM.y--}drawItinAdmin()};
   if($('aiNext'))$('aiNext').onclick=function(){IM.m++;if(IM.m>12){IM.m=1;IM.y++}drawItinAdmin()};
-  [].forEach.call($('a-itin').querySelectorAll('[data-d]'),function(b){b.onclick=function(){if(confirm('確定刪除這筆行程？（出行連帶的前後指定班會一起刪；已填進假表、內容相同的格子會一併清除）'))call('adminDelItin',APIN,b.dataset.d).then(function(){toast('已刪除');loadItinAdmin()}).catch(err)}});
+  if($('aiEdit'))$('aiEdit').onclick=function(){AIED=true;drawItinAdmin()};
+  if($('aiAdd'))$('aiAdd').onclick=function(){itForm({admin:1})};
+  if($('aiDone'))$('aiDone').onclick=function(){var b=this;b.disabled=true;aiFlush().then(function(){AIED=false;drawItinAdmin()})};
+  [].forEach.call($('a-itin').querySelectorAll('[data-ae]'),function(b){b.onclick=function(ev){ev.stopPropagation();var x=itGroup(d.items).filter(function(i){return i.id===b.dataset.ae})[0];if(x)itForm({admin:1,edit:x})}});
+  [].forEach.call($('a-itin').querySelectorAll('[data-d]'),function(b){b.onclick=function(ev){ev.stopPropagation();if(confirm('確定刪除這筆行程？（出行連帶的前後指定班會一起刪；已填進假表、內容相同的格子會一併清除）'))call('adminDelItin',APIN,b.dataset.d,true).then(function(){AIDIRTY=true;toast('已刪除（按「完成編輯」再一起通知）');ALAST.itin=0;loadItinAdmin()}).catch(err)}});
 }
 var LOGS=[];
 /* ---------- 彈休安排（正職） ---------- */
