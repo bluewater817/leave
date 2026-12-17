@@ -1761,8 +1761,8 @@ function fxConfirm(t,dsc,ok,fn){$('cT').textContent=t;$('cD').textContent=dsc;$(
 function fxH(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]+'('+['日','一','二','三','四','五','六'][new Date(q[0],q[1]-1,q[2]).getDay()]+')'}
 function fxImpShow(p,fname){
   var ok=p.items.filter(function(it){return!it.st});
-  var t='<table class="ct fximp"><tbody>'+p.items.map(function(it){return'<tr class="'+(it.st?'no':'')+'"><td>'+(it.st?'✗':'<span class="fxok">✓</span>')+'</td><td><b>'+esc(it.name)+'</b></td><td>'+fxH(it.ds)+'</td><td>'+(it.kind==='指定'?'問要不要指定 '+esc(it.shift)+' 班':it.shift?'支援 '+esc(it.shift):'彈休（'+esc(it.n)+'）')+(it.st?'<div class="why">'+esc(it.st)+'，略過</div>':'')+'</td></tr>'}).join('')+'</tbody></table>';
-  if(!p.items.length)t='<div class="muted">沒有找到名字下面寫「休X」的人。</div>';
+  var t='<table class="ct fximp"><tbody>'+p.items.map(function(it){return'<tr class="'+(it.st?'no':'')+'"><td>'+(it.st?'✗':'<span class="fxok">✓</span>')+'</td><td><b>'+esc(it.name)+'</b></td><td>'+fxH(it.ds)+'</td><td>'+(it.kind==='待排'?'待排（通知當天休假）':it.kind==='指定'?'問要不要指定 '+esc(it.shift)+' 班':it.shift?'支援 '+esc(it.shift):esc(it.n)+(it.mode==='詢問'?'（詢問）':'（直接安排，不問）'))+(it.st?'<div class="why">'+esc(it.st)+'，略過</div>':'')+'</td></tr>'}).join('')+'</tbody></table>';
+  if(!p.items.length)t='<div class="muted">沒有找到名字下面寫「休」「休2」「休?」「休2?」的人。</div>';
   if(p.skip.length)t+='<div class="muted" style="margin-top:8px"><b>不用問：</b><br>'+p.skip.map(esc).join('<br>')+'</div>';
   if(p.warn.length)t+='<div class="banner warn" style="margin-top:8px">'+p.warn.map(esc).join('<br>')+'</div>';
   var dsc=esc(fname)+'：'+fxH(p.start)+'～'+fxH(p.end)+(ok.length?'，可以加入 '+ok.length+' 件':'，沒有可以加入的');
@@ -1778,7 +1778,7 @@ function loadFlex(){
 }
 function drawFlex(){
   var d=FX.d,h='<div class="bar"><span class="btn" id="fxp">‹</span><span class="mon">'+d.y+'年'+d.m+'月</span><span class="btn" id="fxn">›</span><span class="muted">正職（大主管、小主管、櫃台、MA）每月應休 <b>'+d.quota+'</b> 天</span></div>';
-  h+='<div class="fxask"><div><b>匯入施總的班表</b><div class="muted" style="margin-top:2px">選 Excel 班表，名字下面寫「休X」的就是彈性休假（可支援、報到框都算）；可支援框名字下面寫班別＝請他支援。施總（N）、企廚不會問。<br>也可以在 LINE 把檔案直接轉傳給「劃假系統」官方帳號。</div>'+(d.lastImport?'<div class="fxlast">最新匯入：<b>'+esc(d.lastImport.file)+'</b>（'+fxH(d.lastImport.start)+'～'+fxH(d.lastImport.end)+'，'+esc(String(d.lastImport.at||'').slice(5).replace('-','/'))+' 從'+(d.lastImport.via==='管理頁'?'網頁':'LINE')+'匯入，加入 '+d.lastImport.n+' 件）</div>':'<div class="fxlast muted">還沒有匯入過班表</div>')+'</div>'+
+  h+='<div class="fxask"><div><b>匯入施總的班表</b><div class="muted" style="margin-top:2px">選 Excel 班表，名字下面寫「休2?」「休?」＝詢問他（數字＝本月第幾天休假），寫「休」「休2」＝直接安排、通知他（可支援、報到框都算）；可支援框名字下面寫班別＝請他支援。施總（N）、企廚不會問。<br>也可以在 LINE 把檔案直接轉傳給「劃假系統」官方帳號。</div>'+(d.lastImport?'<div class="fxlast">最新匯入：<b>'+esc(d.lastImport.file)+'</b>（'+fxH(d.lastImport.start)+'～'+fxH(d.lastImport.end)+'，'+esc(String(d.lastImport.at||'').slice(5).replace('-','/'))+' 從'+(d.lastImport.via==='管理頁'?'網頁':'LINE')+'匯入，加入 '+d.lastImport.n+' 件）</div>':'<div class="fxlast muted">還沒有匯入過班表</div>')+'</div>'+
      '<div class="fxr"><input type="file" id="fxfile" accept=".xlsx" style="display:none"><button class="p" id="fximp">選擇 Excel 班表</button></div></div>';
   var nx=d.next,fh=function(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]+'('+['日','一','二','三','四','五','六'][new Date(q[0],q[1]-1,q[2]).getDay()]+')'};
   /* 詢問：日期範圍一律自動（下一張班表＝最近的週二／週五要問的那 4 天），不用自己選 */
@@ -1801,7 +1801,7 @@ function drawFlex(){
     body+='<tr><td class="fxn">'+nameChip(p.name,p.bg,p.fg)+(p.mode==='告知'?'<div class="fxnb tl">告知</div>':!p.mode?'<div class="fxnb tl">只支援</div>':'')+(p.bound?'':'<div class="fxnb">未綁 LINE</div>')+'</td><td class="fxs'+(lack?' lack':'')+'">'+p.off+'／'+d.quota+(act?'<small>彈休 '+act+'</small>':'')+(lack?'<small>還差 '+lack+'</small>':'')+'</td>';
     for(var k=1;k<=d.days;k++){
       var v=p.values[k-1]||'',f=p.flex.filter(function(x){return x.day===k&&x.status!=='取消'}).slice(-1)[0],we=d.weekdays[k-1]==='六'||d.weekdays[k-1]==='日',hl=d.hol&&d.hol[k];
-      var mk=f?'<span class="fxm '+({'安排':'s1','已詢問':'s2','同意':'s3','不要':'s4'})[f.status]+(f.shift?' sp':'')+(f.kind==='指定'?' fz':'')+'">'+(f.shift?(f.status==='同意'?'✓':f.status==='不要'?(f.kind==='指定'?'✗不用 ':'✗不行 '):'')+(f.kind==='指定'?'指':'支')+esc(f.shift):(f.status==='安排'||f.status==='已詢問')?'彈休'+seq[f.day]:({'同意':'✓','不要':'✗不要'})[f.status])+'</span>':'';
+      var mk=f?'<span class="fxm '+({'安排':'s1','已詢問':'s2','同意':'s3','不要':'s4'})[f.status]+(f.shift?' sp':'')+(f.kind==='指定'?' fz':'')+'">'+(f.shift?(f.status==='同意'?'✓':f.status==='不要'?(f.kind==='指定'?'✗不用 ':'✗不行 '):'')+(f.kind==='指定'?'指':'支')+esc(f.shift):(f.status==='安排'||f.status==='已詢問')?(f.kind==='待排'?'待排':f.mode?'休'+(f.nth||'')+(f.mode==='詢問'?'?':''):'彈休'+seq[f.day]):({'同意':'✓','不要':'✗不要'})[f.status])+'</span>':'';
       body+='<td class="fxd'+(we?' we':'')+(hl?' hl':'')+(f&&f.status!=='不要'?' on':'')+(f&&f.status==='不要'?' no':'')+'" data-p="'+pi+'" data-k="'+k+'">'+(v?chip(v):'')+mk+'</td>'}
     body+='</tr>';
   });
@@ -1872,15 +1872,15 @@ function drawLog(kw){
 
 /* ---------- 設定 ⑤：彈休／支援的 LINE 通知語＋人員 ---------- */
 var FM=null;
-var SET_TAB='gen',FMK=['ask','tell','sup','fix'],FMN={ask:'彈休詢問',tell:'彈休告知',sup:'詢問支援',fix:'詢問指定班'};
+var SET_TAB='gen',FMK=['ask','tell','sup','fix','wait'],FMN={ask:'彈休詢問',tell:'彈休告知',sup:'詢問支援',fix:'詢問指定班',wait:'通知待排'};
 function fmSnap(){FM.snap=JSON.stringify(FMK.map(function(k){return FM[k]}));FM.edit=null}
 function loadFlexMsg(){call('adminGetFlexMsg',APIN).then(function(o){FM=o;fmSnap();drawFlexMsg()}).catch(function(e){$('fxmsgset').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function drawFlexMsg(){
-  var K=[['ask','彈休詢問','問本人「要不要休」，下面有［可以休／不要］按鈕，同意才排進假表。'],['tell','彈休告知','直接通知本人，不用回覆，送出時就把「休」排進假表。同一個人只能在「詢問」或「告知」其中一種。'],['sup','詢問支援','請他支援某個班，下面有［可以支援／不行］按鈕，同意才排進假表。'],['fix','詢問指定班','問他要不要指定某個班（例如要出遠門），下面有［要指定／不用］按鈕，同意才把那個班排進假表。班表上寫「12a?」就是這個。']];
+  var K=[['ask','彈休詢問','問本人「要不要休」，下面有［可以休／不要］按鈕，同意才排進假表。'],['tell','彈休告知','直接通知本人，不用回覆，送出時就把「休」排進假表。同一個人只能在「詢問」或「告知」其中一種。'],['sup','詢問支援','請他支援某個班，下面有［可以支援／不行］按鈕，同意才排進假表。'],['fix','詢問指定班','問他要不要指定某個班（例如要出遠門），下面有［要指定／不用］按鈕，同意才把那個班排進假表。班表上寫「12a?」就是這個。'],['wait','通知待排','正職人多、讓 PT 當天休假時用：班表「待排」框裡的人，直接通知他當天休假，送出時把「休」排進假表。只有下面選到的人會通知，沒選的不通知。']];
   var depts=[],by={};FM.staff.forEach(function(s){if(!by[s.dept]){by[s.dept]=[];depts.push(s.dept)}by[s.dept].push(s)});
-  var h='<b>彈休／支援的 LINE 通知</b><p class="muted" style="margin:6px 0 4px">通知語可以自己改：寫 {名字}、{日期}、{班別} 會自動換成實際內容。下面點名字，選誰用這種通知（點一下選、再點一下取消）。</p>';
+  var h='<b>彈休／支援的 LINE 通知</b><p class="muted" style="margin:6px 0 4px">通知語可以自己改：寫 {名字}、{日期}、{班別} 會自動換成實際內容；彈休寫 {第幾天} 會換成「2」、{本月第幾天} 會換成「（本月第 2 天）」（班表寫「休」「休?」沒有數字時是空白）。班表匯入的彈休，有問號＝詢問、沒問號＝告知；在網頁上點表格安排的，才照下面名單決定。下面點名字，選誰用這種通知（點一下選、再點一下取消）。</p>';
   K.forEach(function(k){var c=FM[k[0]];
-    var KC={ask:['#2563eb','#eff6ff','①'],tell:['#16a34a','#f0fdf4','②'],sup:['#ea580c','#fff7ed','③'],fix:['#0d9488','#f0fdfa','④']}[k[0]];
+    var KC={ask:['#2563eb','#eff6ff','①'],tell:['#16a34a','#f0fdf4','②'],sup:['#ea580c','#fff7ed','③'],fix:['#0d9488','#f0fdfa','④'],wait:['#7c3aed','#f5f3ff','⑤']}[k[0]];
     var ed=FM.edit===k[0];
     h+='<div class="fmk kx '+(ed?'ing':'lock')+'" style="--kc:'+KC[0]+';--kb:'+KC[1]+'"><div class="fmh"><b><span class="kxn">'+KC[2]+'</span>'+k[1]+(ed?'<span class="kxing">修改中</span>':'')+'</b><span class="muted">'+k[2]+'</span>'+
       '</div>'+
@@ -1891,7 +1891,7 @@ function drawFlexMsg(){
       '<div class="kxb">'+(ed?'<button class="g" data-cc="'+k[0]+'">取消</button><button class="p" data-sv="'+k[0]+'">儲存</button>':'<button class="g" data-ed="'+k[0]+'">✎ 修改</button>')+'</div></div>'});
   var cd=FM.card,base=String(cd.base||'').trim().replace(/\/?$/,'/');
   if(!cd.blist)cd.blist=FM.staff.map(function(s){return s.name}).filter(function(n){return cd.bdays[n]});   /* 生日名單：有填生日的人＋自己新增的 */
-  var ppl=[];['ask','tell','sup','fix'].forEach(function(k){FM[k].people.forEach(function(n){if(ppl.indexOf(n)<0)ppl.push(n)})});
+  var ppl=[];FMK.forEach(function(k){FM[k].people.forEach(function(n){if(ppl.indexOf(n)<0)ppl.push(n)})});
   var fmd=function(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]};
   var h2='<div class="fmk" style="border-top:0;margin-top:0;padding-top:0"><div class="fmh"><b>卡片圖片（季節／節日）</b><span class="muted">開啟後，LINE 通知會變成上面一張圖、下面文字和按鈕的卡片。休假那天是節日、或之後幾天內有節日，就用節日圖；發通知那天快到節日也算；都不是就用季節圖。休假那天（或發通知那天）起算幾天內是本人生日，會用生日卡。</span></div>'+
     '<label style="display:flex;align-items:center;gap:6px;margin:4px 0"><input type="checkbox" id="fm_con" style="width:auto"'+(cd.on?' checked':'')+'> 使用圖片卡片</label>'+
@@ -1910,10 +1910,10 @@ function drawFlexMsg(){
   $('bd_add').onchange=function(){var n=this.value;if(!n)return;keepCard();cd.blist.push(n);cd.bdays[n]=cd.bdays[n]||'';drawFlexMsg();var i=document.querySelector('#fxcardset [data-bd="'+n+'"]');if(i)i.focus()};
   [].slice.call(document.querySelectorAll('#fxcardset [data-bdx]')).forEach(function(b){b.onclick=function(e){e.preventDefault();keepCard();var n=b.dataset.bdx;cd.blist.splice(cd.blist.indexOf(n),1);cd.bdays[n]='';drawFlexMsg();toast(n+' 已從生日名單移除（按儲存才會生效）')}});
   $('cd_go').onclick=function(){var ds=$('cd_ds').value;if(!ds)return toast('先選一天');call('adminCardFor',APIN,ds).then(function(r){$('cdtry').innerHTML='<div class="banner ok" style="margin:6px 0 0">'+fmd(ds)+' 的通知（今天 '+fmd(r.today)+' 發）會用：<b>'+esc(r.name)+'</b>'+(r.url?'<img src="'+esc(r.url)+'" alt="">':'')+'</div>'}).catch(err)};
-  var ex=function(k){var t=$('fm_'+k).value||FM.def[k];$('fmx_'+k).textContent=t.replace(/\{名字\}/g,'雅涵').replace(/\{日期\}/g,'1/12(二)').replace(/\{班別\}/g,'23')};
-  ['ask','tell','sup','fix'].forEach(function(k){$('fm_'+k).oninput=function(){FM[k].text=$('fm_'+k).value;ex(k)};ex(k)});
+  var ex=function(k){var t=$('fm_'+k).value||FM.def[k];$('fmx_'+k).textContent=t.replace(/\{名字\}/g,'雅涵').replace(/\{日期\}/g,'1/12(二)').replace(/\{班別\}/g,'23').replace(/\{第幾天\}/g,'2').replace(/\{本月第幾天\}/g,'（本月第 2 天）')};
+  FMK.forEach(function(k){$('fm_'+k).oninput=function(){FM[k].text=$('fm_'+k).value;ex(k)};ex(k)});
   [].slice.call(document.querySelectorAll('#fxmsgset [data-def]')).forEach(function(a){a.onclick=function(e){e.preventDefault();var k=a.dataset.def;$('fm_'+k).value=FM.def[k];FM[k].text=FM.def[k];ex(k)}});
-  /* 四大項：要先按「修改」才能改，改完按「儲存」或「取消」，避免誤觸 */
+  /* 五大項：要先按「修改」才能改，改完按「儲存」或「取消」，避免誤觸 */
   [].slice.call(document.querySelectorAll('#fxmsgset [data-ed]')).forEach(function(b){b.onclick=function(){var k=b.dataset.ed;if(FM.edit&&FM.edit!==k)return toast('請先儲存或取消「'+FMN[FM.edit]+'」');keepCard();FM.edit=k;drawFlexMsg()}});
   [].slice.call(document.querySelectorAll('#fxmsgset [data-cc]')).forEach(function(b){b.onclick=function(){keepCard();var s=JSON.parse(FM.snap);FMK.forEach(function(k,i){FM[k]=s[i]});FM.edit=null;drawFlexMsg();toast('已取消，回到原本的設定')}});
   [].slice.call(document.querySelectorAll('#fxmsgset [data-sv]')).forEach(function(b){b.onclick=function(){var k=b.dataset.sv,o={};keepCard();FMK.forEach(function(x){o[x]={text:$('fm_'+x).value,people:FM[x].people}});b.disabled=true;
@@ -1922,7 +1922,7 @@ function drawFlexMsg(){
     if(FM.edit!==k)return toast('要調整「'+FMN[k]+'」請先按右上角「修改」');
     if(i>=0)l.splice(i,1);else{l.push(n);var o=k==='ask'?'tell':k==='tell'?'ask':'';if(o){var j=FM[o].people.indexOf(n);if(j>=0){FM[o].people.splice(j,1);toast(n+' 改成「'+(k==='ask'?'彈休詢問':'彈休告知')+'」')}}}
     keepCard();drawFlexMsg()}});
-  $('fm_save').onclick=function(){if(FM.edit)return toast('請先儲存或取消「'+FMN[FM.edit]+'」');keepCard();var o={card:{on:cd.on,base:cd.base,ahead:cd.ahead,bdays:cd.bdays}};['ask','tell','sup','fix'].forEach(function(k){o[k]={text:$('fm_'+k).value,people:FM[k].people}});$('fm_save').disabled=true;call('adminSaveFlexMsg',APIN,o).then(function(r){FM=r;fmSnap();drawFlexMsg();toast('已儲存卡片圖片與生日')}).catch(function(e){$('fm_save').disabled=false;err(e)})};
+  $('fm_save').onclick=function(){if(FM.edit)return toast('請先儲存或取消「'+FMN[FM.edit]+'」');keepCard();var o={card:{on:cd.on,base:cd.base,ahead:cd.ahead,bdays:cd.bdays}};FMK.forEach(function(k){o[k]={text:$('fm_'+k).value,people:FM[k].people}});$('fm_save').disabled=true;call('adminSaveFlexMsg',APIN,o).then(function(r){FM=r;fmSnap();drawFlexMsg();toast('已儲存卡片圖片與生日')}).catch(function(e){$('fm_save').disabled=false;err(e)})};
 }
 function loadSettings(){
   Promise.all([call('adminGetSettings',APIN),call('adminGetCny',APIN)]).then(function(rs){
