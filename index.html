@@ -315,7 +315,7 @@ input.ci.ask{background:#fff0b8;color:#8a6500}input.ci.full{background:#d7f1e3;c
 @media(max-width:700px){.psr{flex-wrap:wrap;padding:12px}.psr .no{display:none}.psr .nm{width:auto}.prm{flex-basis:100%;order:3;font-size:14px}.ppn{margin:2px 6px 12px;padding:2px 12px 6px}.pps{grid-template-columns:1fr;gap:6px}.ppl button{padding:8px 12px;font-size:14px}}
 .rw{display:flex;gap:10px;margin:2px 0}.rw .dy{flex:0 0 2.4em}.rw .bd{flex:1;min-width:0}.nw{color:#d32f2f}.ar3{color:#889}
 .jh{font-size:13px;margin-top:4px;line-height:1.4}.mo{display:none}.tw2{overflow:auto}@media(min-width:1100px){.tw2{overflow:visible}}#a-term .tbl td,#a-term .tbl th{padding:9px 6px}#a-term .tbl td:nth-child(2),#a-term .tbl td:nth-child(3){white-space:nowrap}.cb{border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.75);color:#223;border-radius:7px;padding:3px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-left:6px}
-.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.itsh{display:flex;gap:8px;align-items:center}.itsh select{flex:1;min-width:0}.itsh b{flex:none;color:#2f4bcc}.itmore{margin-top:8px;font-size:14px;padding:6px 12px}.gt th.tdy,.fxt th.tdy{box-shadow:inset 0 -3px 0 #2563eb;color:#1d4ed8}.fxt th.tdy i,.gt th.tdy i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:6px;padding:0 3px;margin:0 auto 1px;width:max-content}.gtop{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.gtop>div{height:1px}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
+.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.mcal .mc.past{opacity:.45}   /* 本月已經過去的日子：不能申請變更，淡一點 */.itsh{display:flex;gap:8px;align-items:center}.itsh select{flex:1;min-width:0}.itsh b{flex:none;color:#2f4bcc}.itmore{margin-top:8px;font-size:14px;padding:6px 12px}.gt th.tdy,.fxt th.tdy{box-shadow:inset 0 -3px 0 #2563eb;color:#1d4ed8}.fxt th.tdy i,.gt th.tdy i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:6px;padding:0 3px;margin:0 auto 1px;width:max-content}.gtop{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.gtop>div{height:1px}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
 @media(min-width:701px){#admin .nchip{font-size:17px!important;padding:3px 11px!important}#admin .muted{font-size:14px}#admin .card p.muted{font-size:15px}.gt td.n{min-width:150px}.gt td.n em{font-size:13px}.gt th,.gt td{height:42px}.gt thead th{font-size:14px}.gt tr.g td{font-size:15px;height:34px}.gt tr.g td.gd{font-size:14px}.gt tr.g td span{font-size:13px}input.ci{width:38px;font-size:13.5px}textarea.ci{width:38px;font-size:13px}.gt td.ne,.gt th.ne{font-size:15px;min-width:84px}.gt td.t,.gt th.t{font-size:14px;min-width:54px}.fchip,.seg span,.prog{font-size:15px}.fchip{padding:6px 14px}.prow{font-size:15px}.prow .nm{width:140px}.prow select{font-size:15px}.prow .sp{font-size:14px}.prow button.g,.prow button.r,.prow button.p{font-size:14px}.tbl{font-size:15px}.tbl th{font-size:14px}.dept .dh{font-size:16px}.cgrid .gh{font-size:14px}.cell .dn{font-size:15px}.cell .nc{font-size:13.5px}#a-log td,#a-log th{font-size:15px}#a-term td,#a-term th{font-size:15px}#a-settings{font-size:15px}.bar .mon{font-size:20px}}
 @media(min-width:701px){#a-pending table{font-size:16px}#a-pending th{font-size:14px}#a-pending .nchip{font-size:18px!important;padding:3px 11px!important}#a-pending .rw{font-size:16px}#a-pending .muted{font-size:14px}#a-pending input.jt{min-width:220px}#a-pending select{font-size:15px}}
 .mall{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px;color:#445}.mt th{text-align:left}.tg{font-size:12px;background:#eef2ff;color:#3047c0;border-radius:6px;padding:1px 6px}.ar2{color:#889}
@@ -1198,7 +1198,7 @@ function renderStaff(d){d.tip=d.tip1;
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
   $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
   VIEWYM=d.ym||null;
-  var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn mnv" id="vprev" style="padding:2px 12px">‹ '+pmo((+d.navPrev.slice(4)))+'月</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn mnv" id="vnext" style="padding:2px 12px">'+nmo((+d.navNext.slice(4)))+'月 ›</span>':'');
+  var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn mnv" id="vprev" style="padding:2px 12px">‹ '+(+d.navPrev.slice(4))+'月</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn mnv" id="vnext" style="padding:2px 12px">'+(+d.navNext.slice(4))+'月 ›</span>'   /* navPrev／navNext 本身就是要去的月份，直接顯示 */:'');
   if(d.inactive){
     $('sh').innerHTML=head;navBind(d);
     $('sbanner').innerHTML=d.longLeave?'<div class="banner warn"><b>你目前是長期休假中</b>，不需要劃假，也不會收到通知。要回來上班時，請聯絡周副。</div>':'<div class="banner warn">'+(d.will&&d.will.reply==='不要'?'你已回覆這次不回來上班，所以':d.month+' 月')+'沒有你的排班，不需要填寫。'+(d.months?'你的排班月份：'+esc(d.months)+' 月。':'')+'</div>';
@@ -1208,8 +1208,9 @@ function renderStaff(d){d.tip=d.tip1;
   $('sh').innerHTML=head;navBind(d);
   var b='';
   if(d.noSheet){$('sbanner').innerHTML='<div class="banner warn">'+d.month+' 月沒有假表資料。</div>';$('smcal').innerHTML='';$('days').innerHTML='';$('save').classList.add('hide');return}
-  if(d.isTarget===false)b='<div class="banner warn">這是'+(d.ym<(String(new Date().getFullYear())+('0'+(new Date().getMonth()+1)).slice(-2))?'上個月':'本月')+'的假表，只能查看（每月 15 號起上個月的假表會封存，網頁就看不到了）。</div>';
+  if(d.isTarget===false&&!d.late)b='<div class="banner warn">這是'+(d.ym<(String(new Date().getFullYear())+('0'+(new Date().getMonth()+1)).slice(-2))?'上個月':'本月')+'的假表，只能查看（每月 15 號起上個月的假表會封存，網頁就看不到了）。</div>';
   else if(d.awaiting)b='<div class="banner warn">已到開放日，但還在等周副確認開放，確認後才能劃 '+d.month+' 月的假。</div>';
+  else if(d.late)b='';   /* 開放期間過了：不再提示，直接用「申請變更」（周副確認後才更新） */
   else if(!d.open)b='<div class="banner bad">目前不在開放期間（每月 '+d.from+' ～ '+d.to+' 日開放填寫），只能查看。</div>';
   else if(!d.submitted)b='<div class="banner ok">'+tipFill(d.tip,d.to,d.month)+'</div>';
   else b='';
@@ -1221,7 +1222,7 @@ function renderStaff(d){d.tip=d.tip1;
   /* 國定假日、固定指定的提醒：按「知道了」就收起來（記在這支手機）；國定假日有新的日子、固定指定內容改了，才會再出現 */
   var bxk=function(k){return'bx:'+d.name+':'+k},bxOn=function(k){try{return!localStorage.getItem(bxk(k))}catch(e){return true}},bxB=function(k){return'<button class="g bnx" data-bx="'+esc(k)+'">知道了</button>'};
   var holK='hol:'+d.ym+':'+hk.join(',');
-  if(hk.length&&d.isTarget!==false&&d.holReq&&bxOn(holK)){var mr=0;hk.forEach(function(k){mr=Math.max(mr,d.hol[k].r||0)});b+='<div class="banner warn bnf"><div><b>'+d.month+' 月有國定假日'+(mr?'（含 '+mr+' 天連假）':'')+'：</b>'+hk.map(function(k){return d.month+'/'+k+' '+esc(d.hol[k].n)}).join('、')+'。<br>這些日子（日曆上的黃色格子）<b>不會自動帶入</b>你的可上班時間，請自己點選，輸入可上班班別或休假，沒填不能送出。</div>'+bxB(holK)+'</div>'}
+  if(hk.length&&d.isTarget!==false&&d.holReq&&!d.late&&bxOn(holK)){   /* 開放期間過了只能申請變更，不強制填國定假日，不提示 */var mr=0;hk.forEach(function(k){mr=Math.max(mr,d.hol[k].r||0)});b+='<div class="banner warn bnf"><div><b>'+d.month+' 月有國定假日'+(mr?'（含 '+mr+' 天連假）':'')+'：</b>'+hk.map(function(k){return d.month+'/'+k+' '+esc(d.hol[k].n)}).join('、')+'。<br>這些日子（日曆上的黃色格子）<b>不會自動帶入</b>你的可上班時間，請自己點選，輸入可上班班別或休假，沒填不能送出。</div>'+bxB(holK)+'</div>'}
   var fixK='fix:'+(d.fixed||'');
   if(d.fixed&&bxOn(fixK))b+='<div class="banner bnf" style="background:#e8f1ff;border:1px solid #93c5fd;color:#1e3a8a"><div>你的固定指定：'+esc(d.fixed)+'。已經幫你預填在假表上，不用再自己填；如果某天要例外，點那天改掉就好。</div>'+bxB(fixK)+'</div>';
   var np=Object.keys(d.pending).length;
@@ -1236,7 +1237,7 @@ function renderStaff(d){d.tip=d.tip1;
   VALS=[];ORIG=[];
   for(var i=0;i<d.days;i++){var v=d.pending.hasOwnProperty(i+1)?d.pending[i+1]:d.values[i];VALS.push(v);ORIG.push(v)}
   $('days').innerHTML='';
-  $('save').classList.toggle('hide',!d.open);saveBtn();
+  $('save').classList.toggle('hide',!(d.open||d.late));saveBtn();
   drawMcal();
 }
 function curVals(){return VALS.map(function(x){return String(x||'').trim()})}
@@ -1249,7 +1250,7 @@ function drawMcal(){
     var we=d.weekdays[k]==='六'||d.weekdays[k]==='日',v=String(VALS[k]||'').trim();
     var ch=v!==String(ORIG[k]||''),pd=d.pending.hasOwnProperty(k+1)&&!ch;
     var hl=d.hol&&d.hol[k+1];
-    h+='<div class="mc'+(hl?' hol'+(hl.named||hl.r?'':' soft'):'')+(we?' we':'')+(ch?' chg':'')+(pd?' pnd':'')+(SEL[k]?' sel':'')+(canEdit()?' tap':'')+'" data-k="'+k+'"><b>'+(k+1)+'</b>'+(hl?'<span class="hn">'+esc(hl.n.slice(0,4))+'</span>':'')+chip(v)+'</div>';
+    h+='<div class="mc'+(hl?' hol'+(hl.named||hl.r?'':' soft'):'')+(we?' we':'')+(ch?' chg':'')+(pd?' pnd':'')+(SEL[k]?' sel':'')+(canEdit()&&!(SD.minDay&&k+1<SD.minDay)?' tap':'')+(SD.minDay&&k+1<SD.minDay?' past':'')+'" data-k="'+k+'"><b>'+(k+1)+'</b>'+(hl?'<span class="hn">'+esc(hl.n.slice(0,4))+'</span>':'')+chip(v)+'</div>';
   }
   var rows='';
   VALS.forEach(function(v,i){v=String(v||'').trim();var o=String(ORIG[i]||'');if(v!==o)rows+='<div class="cr" data-k="'+i+'"><span class="cd">'+d.month+'/'+(i+1)+'（'+d.weekdays[i]+'）</span>'+chv(o)+' → '+chv(v)+'<span class="cb"><button class="g" data-chg="'+i+'">變更</button><button class="g" data-undo="'+i+'">取消</button></span>'+(REASON[i]?'<div class="why">申請理由：'+esc(REASON[i])+'</div>':'')+'</div>'});
@@ -1260,8 +1261,8 @@ function drawMcal(){
   if(canEdit())[].forEach.call($('smcal').querySelectorAll('.mc[data-k]'),function(c){c.onclick=function(){toggleDay(+c.dataset.k)}});
 }
 var SEL={},SHT={m:'',c:'',j:'+'},REASON={},EDITING=false,PICKC=['1a','1','12a','12','23','2b3','3'];
-function canEdit(){return SD&&SD.open&&(!SD.submitted||EDITING)}
-function saveBtn(){var s=SD;$('save').textContent=!s.submitted?'送出':EDITING?'送出申請':'申請變更';$('saveX').classList.toggle('hide',!(s.submitted&&EDITING))}
+function canEdit(){return SD&&((SD.open&&(!SD.submitted||EDITING))||(SD.late&&EDITING))}   /* late＝開放期間過了：按「申請變更」後才能點 */
+function saveBtn(){var s=SD,chg=s.submitted||s.late;$('save').textContent=!chg?'送出':EDITING?'送出申請':'申請變更';$('saveX').classList.toggle('hide',!(chg&&EDITING))}
 function drawYN(){
   var l=selList(),vv=function(i){return String(VALS[i]||'').trim()},allRest=l.length&&l.every(function(i){return vv(i)==='休'||vv(i)==='必休'}),all1=l.length&&l.every(function(i){return vv(i)==='休'}),allM=l.length&&l.every(function(i){return vv(i)==='必休'});
   var bo='<button class="yb off'+(SHT.m==='off'?' on':'')+'" data-m="off">休</button>',bm='<button class="yb mu'+(SHT.m==='must'?' on':'')+'" data-m="must">必休</button>',bn='<button class="yb'+(SHT.m==='on'?' on':'')+'" data-m="on">不休</button>',bp='<button class="yb'+(SHT.m==='pick'?' on':'')+'" data-m="pick">指定班</button>';
@@ -1303,7 +1304,7 @@ function drawShifts(list){
     drawYN()}});
 }
 function selList(){return Object.keys(SEL).map(Number).sort(function(a,b){return a-b})}
-function toggleDay(i){if(SEL[i])delete SEL[i];else SEL[i]=1;refreshSheet();drawMcal()}
+function toggleDay(i){if(SD&&SD.minDay&&i+1<SD.minDay)return toast('已經過去的日子不能申請變更');if(SEL[i])delete SEL[i];else SEL[i]=1;refreshSheet();drawMcal()}
 function chv(v){return v?chip(v):'<span class="muted">（空白）</span>'}
 function refreshSheet(){
   var l=selList();
@@ -1327,14 +1328,14 @@ $('sCancel').onclick=closeSheet;
 $('sheetR').onkeydown=function(e){if(e.key==='Enter')$('sOk').click()};
 $('saveX').onclick=function(){EDITING=false;SEL={};REASON={};closeSheet();gms().then(renderStaff).catch(function(e){alert(e.message)})};
 $('save').onclick=function(){
-  if(SD.submitted&&!EDITING){EDITING=true;saveBtn();drawMcal();toast('請點日曆上要變更的日期');return}
+  if((SD.submitted||SD.late)&&!EDITING){EDITING=true;saveBtn();drawMcal();toast('請點日曆上要變更的日期');return}
   var d=SD,rows=[];
-  var hm=[];if(d.holReq)Object.keys(d.hol||{}).forEach(function(k){if((d.hol[k].named||d.hol[k].r)&&!String(VALS[k-1]||'').trim())hm.push(d.month+'/'+k+'（'+d.hol[k].n+'）')});
+  var hm=[];if(d.holReq&&!d.late)Object.keys(d.hol||{}).forEach(function(k){if((d.hol[k].named||d.hol[k].r)&&!String(VALS[k-1]||'').trim())hm.push(d.month+'/'+k+'（'+d.hol[k].n+'）')});
   if(hm.length)return alert('這幾天是國定假日／連假，請自己填可上班班別或休假：\n'+hm.join('、'));
   VALS.forEach(function(v,i){v=String(v||'').trim();var o=String(ORIG[i]||'');if(v!==o)rows.push({day:d.month+'/'+(i+1)+'（'+d.weekdays[i]+'）',o:o,n:v,why:REASON[i]||''})});
-  if(!rows.length&&d.submitted)return toast('沒有任何變更');
+  if(!rows.length&&(d.submitted||d.late))return toast('沒有任何變更');
   $('cT').textContent=rows.length?'請確認以下 '+rows.length+' 筆變更':'你沒有填任何內容';
-  $('cD').textContent=d.submitted?'這會變成「變更申請」，周副確認後才會更新假表。':(rows.length?'這是第一次送出，確認後會直接寫入假表。':'確定要送出空白的假表嗎？');
+  $('cD').textContent=(d.submitted||d.late)?'這會變成「變更申請」，周副確認後才會更新假表。':(rows.length?'這是第一次送出，確認後會直接寫入假表。':'確定要送出空白的假表嗎？');
   $('cL').innerHTML=rows.length?'<table class="ct"><tr><th>日期</th><th>更改前</th><th></th><th>更改後</th></tr>'+rows.map(function(r){return'<tr><td>'+r.day+'</td><td>'+chv(r.o)+'</td><td>→</td><td>'+(r.n?chv(r.n):'<span class="muted">不休</span>')+'</td></tr>'+(r.why?'<tr><td colspan="4" class="muted" style="padding-top:0">理由：'+esc(r.why)+'</td></tr>':'')}).join('')+'</table>':'';
   CONF_FN=doSaveSched;$('confirm').classList.remove('hide');
 };
@@ -1353,7 +1354,7 @@ function doSaveSched(){
   $('cOk').disabled=true;$('cNo').disabled=true;
   $('save').disabled=true;$('smsg').textContent='送出中…';
   var done=null;
-  call('saveMySchedule',TOKEN,curVals(),(function(){var o={};VALS.forEach(function(v,i){if(String(v||'').trim()!==String(ORIG[i]||'')&&REASON[i])o[i]=REASON[i]});return o})()).then(function(r){
+  call('saveMySchedule',TOKEN,curVals(),(function(){var o={};VALS.forEach(function(v,i){if(String(v||'').trim()!==String(ORIG[i]||'')&&REASON[i])o[i]=REASON[i]});return o})(),SD.ym).then(function(r){
     if(r.mode==='direct')done=['已填寫完成','你的假表已經更新了。之後要改，請按「申請變更」，周副確認後才會更新。','sched'];
     else if(r.count)done=['已送出 '+r.count+' 筆休假申請','周副確認後，會用 LINE 通知你結果。日曆上綠色虛線框的日子就是等待確認中。','req'];
     else toast('沒有任何變更');
