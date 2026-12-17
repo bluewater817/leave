@@ -315,7 +315,7 @@ input.ci.ask{background:#fff0b8;color:#8a6500}input.ci.full{background:#d7f1e3;c
 @media(max-width:700px){.psr{flex-wrap:wrap;padding:12px}.psr .no{display:none}.psr .nm{width:auto}.prm{flex-basis:100%;order:3;font-size:14px}.ppn{margin:2px 6px 12px;padding:2px 12px 6px}.pps{grid-template-columns:1fr;gap:6px}.ppl button{padding:8px 12px;font-size:14px}}
 .rw{display:flex;gap:10px;margin:2px 0}.rw .dy{flex:0 0 2.4em}.rw .bd{flex:1;min-width:0}.nw{color:#d32f2f}.ar3{color:#889}
 .jh{font-size:13px;margin-top:4px;line-height:1.4}.mo{display:none}.tw2{overflow:auto}@media(min-width:1100px){.tw2{overflow:visible}}#a-term .tbl td,#a-term .tbl th{padding:9px 6px}#a-term .tbl td:nth-child(2),#a-term .tbl td:nth-child(3){white-space:nowrap}.cb{border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.75);color:#223;border-radius:7px;padding:3px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-left:6px}
-.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
+.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.gt th.tdy,.fxt th.tdy{box-shadow:inset 0 -3px 0 #2563eb;color:#1d4ed8}.fxt th.tdy i,.gt th.tdy i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:6px;padding:0 3px;margin:0 auto 1px;width:max-content}.gtop{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.gtop>div{height:1px}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
 @media(min-width:701px){#admin .nchip{font-size:17px!important;padding:3px 11px!important}#admin .muted{font-size:14px}#admin .card p.muted{font-size:15px}.gt td.n{min-width:150px}.gt td.n em{font-size:13px}.gt th,.gt td{height:42px}.gt thead th{font-size:14px}.gt tr.g td{font-size:15px;height:34px}.gt tr.g td.gd{font-size:14px}.gt tr.g td span{font-size:13px}input.ci{width:38px;font-size:13.5px}textarea.ci{width:38px;font-size:13px}.gt td.ne,.gt th.ne{font-size:15px;min-width:84px}.gt td.t,.gt th.t{font-size:14px;min-width:54px}.fchip,.seg span,.prog{font-size:15px}.fchip{padding:6px 14px}.prow{font-size:15px}.prow .nm{width:140px}.prow select{font-size:15px}.prow .sp{font-size:14px}.prow button.g,.prow button.r,.prow button.p{font-size:14px}.tbl{font-size:15px}.tbl th{font-size:14px}.dept .dh{font-size:16px}.cgrid .gh{font-size:14px}.cell .dn{font-size:15px}.cell .nc{font-size:13.5px}#a-log td,#a-log th{font-size:15px}#a-term td,#a-term th{font-size:15px}#a-settings{font-size:15px}.bar .mon{font-size:20px}}
 @media(min-width:701px){#a-pending table{font-size:16px}#a-pending th{font-size:14px}#a-pending .nchip{font-size:18px!important;padding:3px 11px!important}#a-pending .rw{font-size:16px}#a-pending .muted{font-size:14px}#a-pending input.jt{min-width:220px}#a-pending select{font-size:15px}}
 .mall{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px;color:#445}.mt th{text-align:left}.tg{font-size:12px;background:#eef2ff;color:#3047c0;border-radius:6px;padding:1px 6px}.ar2{color:#889}
@@ -1744,7 +1744,7 @@ function saveCell(inp,name,day){
 }
 function tableHtml(){
   var d=MON.data,rows=filtered();
-  var h='<div class="muted" style="margin:0 0 6px;font-size:12.5px">1～'+d.days+' 日整個月都在表格裡；螢幕放不下時，用手指或滑鼠<b>往左右滑動</b>就能看到後面的日期（例如 20 日以後）。</div><div style="overflow:auto"><table class="gt"><thead><tr><th style="text-align:left;padding-left:10px;position:sticky;left:0;z-index:3;background:#fff">姓名</th><th class="t">休假天數</th>';
+  var h='<div class="muted" style="margin:0 0 6px;font-size:12.5px">1～'+d.days+' 日整個月都在表格裡；螢幕放不下時，用手指或滑鼠<b>往左右滑動</b>就能看到後面的日期（例如 20 日以後）。</div><div class="gtop" id="gtop"><div></div></div><div style="overflow:auto" id="gwrap"><table class="gt"><thead><tr><th style="text-align:left;padding-left:10px;position:sticky;left:0;z-index:3;background:#fff">姓名</th><th class="t">休假天數</th>';
   for(var i=0;i<d.days;i++){var we=d.weekdays[i]==='六'||d.weekdays[i]==='日',hh=d.hol&&d.hol[i+1];h+='<th class="'+(we?'we ':'')+(hh?'hl':'')+'"'+(hh?' title="'+esc(hh.n)+'"':'')+'>'+(i+1)+'<small>'+d.weekdays[i]+'</small></th>'}
   h+='<th class="ne">姓名</th></tr></thead><tbody>';
   var cnt={},cur0=null;rows.forEach(function(r){if(r.head){cur0=r.head;cnt[cur0]=0}else if(cur0)cnt[cur0]++});
@@ -1759,7 +1759,26 @@ function tableHtml(){
   });
   return h+'</tbody></table></div><div class="legend"><span class="c off">休</span>休假 <span class="c must">必休</span>必休 <span class="c shift">12a</span>指定 <span class="c full">全</span>全天 <span class="c class">上班</span>上班／上課 <span class="c ask">待問</span>待問　✓ 已填寫（後續有更新會註明更新日期，例：✓ 12/20）　點任一格直接打字即可（不用選單，什麼班別都能填），按 Enter 或離開格子即存入雲端假表</div>';
 }
-function bindTable(){[].forEach.call($('a-month').querySelectorAll('[data-cd]'),function(b){b.onclick=function(){MON.col[b.dataset.cd]=!MON.col[b.dataset.cd];drawMonth()}});[].forEach.call($('a-month').querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){if(inp.tagName==='TEXTAREA')var j=inp.value.indexOf('/')>=0?'/':inp.value.indexOf('+')>=0?'+':(inp.dataset.j||'+');inp.value=inp.value.split(/[\n\/+]/).map(function(x){return x.trim()}).filter(Boolean).join(j);saveCell(inp,inp.dataset.n,+inp.dataset.d)}})}
+/* 假表總覽：表格上方也有一條橫向捲軸，和下方表格同步捲動 */
+function gtopSync(){var t=$('gtop'),w=$('gwrap');if(!t||!w)return;
+  if(!w.dataset.ro&&window.ResizeObserver){w.dataset.ro=1;new ResizeObserver(function(){gtopSync()}).observe(w)}   // 表格真正顯示出來（或寬度改變）時再量一次
+  if(!w.clientWidth){t.style.display='none';return}
+  gtoday(w);var tb=w.querySelector('table');t.firstChild.style.width=(tb?tb.scrollWidth:w.scrollWidth)+'px';t.style.display=w.scrollWidth>w.clientWidth+1?'':'none';t.scrollLeft=w.scrollLeft;
+  if(t.dataset.b)return;t.dataset.b=1;t.addEventListener('scroll',function(){if(Math.abs(w.scrollLeft-t.scrollLeft)>1)w.scrollLeft=t.scrollLeft});w.addEventListener('scroll',function(){if(Math.abs(t.scrollLeft-w.scrollLeft)>1)t.scrollLeft=w.scrollLeft})}
+window.addEventListener('resize',function(){gtopSync()});
+/* 打開本月時，自動捲到「今天」排在姓名欄右邊第一格，表頭標「今天」；同一個月只捲一次（收起、存格子重畫時不亂跳） */
+/* 共用（假表總覽、彈休安排）：每次點開分頁或換月份，捲到今天；收起、重畫時留在原本的位置 */
+var TABSEQ=0,GTD={},GSL={};
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#atabs [data-t]'))TABSEQ++},true);
+function toToday(w,ym,key){if(!w||!ym)return;var tb=w.querySelector('table');if(!tb)return;
+  if(!w.dataset.tk){w.dataset.tk=1;w.dataset.want=GSL[key]||0;w.addEventListener('scroll',function(){if(+w.dataset.want&&w.scrollLeft<+w.dataset.want-2)return;w.dataset.want=0;GSL[key]=w.scrollLeft});['pointerdown','wheel','touchstart'].forEach(function(ev){w.addEventListener(ev,function(){w.dataset.want=0},{passive:true})});if(window.ResizeObserver)new ResizeObserver(function(){toToday(w,ym,key)}).observe(w)}
+  var rows=tb.querySelectorAll('thead tr'),ths=rows.length?rows[rows.length-1].querySelectorAll('th'):[],th=ym===nowYm()?ths[new Date().getDate()+1]:null;
+  if(th&&!th.classList.contains('tdy')){th.classList.add('tdy');th.insertAdjacentHTML('afterbegin','<i>今天</i>')}
+  if(!w.clientWidth)return;var sig=ym+'|'+TABSEQ;
+  if(GTD[key]===sig){if(+w.dataset.want&&w.scrollLeft<+w.dataset.want-2)w.scrollLeft=+w.dataset.want;return}
+  GTD[key]=sig;w.dataset.want=0;w.scrollLeft=0;if(th)w.scrollLeft=Math.max(0,th.getBoundingClientRect().left-ths[0].getBoundingClientRect().right);GSL[key]=w.scrollLeft}
+function gtoday(w){toToday(w,MON&&MON.ym,'month')}
+function bindTable(){gtopSync();[].forEach.call($('a-month').querySelectorAll('[data-cd]'),function(b){b.onclick=function(){MON.col[b.dataset.cd]=!MON.col[b.dataset.cd];drawMonth()}});[].forEach.call($('a-month').querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){if(inp.tagName==='TEXTAREA')var j=inp.value.indexOf('/')>=0?'/':inp.value.indexOf('+')>=0?'+':(inp.dataset.j||'+');inp.value=inp.value.split(/[\n\/+]/).map(function(x){return x.trim()}).filter(Boolean).join(j);saveCell(inp,inp.dataset.n,+inp.dataset.d)}})}
 function calHtml(){
   var d=MON.data,rows=filtered().filter(function(r){return!r.head});
   var sel=MON.sel||1;
@@ -2057,6 +2076,7 @@ function drawFlex(){
   cnt+='</tr>';
   h+='<div class="fxwrap"><table class="fxt"><thead>'+th+'</thead><tbody>'+body+cnt+'</tbody></table></div>';
   $('a-flex').innerHTML=h;
+  toToday($('a-flex').querySelector('.fxwrap'),FX.ym,'flex');   // 打開時捲到今天
   var mv=function(n){var y=+FX.ym.slice(0,4),m=+FX.ym.slice(4)+n;if(m<1){m=12;y--}if(m>12){m=1;y++}FX.ym=y+p2(m);loadFlex()};
   $('fxp').onclick=function(){mv(-1)};$('fxn').onclick=function(){mv(1)};
   if($('fxa'))$('fxa').onclick=function(){
