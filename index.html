@@ -315,7 +315,7 @@ input.ci.ask{background:#fff0b8;color:#8a6500}input.ci.full{background:#d7f1e3;c
 @media(max-width:700px){.psr{flex-wrap:wrap;padding:12px}.psr .no{display:none}.psr .nm{width:auto}.prm{flex-basis:100%;order:3;font-size:14px}.ppn{margin:2px 6px 12px;padding:2px 12px 6px}.pps{grid-template-columns:1fr;gap:6px}.ppl button{padding:8px 12px;font-size:14px}}
 .rw{display:flex;gap:10px;margin:2px 0}.rw .dy{flex:0 0 2.4em}.rw .bd{flex:1;min-width:0}.nw{color:#d32f2f}.ar3{color:#889}
 .jh{font-size:13px;margin-top:4px;line-height:1.4}.mo{display:none}.tw2{overflow:auto}@media(min-width:1100px){.tw2{overflow:visible}}#a-term .tbl td,#a-term .tbl th{padding:9px 6px}#a-term .tbl td:nth-child(2),#a-term .tbl td:nth-child(3){white-space:nowrap}.cb{border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.75);color:#223;border-radius:7px;padding:3px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-left:6px}
-.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.gt th.tdy,.fxt th.tdy{box-shadow:inset 0 -3px 0 #2563eb;color:#1d4ed8}.fxt th.tdy i,.gt th.tdy i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:6px;padding:0 3px;margin:0 auto 1px;width:max-content}.gtop{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.gtop>div{height:1px}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
+.ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.ghd .ghn{color:inherit;font-size:inherit;font-weight:inherit}.itsh{display:flex;gap:8px;align-items:center}.itsh select{flex:1;min-width:0}.itsh b{flex:none;color:#2f4bcc}.itmore{margin-top:8px;font-size:14px;padding:6px 12px}.gt th.tdy,.fxt th.tdy{box-shadow:inset 0 -3px 0 #2563eb;color:#1d4ed8}.fxt th.tdy i,.gt th.tdy i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#2563eb;border-radius:6px;padding:0 3px;margin:0 auto 1px;width:max-content}.gtop{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px}.gtop>div{height:1px}.ghd .cb.cbo{background:#2563eb;border-color:#2563eb;color:#fff}   /* 已收起的「打開」用藍底白字，一眼看出 */.ghd .cb{width:5.6em;text-align:center;margin-left:0;flex:none}   /* 假表總覽部門列：收起／打開同寬、靠右對齊 */
 @media(min-width:701px){#admin .nchip{font-size:17px!important;padding:3px 11px!important}#admin .muted{font-size:14px}#admin .card p.muted{font-size:15px}.gt td.n{min-width:150px}.gt td.n em{font-size:13px}.gt th,.gt td{height:42px}.gt thead th{font-size:14px}.gt tr.g td{font-size:15px;height:34px}.gt tr.g td.gd{font-size:14px}.gt tr.g td span{font-size:13px}input.ci{width:38px;font-size:13.5px}textarea.ci{width:38px;font-size:13px}.gt td.ne,.gt th.ne{font-size:15px;min-width:84px}.gt td.t,.gt th.t{font-size:14px;min-width:54px}.fchip,.seg span,.prog{font-size:15px}.fchip{padding:6px 14px}.prow{font-size:15px}.prow .nm{width:140px}.prow select{font-size:15px}.prow .sp{font-size:14px}.prow button.g,.prow button.r,.prow button.p{font-size:14px}.tbl{font-size:15px}.tbl th{font-size:14px}.dept .dh{font-size:16px}.cgrid .gh{font-size:14px}.cell .dn{font-size:15px}.cell .nc{font-size:13.5px}#a-log td,#a-log th{font-size:15px}#a-term td,#a-term th{font-size:15px}#a-settings{font-size:15px}.bar .mon{font-size:20px}}
 @media(min-width:701px){#a-pending table{font-size:16px}#a-pending th{font-size:14px}#a-pending .nchip{font-size:18px!important;padding:3px 11px!important}#a-pending .rw{font-size:16px}#a-pending .muted{font-size:14px}#a-pending input.jt{min-width:220px}#a-pending select{font-size:15px}}
 .mall{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px;color:#445}.mt th{text-align:left}.tg{font-size:12px;background:#eef2ff;color:#3047c0;border-radius:6px;padding:1px 6px}.ar2{color:#889}
@@ -808,6 +808,9 @@ window.addEventListener('resize',function(){
   var w=itWide();if(w===ITW)return;ITW=w;drawItin();
 });
 var ITK={o:['✈️','出行','選目的地'],s:['🕘','指定班','選班別'],e:['📝','其他','填事由']};
+/* 預計行程「指定班」：可以再加第二個（二選一，例：2b3 或 休），存成「2b3/休」 */
+function itTwo(on){$('itT2').classList.toggle('hide',!on);$('itOr').classList.toggle('hide',!on);$('itMore').textContent=on?'✕ 拿掉第二個':'＋ 新增班別（二選一）'}
+function itShVal(){var a=$('itT').value,b=$('itT2')&&!$('itT2').classList.contains('hide')?$('itT2').value:'';if(b&&a===b){alert('兩個選的一樣，請選不同的班別');return null}return b?a+'/'+b:a}
 function itShiftOpts(a,none){return(none?'<option value="">不指定</option>':'')+(a.shifts||[]).map(function(x){return'<option value="'+esc(x.code)+'">'+esc(x.code+(x.time?'（'+x.time+'）':''))+'</option>'}).join('')}
 /* o＝管理員用：{admin:1}＝替人新增；{admin:1,edit:行程}＝修改那一筆（可以換人、日期、類型、內容） */
 function itForm(o){
@@ -827,10 +830,11 @@ function itForm(o){
     var f=$('itF');
     if(KIND==='o')f.innerHTML='<label>目的地</label><input id="itT" maxlength="20" placeholder="例：國內 台東、日本 東京" value="'+esc(vals.o)+'"><div class="itq">'+a.dests.map(function(x){return'<button class="g" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'+
       '<div class="opt"><div class="ot">出行前後的班（選填）</div><div class="two"><div><label id="itPl">出發前一天</label><select id="itPre">'+itShiftOpts(a,true)+'</select></div><div><label id="itQl">回來隔天</label><select id="itPost">'+itShiftOpts(a,true)+'</select></div></div></div>';
-    else if(KIND==='s')f.innerHTML='<label>指定班別</label><select id="itT">'+itShiftOpts(a,false)+'</select>';
+    else if(KIND==='s'){f.innerHTML='<label>指定班別</label><div class="itsh"><select id="itT">'+itShiftOpts(a,false)+'</select><b id="itOr" class="hide">或</b><select id="itT2" class="hide">'+itShiftOpts(a,false)+'<option value="休">休</option></select></div><button class="g itmore" id="itMore" type="button">＋ 新增班別（二選一）</button>';
+      $('itT2').value='休';$('itMore').onclick=function(){itTwo($('itT2').classList.contains('hide'))}}
     else f.innerHTML='<label>事由</label><input id="itT" maxlength="20" placeholder="例：特休、出差、請假、回診" value="'+esc(vals.e)+'">';
     [].forEach.call(f.querySelectorAll('[data-q]'),function(b){b.onclick=function(){$('itT').value=b.dataset.q}});
-    if(ED&&KIND==='s'&&ED.kind==='指定班')$('itT').value=ED.text;
+    if(ED&&KIND==='s'&&ED.kind==='指定班'){var ep=String(ED.text).split('/');$('itT').value=ep[0];if(ep[1]){itTwo(true);$('itT2').value=ep[1]}}
     if(ED&&KIND==='o'){$('itPre').value=pre0;$('itPost').value=post0}
     labels();chk();
   }
@@ -853,7 +857,7 @@ function itForm(o){
   $('itS').onchange=function(){if(!$('itE').value||$('itE').value<$('itS').value)$('itE').value=$('itS').value;chk()};$('itE').onchange=chk;if(o)$('itWho').onchange=chk;
   field();
   $('itAdd').onclick=function(){
-    var s=$('itS').value,e=$('itE').value||s,x=($('itT').value||'').trim(),kn=ITK[KIND][1];
+    var s=$('itS').value,e=$('itE').value||s,x=KIND==='s'?itShVal():($('itT').value||'').trim(),kn=ITK[KIND][1];if(x===null)return;
     if(!s){alert('請選擇開始日期');return}
     if(!x){alert(KIND==='o'?'請填寫目的地（例：日本）':KIND==='s'?'請選擇指定的班別':'請填寫事由（例：特休）');return}
     var pre=KIND==='o'?$('itPre').value:'',post=KIND==='o'?$('itPost').value:'';
@@ -2050,7 +2054,9 @@ function drawFlex(){
   if(FX.msg)h+='<div class="banner ok" style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1">'+FX.msg+'</div><button class="g" id="fxmsgx">知道了</button></div>';
   if(!d.exists)h+='<div class="banner warn">'+d.m+' 月的假表還沒建立；可以先安排，對方同意後要等假表建立再手動填入。</div>';
   /* 橫式：每人一列、每天一欄，最下面算當天上班人數，方便看人力夠不夠 */
-  var off=function(v){return v==='休'||v==='必休'};
+  /* 不上班：休、必休、上課、出行、出差、特休／事假等（含休或假的）；「2b3/休」這種二選一還沒決定，算上班 */
+  var off=function(v){v=String(v||'').trim();if(!v)return false;var pk=/\/|or|或/i.test(v);return v==='上課'||v==='出行'||v==='出差'||(!pk&&/[休假]/.test(v))};
+  var CD=d.cntDepts,cin=function(p){return !CD||CD.indexOf(p.dept)>=0};
   var th='<tr><th class="fxn">姓名</th><th class="fxs">已休／應休</th>';
   for(var k0=1;k0<=d.days;k0++){var we0=d.weekdays[k0-1]==='六'||d.weekdays[k0-1]==='日',hl0=d.hol&&d.hol[k0];th+='<th class="'+(we0?'we':'')+(hl0?' hl':'')+'"'+(hl0?' title="'+esc(hl0.n)+'"':'')+'>'+k0+'<small>'+d.weekdays[k0-1]+'</small></th>'}
   th+='</tr>';
@@ -2067,11 +2073,12 @@ function drawFlex(){
       body+='<td class="fxd'+(we?' we':'')+(hl?' hl':'')+(f&&f.status!=='不要'?' on':'')+(f&&f.status==='不要'?' no':'')+'" data-p="'+pi+'" data-k="'+k+'">'+(v?chip(v):'')+mk+'</td>'}
     body+='</tr>';
   });
-  /* 當天上班人數：沒有休／必休的人；若「安排／已詢問」的彈休都同意、支援都答應，會變成幾人 */
+  /* 當天上班人數：以假表總覽為準，算大主管、小主管、櫃台、PT櫃台、MA 所有在職的人（不在彈休名單的也算，只是不顯示）；若「安排／已詢問」的彈休都同意、支援都答應，會變成幾人 */
   var cnt='<tr class="fxc"><td class="fxn">當天上班</td><td class="fxs"><small>若都同意</small></td>';
   for(var k2=1;k2<=d.days;k2++){
     var now=0,ifok=0;
-    d.people.forEach(function(p){var v=p.values[k2-1]||'',w=!off(v),f=p.flex.filter(function(x){return x.day===k2&&(x.status==='安排'||x.status==='已詢問')})[0];now+=w?1:0;ifok+=f?(f.shift?1:0):(w?1:0)});
+    (d.others||[]).forEach(function(o){if(!off(o.values[k2-1]||'')){now++;ifok++}});
+    d.people.forEach(function(p){if(!cin(p))return;var v=p.values[k2-1]||'',w=!off(v),f=p.flex.filter(function(x){return x.day===k2&&(x.status==='安排'||x.status==='已詢問')})[0];now+=w?1:0;ifok+=f?(f.shift?1:0):(w?1:0)});
     cnt+='<td><b>'+now+'</b>'+(ifok!==now?'<small>→'+ifok+'</small>':'')+'</td>'}
   cnt+='</tr>';
   h+='<div class="fxwrap"><table class="fxt"><thead>'+th+'</thead><tbody>'+body+cnt+'</tbody></table></div>';
