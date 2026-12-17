@@ -1688,6 +1688,7 @@ var PLIST=null,PO={},PCH={},PSNAP={};
 function pFind(n){for(var i=0;i<(PLIST||[]).length;i++)if(PLIST[i].name===n)return PLIST[i];return null}
 function pSet(n,k,v){var s=pFind(n);if(!s)return;if(!PCH[n]){PCH[n]={};PSNAP[n]=JSON.parse(JSON.stringify(s))}
   PCH[n][k]=v;if(k==='av')s.eligible=v;else s[k]=v;
+  if(k==='type'&&s.eligible)s.canAvail=v!=='無';   // 身分改成「無」＝可上班時間關閉（開關跟著變）
   var o=PSNAP[n],same=k==='av'?o.eligible===v:JSON.stringify(o[k])===JSON.stringify(v);if(same)delete PCH[n][k];if(!Object.keys(PCH[n]).length){delete PCH[n];delete PSNAP[n]}
   drawPeople()}
 function pCancel(n){var o=PSNAP[n];if(o)for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=o;delete PCH[n];delete PSNAP[n];drawPeople()}
@@ -1726,7 +1727,7 @@ function drawPeople(){
         h+='<div class="psr'+(open?' open':'')+'" data-po="'+N+'"><span class="no">'+(i+1)+'</span><span class="nm">'+nameChip(s.name,s.bg,s.fg)+'</span><span class="prm">'+meta.map(function(x){return'<span>'+x+'</span>'}).join('')+'</span>'+
           '<span class="prd"><i class="'+(s.bound?'g':'')+'" title="LINE '+(s.bound?'已綁定':'未綁定')+'"></i><i class="'+(s.active?(s.submitted?'g':'o'):'')+'" title="本月'+(s.active?(s.submitted?'已填':'未填'):'無排班')+'"></i></span><span class="chev">'+(open?'▲':'▼')+'</span></div>';
         if(!open)return;
-        var avNote=s.eligible?(s.availFixed?'由「身分」決定；要關請把身分改成「無」':'已開放'+(s.avail?'，目前填的：'+esc(s.avail):'，<span style="color:#c0392b">還沒填</span>')):'開放後員工頁會多「可上班時間」分頁';
+        var avNote=s.eligible?(s.availFixed?(s.canAvail?'早PT／晚PT／PT櫃台預設開啟；關掉＝把身分改成「無」，員工頁就不會出現可上班時間':'已關閉（身分是「無」）；打開會把身分改回「學生」'):'已開放'+(s.avail?'，目前填的：'+esc(s.avail):'，<span style="color:#c0392b">還沒填</span>')):'開放後員工頁會多「可上班時間」分頁';
         h+='<div class="ppn">'+
           sec('基本資料',
             line('姓名','<input class="pin" data-rnv="'+N+'" value="'+N+'"><button class="g" data-rn="'+N+'">改名</button><small>所有月份假表會一起改</small>')+
@@ -1740,7 +1741,7 @@ function drawPeople(){
           sec('功能開關',
             (s.dept==='大主管'||s.admMain?(s.admMain?line('','<span class="ppill ok">主管理員</span><span class="lb" style="min-width:96px;margin-left:8px">管理頁</span><small>固定可以進管理頁</small>'):line('','<input type="checkbox" class="gsw" data-admsw="'+N+'"'+(s.admOn?' checked':'')+(ADM.main?'':' disabled')+'><span class="lb" style="min-width:96px">可進管理頁</span><small>'+(ADM.main?'打開後，他用 LINE 登入會多一顆「進入管理頁」按鈕':'只有周副可以修改')+'</small>')):'')+
             (s.flexDept?line('','<input type="checkbox" class="gsw" data-fxsw="'+N+'"'+(s.flexOn?' checked':'')+'><span class="lb" style="min-width:96px">彈性休假</span><small>打開才會出現在「彈休安排」和「設定 → 彈休設定」①～⑤ 的人員名單；關掉會從 ①～⑤ 全部拿掉</small>'):'')+
-            line('','<input type="checkbox" class="gsw" data-avsw="'+N+'"'+(s.eligible?' checked':'')+(s.eligible&&s.availFixed?' disabled':'')+'><span class="lb" style="min-width:96px">可上班時間</span><small>'+avNote+'</small>'))+
+            line('','<input type="checkbox" class="gsw" data-avsw="'+N+'"'+(s.availFixed?(s.canAvail?' checked':'')+' data-avfix="1"':(s.eligible?' checked':''))+'><span class="lb" style="min-width:96px">可上班時間</span><small>'+avNote+'</small>'))+
           (ADM.main&&!s.admMain&&s.bound&&(s.dept==='大主管'||s.dept==='小主管')?sec('主管理員',line('','<button class="g" data-xfer="'+N+'">把主管理員交給 '+N+'</button><small>交付後由他審核、收員工申請通知；你會變成一般管理員（他可以再關掉）</small>')):'')+
           (s.will?sec('寒暑假意願',line('',willBtns(s.name,s.will))):'')+
           sec('LINE',line('',s.bound?'<span class="ppill ok">已綁定</span><button class="g" data-ub="'+N+'">解除綁定</button><small>解除後要重新申請加入</small>':'<span class="ppill">未綁定</span><small>請本人用 LINE 登入申請加入，再到「待確認」核准</small>'))+
@@ -1779,7 +1780,13 @@ function drawPeople(){
       if(!confirm('確定把「主管理員」交給 '+n+'？\n\n・之後員工申請的 LINE 通知會傳給 '+n+'\n・只有 '+n+' 能設定誰可以進管理頁、再交付給別人\n・你會變成一般管理員'))return;
       if(!confirm('⚠️ 再確認一次\n\n真的要把主管理員交給 '+n+' 嗎？\n按「確定」就會馬上交付，之後要由 '+n+' 才能交還給你。')){toast('已取消，沒有交付');return}
       call('adminTransferMain',APIN,n).then(function(){alert('已把主管理員交給 '+n+'。頁面會重新整理。');location.reload()}).catch(err)}});
-    q('input[data-avsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.avsw,'av',c.checked)}});
+    q('input[data-avsw]').forEach(function(c){c.onchange=function(){var n=c.dataset.avsw;
+      if(!c.dataset.avfix){pSet(n,'av',c.checked);return}
+      /* 早PT／晚PT／PT櫃台：可上班時間由身分決定 → 關＝身分改「無」、開＝身分改回「學生」 */
+      var to=c.checked?'學生':'無';
+      if(!confirm(c.checked?'要打開 '+n+' 的可上班時間嗎？\n身分會改回「學生」（之後可以在「身分」改成「在職」）。':'要關掉 '+n+' 的可上班時間嗎？\n身分會改成「無」，他的員工頁就不會出現「可上班時間」。')){c.checked=!c.checked;return}
+      var sel=P.querySelector('select[data-type="'+n+'"]');if(sel)sel.value=to;
+      pSet(n,'type',to);toast(c.checked?'已改成：身分「學生」，按下面「儲存」才會生效':'已改成：身分「無」，按下面「儲存」才會生效')}});
     q('[data-psv]').forEach(function(b){b.onclick=function(){pSave(b.dataset.psv,b)}});
     q('[data-pcx]').forEach(function(b){b.onclick=function(){pCancel(b.dataset.pcx)}});
     [].forEach.call(document.querySelectorAll('[data-will]'),function(b){b.onclick=function(){setWill(b.dataset.w,b.dataset.will)}});
