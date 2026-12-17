@@ -32,6 +32,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .tabs button.on{background:#2f4fd0;color:#fff}
 /* 工作時數 */
 .hmh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hmh h3{margin:0;font-size:19px}.hnav{width:34px!important;height:34px;padding:0!important;font-size:16px}.hnav:disabled{opacity:.35}
+.mnv{white-space:nowrap;font-weight:700;font-size:14px!important;padding:6px 12px!important;width:auto!important;height:auto;color:#2f4fb8!important;background:#eef2ff!important;border-color:#eef2ff!important;border-radius:8px}.mnv:hover{background:#dfe6ff!important}.mnv:disabled{opacity:.35}
 .hfilt{display:inline-flex;border:1px solid #cfd6ea;border-radius:8px;overflow:hidden;margin-left:auto}.hfilt button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:13px;border-radius:0;width:auto}.hfilt button.on{background:#2f4fd0;color:#fff}
 #hoursCard{background:transparent;box-shadow:none;padding:0 0 100px}
 .hwin{flex-wrap:wrap}.hwin input{width:4.2em;margin:0;text-align:center}.hwin button{width:auto;padding:7px 14px;margin-left:6px}
@@ -736,7 +737,7 @@ function drawItin(){
     h+=it2Col(a.from,a.to,a.items,itRow);
   }else{ // 手機：單月＋當月說明
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
-    h+='<div class="bar"><span class="btn" id="itPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="itNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
+    h+='<div class="bar"><span class="btn mnv" id="itPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="itNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(a.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),a.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(function(x){return itRow(x)}).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }
@@ -1127,7 +1128,7 @@ function renderStaff(d){d.tip=d.tip1;
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
   $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
   VIEWYM=d.ym||null;
-  var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn" id="vprev" style="padding:2px 12px">‹</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn" id="vnext" style="padding:2px 12px">›</span>':'');
+  var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn mnv" id="vprev" style="padding:2px 12px">‹ '+pmo((+d.navPrev.slice(4)))+'月</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn mnv" id="vnext" style="padding:2px 12px">'+nmo((+d.navNext.slice(4)))+'月 ›</span>':'');
   if(d.inactive){
     $('sh').innerHTML=head;navBind(d);
     $('sbanner').innerHTML=d.longLeave?'<div class="banner warn"><b>你目前是長期休假中</b>，不需要劃假，也不會收到通知。要回來上班時，請聯絡周副。</div>':'<div class="banner warn">'+(d.will&&d.will.reply==='不要'?'你已回覆這次不回來上班，所以':d.month+' 月')+'沒有你的排班，不需要填寫。'+(d.months?'你的排班月份：'+esc(d.months)+' 月。':'')+'</div>';
@@ -1350,7 +1351,7 @@ function drawHours(){
     h+='</div></div>';
   }
   var o=hTotals();
-  $('hoursCard').innerHTML='<div class="hmh"><button class="g hnav" id="hPrev"'+(R.prev?'':' disabled')+'>‹</button><h3>'+(R.y-1911)+'年'+R.m+'月</h3><button class="g hnav" id="hNext"'+(R.next?'':' disabled')+'>›</button>'+
+  $('hoursCard').innerHTML='<div class="hmh"><button class="g mnv" id="hPrev"'+(R.prev?'':' disabled')+'>‹ '+pmo(R.m)+'月</button><h3>'+(R.y-1911)+'年'+R.m+'月</h3><button class="g mnv" id="hNext"'+(R.next?'':' disabled')+'>'+nmo(R.m)+'月 ›</button>'+
     '<div class="hfilt"><button data-hf="all"'+(HF==='all'?' class="on"':'')+'>全部日期</button><button data-hf="has"'+(HF==='has'?' class="on"':'')+'>只看有上班</button></div></div>'+
     '<div id="hSum">'+hSumH(o)+'</div>'+hMonthH()+
     '<div class="hcalw"><div class="hcal">'+c+'</div><div class="hlg"><span><i style="background:#dbe4ff"></i>4 小時內</span><span><i style="background:#8fa6f5"></i>4～8</span><span><i style="background:#2f4fd0"></i>8 以上</span><span><i style="background:#fdeeee"></i>休假</span>'+(hasB?'<span><i style="box-shadow:inset 0 0 0 2px #f59e0b"></i>特殊日</span>':'')+'<span class="g">點日期會跳到那一天</span></div></div>'+
@@ -1464,7 +1465,7 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
       var RP=p.rep?'<div style="margin-bottom:6px"><span class="rp">整月</span> 一般 <b>'+hFmt(p.rep.g*60)+'</b>'+Object.keys(p.rep.bd).map(function(k){return'、★'+R.m+'/'+k+' <b>'+hFmt(p.rep.bd[k]*60)+'</b>'}).join('')+' 小時（'+esc(p.rep.at)+' 回報）</div>':'';
       h+='<tr class="det"><td colspan="'+(n+3+ex)+'">'+RP+(L?'<div class="hdl">'+L+'</div>':RP?'':'<span class="muted">這個月沒有填。</span>')+'</td></tr>'}
   });
-  $('a-hours').innerHTML='<div class="hmh"><button class="g hnav" id="ahPrev">‹</button><h3>'+(R.y-1911)+'年'+R.m+'月 工作時數</h3><button class="g hnav" id="ahNext">›</button><span style="flex:1"></span><button class="p" id="ahX" style="width:auto">匯出 Excel</button></div>'+
+  $('a-hours').innerHTML='<div class="hmh"><button class="g mnv" id="ahPrev">‹ '+pmo(R.m)+'月</button><h3>'+(R.y-1911)+'年'+R.m+'月 工作時數</h3><button class="g mnv" id="ahNext">'+nmo(R.m)+'月 ›</button><span style="flex:1"></span><button class="p" id="ahX" style="width:auto">匯出 Excel</button></div>'+
     '<div class="muted" style="margin:8px 0 10px">員工自己在「時數小幫手」分頁填，填了就會出現在這裡。點名字看每天的時段和備註；有<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px;vertical-align:2px"></span>的格子有備註（滑過去看）。員工「複製給主管」目前：<b>'+(R.copy?'開放':'關閉')+'</b>（設定 → 一般設定 切換）</div>'+
     (R.bonusMissing?'<div class="banner warn">'+R.bonusMissing+' 年的特殊日還沒輸入。公司公布後請到「設定 → 特殊日」輸入，特殊日的時數才會分開算。</div>':'')+
     '<div class="hsum'+(hasB?' b3':'')+'" style="margin:0 0 12px"><div><b>'+fill+' / '+R.people.length+'</b><small>已填人數</small></div><div><b>'+hFmt(all)+'</b><small>全部合計（小時）</small></div>'+(hasB?'<div><b>'+hFmt(all-allB)+'</b><small>一般日</small></div><div class="bb"><b>'+hFmt(allB)+'</b><small>特殊日<i>'+Object.keys(B).map(function(k){return R.m+'/'+k+B[k]}).join('、')+'</i></small></div>':'')+'</div>'+
@@ -1606,12 +1607,20 @@ function rPend(res){
 
 /* ----- 假表總覽：表格 / 月曆 ----- */
 var MON={ym:null,view:'table',dept:'全部',data:null,sel:null,col:{}};
+function pmo(m){return m===1?12:m-1}function nmo(m){return m===12?1:m+1}   // 月份按鈕：上一個月、下一個月是幾月
 function shiftYm(ym,k){var y=+ym.slice(0,4),m=+ym.slice(4)+k;while(m>12){m-=12;y++}while(m<1){m+=12;y--}return''+y+(m<10?'0':'')+m}
 function dlB64(name,b64,mime){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([u],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(url);a.remove()},3000)}
+/* 假表總覽：打開停在今天的月份；讀過的月份先顯示上次的內容（蓋讀取中的貓）再換最新；讀完順便先讀好前後月 */
+var MCACHE={};
+function nowYm(){var n=new Date();return''+n.getFullYear()+(n.getMonth()<9?'0':'')+(n.getMonth()+1)}
+function mPre(ym){if(MCACHE[ym])return;MCACHE[ym]='讀取中';call('adminGetMonth',APIN,ym).then(function(d){MCACHE[ym]=d}).catch(function(){delete MCACHE[ym]})}
 function loadMonth(){
-  MON.ym=MON.ym||ADM.ym;
+  MON.ym=MON.ym||nowYm();
+  var ym=MON.ym,c=MCACHE[ym];
+  if(c&&typeof c==='object'){MON.data=c;drawMonth()}
   ld('a-month');
-  call('adminGetMonth',APIN,MON.ym).then(function(d){MON.data=d;drawMonth()}).catch(err);
+  call('adminGetMonth',APIN,ym).then(function(d){MCACHE[ym]=d;if(MON.ym!==ym)return;MON.data=d;drawMonth();   // 連續切月份時，舊的回應不要蓋掉現在的月份
+    setTimeout(function(){mPre(shiftYm(ym,-1));mPre(shiftYm(ym,1))},300)}).catch(err);
 }
 function filtered(){
   var rows=MON.data.rows,out=[],curHead=null,keep=true;
@@ -1622,7 +1631,7 @@ function drawMonth(){
   var d=MON.data,y=+MON.ym.slice(0,4),m=+MON.ym.slice(4);
   var people=d.exists?d.rows.filter(function(r){return!r.head}):[];
   var done=people.filter(function(r){return r.submitted}).length;
-  var h='<div class="bar"><span class="btn" id="mprev">‹</span><span class="mon">'+y+'年'+m+'月</span><span class="btn" id="mnext">›</span>'+
+  var h='<div class="bar"><span class="btn mnv" id="mprev">‹ '+pmo(m)+'月</span><span class="mon">'+y+'年'+m+'月</span><span class="btn mnv" id="mnext">'+nmo(m)+'月 ›</span>'+
     '<span class="seg"><span id="vt" class="'+(MON.view==='table'?'on':'')+'">表格</span><span id="vc" class="'+(MON.view==='cal'?'on':'')+'">月曆</span></span>';
   ['全部'].concat(ADM.depts.filter(function(x){return x!=='未分組'})).forEach(function(x){var on=x==='全部'?!(MON.ds&&MON.ds.length):!!(MON.ds&&MON.ds.indexOf(x)>=0);h+='<span class="fchip'+(on?' on':'')+'" data-d="'+esc(x)+'">'+(on&&x!=='全部'?'✓ ':'')+esc(x)+'</span>'});
   h+='<span class="muted" style="font-size:12.5px">（組別可以複選）</span>';
@@ -1889,7 +1898,7 @@ function drawItinAdmin(){
   if(!AITW){ /* 手機：和員工的預計行程同一個樣子（單月＋當月說明） */
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
     h='<div class="bar"><h3 style="margin:0">預計行程</h3></div>'+ctl+'<div class="banner ok" style="margin-top:8px">'+intro+'</div>'+
-      '<div class="bar"><span class="btn" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
+      '<div class="bar"><span class="btn mnv" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹ '+pmo(IM.m)+'月</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn mnv" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">'+nmo(IM.m)+'月 ›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(d.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),d.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(aiRow).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }else{ /* 電腦：和員工一樣，左月曆、右所有行程 */
@@ -1932,7 +1941,7 @@ function loadFlex(){
   ld('a-flex');call('adminFlex',APIN,FX.ym).then(function(d){FX.d=d;drawFlex()}).catch(function(e){$('a-flex').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
 }
 function drawFlex(){
-  var d=FX.d,h='<div class="bar"><span class="btn" id="fxp">‹</span><span class="mon">'+d.y+'年'+d.m+'月</span><span class="btn" id="fxn">›</span><span class="muted">正職（大主管、小主管、櫃台、MA）每月應休 <b>'+d.quota+'</b> 天</span></div>';
+  var d=FX.d,h='<div class="bar"><span class="btn mnv" id="fxp">‹ '+pmo(d.m)+'月</span><span class="mon">'+d.y+'年'+d.m+'月</span><span class="btn mnv" id="fxn">'+nmo(d.m)+'月 ›</span><span class="muted">正職（大主管、小主管、櫃台、MA）每月應休 <b>'+d.quota+'</b> 天</span></div>';
   h+='<div class="fxask"><div><b>匯入施總的班表</b><div class="muted" style="margin-top:2px">選 Excel 班表，名字下面寫「休2?」「休?」＝詢問他（數字＝本月第幾天休假），寫「休」「休2」＝直接安排、通知他（可支援、報到框都算）；可支援框名字下面寫班別＝請他支援。施總（N）、企廚不會問。<br>也可以在 LINE 把檔案直接轉傳給「劃假系統」官方帳號。</div>'+(d.lastImport?'<div class="fxlast">最新匯入：<b>'+esc(d.lastImport.file)+'</b>（'+fxH(d.lastImport.start)+'～'+fxH(d.lastImport.end)+'，'+esc(String(d.lastImport.at||'').slice(5).replace('-','/'))+' 從'+(d.lastImport.via==='管理頁'?'網頁':'LINE')+'匯入，加入 '+d.lastImport.n+' 件）</div>':'<div class="fxlast muted">還沒有匯入過班表</div>')+'</div>'+
      '<div class="fxr"><input type="file" id="fxfile" accept=".xlsx" style="display:none"><button class="p" id="fximp">選擇 Excel 班表</button></div></div>';
   var nx=d.next,fh=function(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]+'('+['日','一','二','三','四','五','六'][new Date(q[0],q[1]-1,q[2]).getDay()]+')'};
