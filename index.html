@@ -323,7 +323,10 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #sheet .sbox{padding:16px 14px 20px}#sheet .sh1{font-size:18px}#sheetS{max-height:25vh}#sheet .muted{font-size:14px;margin-bottom:4px!important}#sheet input{padding:10px 12px}#sheet .sbtn{margin-top:8px}
 #lineBtn{font-size:19px}
 .tabs button{font-size:16px;padding:12px 16px}
+#stabs button{flex:1 1 auto;padding:12px 6px;font-size:15px;white-space:nowrap}
 }
+/* 員工畫面上方分頁：「管理頁」也放在同一列（框線樣式，和一般分頁分開） */
+#stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
 .spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{opacity:.55;pointer-events:none}</style>
 </head>
@@ -358,8 +361,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
   <div id="staff" class="hide" style="max-width:640px;margin:0 auto">
     <div id="pwa" class="banner ok hide" style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>想像 App 一樣一點就開？</b><div id="pwaT" style="margin-top:4px"></div></div><button class="g" id="pwaX" style="flex:none">知道了</button></div>
 <div id="oaBox" class="banner ok hide" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><b>加入官方 LINE，才收得到通知</b></div><a id="oaBoxA" target="_blank" rel="noopener" style="flex:none;text-decoration:none;background:#06c755;color:#fff;border-radius:8px;padding:8px 14px;font-weight:600">加入</a><button class="g" id="oaBoxX" style="flex:none">已加入</button></div>
-<div id="toAdminBar" class="hide" style="margin-bottom:8px"><button class="p" id="toAdmin">進入管理頁</button></div>
-<div class="tabs hide" id="stabs"><button id="st-sched" class="on">我的假表</button><button id="st-cny" class="hide">過年假表</button><button id="st-avail">可上班時間</button><button id="st-itin">預計行程</button><button id="st-hours">時數小幫手</button></div>
+<div class="tabs hide" id="stabs"><button id="toAdmin" class="hide">管理頁</button><button id="st-sched" class="on">我的假表</button><button id="st-cny" class="hide">過年假表</button><button id="st-avail">可上班時間</button><button id="st-itin">預計行程</button><button id="st-hours">時數小幫手</button></div>
     <div class="card hide" id="availCard"></div>
 <div class="card hide" id="itinCard"></div>
 <div class="card hide" id="hoursCard"></div><button class="htop" id="hTop" title="回到最上面">↑</button>
@@ -667,7 +669,7 @@ function itMonth(y,m,max,full){itLanes();
 function drawItin(){
   var a=ITN,wide=itWide(),fp=a.from.split('-'),tp=a.to.split('-');
   var h='<div class="bar"><h3 style="margin:0">預計行程</h3><button class="p" id="itNew">＋ 新增我的行程</button></div>'+
-   '<div class="banner ok" style="margin-top:8px">大家預填的出行、指定班等行程都在這裡，<b>新增前先看看有沒有撞到</b>（新增後要等周副確認才會生效）（同一天有 2 人以上<b>出行／其他</b>會標橘色；虛線框是指定班，不算撞假）。可填到 <b>'+esc(fmtD(a.to))+'</b>；假表建立時會自動帶入。</div>';
+   (a.tip?'<div class="banner ok" style="margin-top:8px;white-space:pre-line">'+esc(a.tip)+'</div>':'');   // 周副在「設定 → 提示語」自己改
   if(wide){ // 電腦／iPad：半年總覽
     h+='<div class="itms">';
     var y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1];
@@ -989,7 +991,7 @@ function drawItinNews(d){var L=d.itinNews||[],h='',ic={'出行':'✈️','指定
 function tipFill(t,to,m){return esc(t||'').replace(/\{截止日\}/g,esc(to)).replace(/\{月\}/g,esc(m)).replace(/\n/g,'<br>')}
 function renderStaff(d){d.tip=d.tip1;
   willBar(d);drawItinNews(d);
-  $('toAdminBar').classList.toggle('hide',!d.isAdmin);
+  $('toAdmin').classList.toggle('hide',!d.isAdmin);
   $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail);$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
   VIEWYM=d.ym||null;
   var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn" id="vprev" style="padding:2px 12px">‹</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn" id="vnext" style="padding:2px 12px">›</span>':'');
@@ -1849,9 +1851,10 @@ function loadSettings(){
       '<div class="grow gcol"><span class="gt"><b>假表存放的雲端資料夾</b><small>底下會自動分成「更新假表／116年1月」（每次匯出，同一天會覆蓋）、「歷史假表」和「時數小幫手歷史」（每月 15 號封存上個月）。目前：'+(s.exportFolder&&s.exportFolder.url?'<a href="'+esc(s.exportFolder.url)+'" target="_blank">'+esc(s.exportFolder.name)+'</a>':esc((s.exportFolder&&s.exportFolder.name)||'劃假系統假表'))+(s.exportFolder&&s.exportFolder.custom?'':'（預設）')+'。要換的話，在 Google 雲端打開資料夾、複製網址貼在下面；留空＝改回預設</small></span>'+
       '<div style="display:flex;gap:8px;margin-top:6px"><input id="s_xfold" class="ginp" style="margin:0" placeholder="https://drive.google.com/drive/folders/…"><button class="g" id="s_xfsave" style="width:auto;white-space:nowrap">儲存資料夾</button></div></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="s_xnow">現在匯出一次並傳給我</button></div></div></div>'+
-      '<div class="gsec" style="--c:#0891b2;--c1:#ecfeff"><div class="gsh"><div class="gic">💬</div><div><b>員工第一次填寫的提示語</b><small>員工第一次打開某個月的假表時，最上面看到的這段話。寫 {截止日} 會換成截止日期；留空＝用系統預設</small></div></div><div class="gsb">'+
+      '<div class="gsec" style="--c:#0891b2;--c1:#ecfeff"><div class="gsh"><div class="gic">💬</div><div><b>提示語</b><small>員工畫面上的說明文字。假表：員工第一次打開某個月時最上面看到的話，寫 {截止日} 會換成截止日期。留空＝用系統預設（灰字）</small></div></div><div class="gsb">'+
       '<div class="grow gcol"><span class="gt"><b>每月假表</b></span><textarea id="s_tip1" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tip1:'')+'">'+esc(s.tips&&s.tips.tip1!==(s.tipDef&&s.tipDef.tip1)?s.tips.tip1:'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>過年假表</b></span><textarea id="s_tipc" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tipCny:'')+'">'+esc(s.tips&&s.tips.tipCny!==(s.tipDef&&s.tipDef.tipCny)?s.tips.tipCny:'')+'</textarea></div>'+
+      '<div class="grow gcol"><span class="gt"><b>預計行程上方說明</b><small>「預計行程」分頁最上面的綠色說明，每次打開都會看到；可以換行</small></span><textarea id="s_tipi" class="ginp" rows="6" placeholder="'+esc(s.tipDef?s.tipDef.tipItin||'':'')+'">'+esc(s.tips&&s.tips.tipItin&&s.tips.tipItin!==(s.tipDef&&s.tipDef.tipItin)?s.tips.tipItin:'')+'</textarea></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="s_tipsave">儲存提示語</button></div></div></div>'+
       '<div class="gsec" style="--c:#7c3aed;--c1:#f5f3ff"><div class="gsh"><div class="gic">⏱️</div><div><b>工作時數</b><small>員工在「時數小幫手」分頁記每天上下班時間；你在管理頁「工作時數」看每個人、匯出 Excel</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>員工可以「複製給主管」貼到 LINE</b><small>開＝員工頁最下面有「複製給主管」按鈕；關＝隱藏，改成只在管理頁看</small></span><input type="checkbox" id="s_hcopy" class="gsw"'+(s.hoursCopy!==false?' checked':'')+'></label></div></div>'+
@@ -1865,7 +1868,7 @@ function loadSettings(){
     $('s_from').oninput=ex;$('s_to').oninput=ex;ex();loadFlexMsg();loadBonus();loadXtpl();
     var stSel=function(k){SET_TAB=k;[].forEach.call(document.querySelectorAll('#a-settings [data-sp]'),function(p){p.classList.toggle('hide',p.dataset.sp!==k)});[].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.classList.toggle('on',t.dataset.st===k)})};
     [].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.onclick=function(){stSel(t.dataset.st)}});stSel(SET_TAB||'gen');
-    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
+    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
     $('s_hcopy').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursCopy',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開放：員工可以複製時數貼到 LINE':'已關閉：員工頁不再顯示「複製給主管」')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xauto').onchange=function(){var cb=this,on=cb.checked;call('adminExportAuto',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每週二、五 18:00 自動匯出並傳 LINE':'已關閉自動匯出')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xfsave').onclick=function(){var b=this;b.disabled=true;call('adminSetExportFolder',APIN,$('s_xfold').value).then(function(f){b.disabled=false;toast('之後會存到「'+f.name+'」');loadSettings()}).catch(function(e){b.disabled=false;err(e)})};
