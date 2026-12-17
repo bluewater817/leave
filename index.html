@@ -729,9 +729,11 @@ function itParentOf(c,all,byId){
 }
 function itGroup(list,all){
   all=all||list;var byId={};all.forEach(function(x){byId[x.id]=x});
-  var out=[],seen={};
+  var out=[],seen={},n0=new Date(),td=n0.getFullYear()+'-'+p2(n0.getMonth()+1)+'-'+p2(n0.getDate());   /* 日子已經過的不列（員工頁、管理頁都一樣；頁面開著過了半夜也會拿掉） */
   list.forEach(function(x){var p=itParentOf(x,all,byId)||x;if(seen[p.id])return;seen[p.id]=1;
     var fx=p.kind==='出行'?all.filter(function(c){return c!==p&&itParentOf(c,all,byId)===p}).sort(function(a,b){return a.s<b.s?-1:1}):[];
+    if(fx.reduce(function(m,c){return c.e>m?c.e:m},p.e)<td)return;   /* 整組（含出發前一天、回來隔天的指定班）都過了 */
+    fx=fx.filter(function(c){return c.e>=td});
     out.push(fx.length?Object.assign({},p,{_fx:fx}):p)});
   return out.sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0});
 }
