@@ -40,6 +40,9 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .cwk .d.sel{box-shadow:0 0 0 2px #304fd0;background:#eef2ff}.cwk .d.chg{box-shadow:0 0 0 2px #7c3aed;background:#f5f0ff}.cwk .d.pnd{outline:2px dashed #22c55e;outline-offset:-2px}.cwk .d.na{opacity:.45}.cwk .pz{display:block;font-size:9.5px;color:#16a34a;margin-top:2px}
 .cc{display:inline-block;border-radius:6px;padding:2px 3px;font-size:12px;font-weight:800;min-width:26px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}.cc.w{background:#e3ecff;color:#2346a8}.cc.off{background:#fde2e2;color:#b91c1c}.cc.must{background:#dc2626;color:#fff}.cc.e{color:#b9c0d0}
 .cpk{margin-top:6px;border:1px solid #dfe5f5;border-radius:12px;padding:10px;background:#f8faff;font-size:13px}.cpk .t{font-weight:800;margin-bottom:6px}.cpk .o{display:inline-block;border:1px solid #d5dbec;border-radius:8px;padding:6px 11px;margin:2px;font-weight:700;background:#fff;font-size:14px;color:#1d2433;cursor:pointer}.cpk .o.on{background:#304fd0;color:#fff;border-color:#304fd0}.cpk .o.cvr.on{background:#ef4444;border-color:#ef4444;color:#fff}.cpk .o.cvm.on{background:#b91c1c;border-color:#b91c1c;color:#fff}.cpk input{width:130px;margin-left:4px;display:inline-block}.cpk .was{margin-top:6px;color:#6d28d9}
+#svtip{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:9998;display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid #16a34a;border-radius:18px;padding:10px 20px 10px 10px;box-shadow:0 10px 30px rgba(20,60,30,.25);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;max-width:92vw}
+#svtip.on{opacity:1;transform:translate(-50%,0)}#svtip img{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 4px #e3f5f1}#svtip b{display:block;color:#16a34a;font-size:21px}#svtip span{font-size:16px;color:#38425c;font-weight:700;white-space:nowrap}
+#svtip b{max-width:70vw;line-height:1.35}#svtip.long b{font-size:17px}#svtip.warn{border-color:#f59e0b;padding-left:20px}#svtip.warn img{display:none}#svtip.warn b{color:#b45309}
 .dnbg{position:fixed;inset:0;background:rgba(20,28,50,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:9999}.dnbg.on{display:flex}
 .dnbox{background:#fff;border-radius:22px;width:100%;max-width:330px;text-align:center;padding:22px 20px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:dnpop .35s ease}@keyframes dnpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 .dnimg{width:168px;height:168px;border-radius:50%;margin:4px auto 16px;overflow:hidden;background:#eef0f6;position:relative}.dnimg img{width:100%;height:100%;display:block}.dnimg.noimg img{display:none}.dnimg.noimg::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#fff;background:#22a447}
@@ -486,7 +489,8 @@ var BUSYB=null;function busy(b){BUSYB=b;return b}
 /* 自動「處理中」：記住剛點的按鈕或開關，接下來第一個「寫入」請求就讓它變灰並顯示處理中（只讀資料的請求不算，所以切分頁、切月份不受影響） */
 var RD_FNS=['getInit','getJoinState','getMySchedule','getMyAvail','getMyItin','getMyCny','getMyHours','adminLogin','adminStaff','adminPending','adminPendingAll','adminGetMonth','adminTerm','adminItin','adminLog','adminFlex','adminHours','adminGetSettings','adminGetCny','adminOpenStatus','adminGetFlexMsg','adminGetBonus','adminReqNotifyList','adminItinPending','adminGetExportTpl','adminJoins','adminCardFor','adminSchedPreview','adminAvailPending'];
 var LASTB=null,LASTT=0;
-document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button,input[type=checkbox]');if(!t||t.closest('#atabs,#stabs')||t.classList.contains('mnv'))return;LASTB=t;LASTT=Date.now()},true);
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button,input[type=checkbox]');LASTB=(t&&!t.closest('#atabs,#stabs')&&!t.classList.contains('mnv'))?t:null;LASTT=Date.now()},true);   // 點的不是按鈕（格子、輸入框…）就清掉，免得打字存檔時把之前按過的按鈕變成「處理中」
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='checkbox')))LASTB=null},true);
 document.addEventListener('change',function(e){var t=e.target;if(t&&(t.tagName==='SELECT'||t.type==='checkbox')){LASTB=t;LASTT=Date.now()}},true);
 function call(fn){var b=BUSYB,rd=RD_FNS.indexOf(fn)>=0;BUSYB=null;
   if(!b&&!rd&&LASTB&&Date.now()-LASTT<60000&&document.body.contains(LASTB))b=LASTB;
@@ -503,7 +507,8 @@ function callRaw(fn){var a=[].slice.call(arguments,1);
     return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(String(j.error).replace(/^Error:\s*/,''));return j.result},function(){throw new Error('連線失敗，請確認網路後再試')});
   }
   return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(new Error((e&&e.message||String(e)).replace(/^Error:\s*/,'')))})[fn].apply(null,a)})}
-function toast(t){var e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},2600)}
+function toast(t){var ad=$('admin');if(ad&&!ad.classList.contains('hide')&&typeof showTip==='function'){var ok=/^(已|好的)/.test(String(t));return showTip(ok?'✓ '+t:t,'',!ok)}   // 管理頁：改成下方提示卡（員工頁維持原本小字）
+  var e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(function(){e.style.opacity=0},2600)}
 function show(id){var sf=$('staff'),ad=$('admin');if(sf.parentNode!==ad.parentNode)ad.parentNode.insertBefore(sf,ad);
   ['splash','login','bind','staff','admin'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$('logout').classList.toggle('hide',id==='login'||id==='splash');
   if(id==='login')prepLogin()}
@@ -1720,11 +1725,19 @@ function drawMonth(){
   $('vt').onclick=function(){MON.view='table';drawMonth()};$('vc').onclick=function(){MON.view='cal';drawMonth()};
   [].forEach.call($('a-month').querySelectorAll('.fchip'),function(c){c.onclick=function(){var x=c.dataset.d;MON.ds=MON.ds||[];if(x==='全部')MON.ds=[];else{var k=MON.ds.indexOf(x);if(k>=0)MON.ds.splice(k,1);else MON.ds.push(x)}drawMonth()}});
 }
+/* 假表總覽改好一格：畫面下方中間跳出「✓ 已儲存＋改了什麼」，3 秒後淡出 */
+var SVT=null;
+/* 管理頁的提示卡（畫面下方中間，3 秒消失）：成功＝綠框＋蓋章貓；提醒（warn）＝橘框、不放圖 */
+function showTip(title,sub,warn){var e=$('svtip');if(!e){e=document.createElement('div');e.id='svtip';e.innerHTML='<img alt=""><div><b></b><span></span></div>';document.body.appendChild(e);var im=e.querySelector('img');im.onerror=function(){im.style.display='none'};im.src='cards/done_stamp.jpg'}   // 蓋章貓（使用者選的）
+  e.classList.toggle('warn',!!warn);e.classList.toggle('long',String(title).length>16);e.querySelector('b').textContent=title;var sp=e.querySelector('span');sp.textContent=sub||'';sp.style.display=sub?'':'none';
+  e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(SVT);SVT=setTimeout(function(){e.classList.remove('on')},3000)}
+function saveTip(name,lbl,v){showTip('✓ 已儲存',name+'　'+lbl+' → '+(v||'（清空）'))}
 function saveCell(inp,name,day){
   call('adminSetCell',APIN,MON.ym,name,day,inp.value).then(function(res){
     var r=MON.data.rows.filter(function(x){return x.name===name})[0];r.values[day-1]=inp.value.trim();if(res&&res.updated)r.updated=res.updated;
     r.off=r.values.filter(function(x){return x==='休'||x==='必休'}).length;
-    inp.dataset.o=inp.value;inp.className=inp.className.replace(/\b(off|must|class|ask|full|shift)\b/g,'').trim()+' '+cls(inp.value.trim());toast('已儲存');
+    inp.dataset.o=inp.value;inp.className=inp.className.replace(/\b(off|must|class|ask|full|shift)\b/g,'').trim()+' '+cls(inp.value.trim());
+    saveTip(name,(+MON.ym.slice(4))+'/'+day+'（'+((MON.data.weekdays||[])[day-1]||'')+'）',inp.value.trim());   // 下方明顯的「已儲存」提示，3 秒後消失
     if(MON.view==='table'){var t=inp.closest('tr').querySelector('td.t');if(t)t.textContent=r.off+' 天';var em=inp.closest('tr').querySelector('em');if(em&&r.updated)em.textContent='✓ '+r.updated}
   }).catch(function(e){inp.value=inp.dataset.o;err(e)});
 }
