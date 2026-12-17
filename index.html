@@ -1529,9 +1529,15 @@ function err(e){alert(e.message)}
 var OSX={};
 function cnyBox(c){if(!c||!c.configured)return'';var md=function(s){var p=s.split('-');return+p[1]+'/'+(+p[2])};return '<div class="banner '+(c.confirmed?'ok':'warn')+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>過年假表（'+md(c.from)+'～'+md(c.to)+'）：'+(c.open?'開放填寫中':c.confirmed?'會自動開放':'已取消開放')+'</b><div class="muted" style="margin-top:2px">員工填寫期間 '+md(c.oFrom)+'～'+md(c.oTo)+' 中午 12 點；'+(c.confirmed?'開放日早上自動開放並 LINE 通知大家，填的內容直接寫進月假表。':'已取消，按「確認開放過年假表」恢復。')+'</div></div><button class="'+(c.confirmed?'g':'p')+'" id="ccf">'+(c.confirmed?'取消開放':'確認開放過年假表')+'</button></div>'}
 function openBox(o){return cnyBox(o.cny)+'<div class="banner '+(o.confirmed?'ok':'warn')+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>'+o.m+' 月劃假：'+(o.confirmed?'已開放':'尚未開放')+'</b><div class="muted" style="margin-top:2px">開放日期每月 '+o.from+'～'+o.to+' 日；'+(o.confirmed?'員工現在可以劃 '+o.m+' 月的假。':'你按「確認開放」之後，員工才能開始劃 '+o.m+' 月的假。')+'</div></div><button class="'+(o.confirmed?'g':'p')+'" id="ocf">'+(o.confirmed?'取消開放':'確認開放 '+o.m+' 月劃假')+'</button></div>'}
+/* 待確認：先顯示上次的結果（讀取中的貓蓋在上面），一個請求拿齊後再換成最新的 */
 function loadPending(){
+  var C=null;try{C=JSON.parse(localStorage.getItem('pendc')||'null')}catch(e){}
+  if(C&&C.who===ADM.name&&!$('a-pending').firstChild)try{rPend(C.res)}catch(e){}
   ld('a-pending');
-  Promise.all([call('adminPending',APIN),call('adminJoins',APIN),call('adminAvailPending',APIN),call('adminOpenStatus',APIN),call('adminItinPending',APIN)]).then(function(res){
+  call('adminPendingAll',APIN).then(function(res){try{localStorage.setItem('pendc',JSON.stringify({who:ADM.name,res:res}))}catch(e){}rPend(res)}).catch(err);
+}
+function rPend(res){
+  {
     var d=res[0],J=res[1],joins=J.items,AP=res[2],IP=res[4]||[];
     var h='',hI='';
     if(IP.length){
@@ -1595,7 +1601,7 @@ function loadPending(){
         call('adminDecide',APIN,ids,ok,nids).then(function(r){nfail(r);toast(ok?'已 OK '+r.ok+' 筆，假表已自動更新'+(nids.length?'；'+nids.length+' 筆已通知大家':''):'已標為再討論 '+r.ok+' 筆，假表維持原樣');loadPending()}).catch(err)};
       $('pok').onclick=function(){go(true)};$('pno').onclick=function(){go(false)};
     }
-  }).catch(err);
+  }
 }
 
 /* ----- 假表總覽：表格 / 月曆 ----- */
