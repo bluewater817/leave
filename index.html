@@ -486,7 +486,6 @@ call('getInit').then(function(d){
   INIT=d;fillCodes(d.codes);
   if(d.oaUrl){OAURL=d.oaUrl;$('oaBindA').href=d.oaUrl;$('oaBoxA').href=d.oaUrl;$('oaBind').classList.remove('hide');oaBoxUpd()}
   $('oaBoxX').onclick=function(){localStorage.setItem('oaX','1');$('oaBox').classList.add('hide')};
-  $('title').textContent='線上劃假系統｜'+d.year+'年'+d.month+'月';
 }).catch(function(e){$('lmsg').textContent=e.message});
 
 function showBind(){
