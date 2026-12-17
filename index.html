@@ -842,11 +842,11 @@ function termCard(){
     if(T.pend)h+='<div class="banner warn" style="margin:8px 0 4px">你的'+esc(r.kind)+'修改申請<b>等待周副確認中</b>，確認後才會更新。</div>';
     h+=done?(T.today>dsh(r.end,90)?'<button class="p" id="tvNew">新的寒暑假來了，回報新日期</button>':''):'<button class="g" id="tvBtn">'+(T.started?'申請修改':'修改')+esc(r.kind)+'資料</button>'+(T.started?'<div class="m2" style="margin-top:4px">'+esc(r.kind)+'已經開始，修改要等周副確認才會生效。</div>':'');
     if(!seas){
-      var td=T.today,after=td>=r.end,openN=td>=dsh(r.end,-14)&&td<=dsh(r.end,60);
+      var td=T.today,after=td>=r.end,of=T.openFrom||dsh(r.end,-14),openN=td>=of&&td<=dsh(r.end,60);
       var stg=function(title,sub,pill,tbl,btn,note){return'<div class="stg"><div class="stgh"><b>'+title+'</b> '+pill+'</div><div class="m2">'+sub+'</div>'+(tbl||'')+(btn||'')+(note?'<div class="m2" style="margin-top:6px">'+note+'</div>':'')+'</div>'};
       var pt=function(c,t){return'<span class="tpill '+c+'">'+t+'</span>'};
       h+='<div class="m2" style="margin:12px 0 2px">新學期每週可上班時間：<b>兩個都要按「確定」</b>，按了會自動更新到每月假表。</div>';
-      h+=stg('① 選修前課表','開學前先填（選修還沒出來時的課表）。開學日起，假表先照這份帶入。',r.newv?pt('t4','已確定 ✓'):(openN?pt('t5','還沒確定'):pt('t1','未開放')),r.newv?avTable(r.newv,r.newv.map(function(x){return avAll(x)?'a':''}),true):'',(openN&&!after)?'<button class="'+(r.newv?'g':'p')+'" id="tnPre">'+(r.newv?'修改選修前課表':'填選修前課表')+'</button>':'',after?'開學後選修前課表已鎖定，不能再改。':((!openN&&!r.newv)?'開學前 14 天（'+fmtTD(dsh(r.end,-14))+' 起）開放填寫，系統會 LINE 提醒你。':'開學前都可以修改，開學日起鎖定。'));
+      h+=stg('① 選修前課表','開學前先填（選修還沒出來時的課表）。開學日起，假表先照這份帶入。',r.newv?pt('t4','已確定 ✓'):(openN?pt('t5','還沒確定'):pt('t1','未開放')),r.newv?avTable(r.newv,r.newv.map(function(x){return avAll(x)?'a':''}),true):'',(openN&&!after)?'<button class="'+(r.newv?'g':'p')+'" id="tnPre">'+(r.newv?'修改選修前課表':'填選修前課表')+'</button>':'',after?'開學後選修前課表已鎖定，不能再改。':((!openN&&!r.newv)?fmtTD(of)+' 起開放填寫（開始劃開學那個月的假），系統會 LINE 提醒你。':'開學前都可以修改，開學日起鎖定。'));
       h+=stg('② 選修後課表','開學後選修確定，再填這份。確定後會取代你的每週可上班時間。',r.postv?pt('t4','已確定 ✓'):(after?pt('t5','還沒確定'):pt('t1','開學後開放')),r.postv?avTable(r.postv,r.postv.map(function(x){return avAll(x)?'a':''}),true):'',(after&&openN&&(!r.postv||td<=dsh(r.end,14)))?'<button class="'+(r.postv?'g':'p')+'" id="tnPost">'+(r.postv?'修改選修後課表':'填選修後課表')+'</button>':'',(after&&!r.postv)?'請在開學後 10 天內（'+fmtTD(dsh(r.end,10))+' 前）回報選修完成。':((after&&r.postv)?(td<=dsh(r.end,14)?'填錯了可以按「修改選修後課表」重新確定（開學後 14 天內，到 '+fmtTD(dsh(r.end,14))+'）。':'開學超過 14 天，選修後課表已鎖定。'):''));
     }
   }
