@@ -1039,7 +1039,7 @@ function willBar(d){
   else if(d.will.reply==='不要')el.innerHTML='<div class="banner bad">你已回覆「這次不回來上班」，所以不需要劃假。如果按錯了，請聯絡周副。</div>';
   else el.innerHTML=vt;
   if($('ttGo'))$('ttGo').onclick=function(){showStaffTab('avail');window.scrollTo(0,0)};
-  var go=function(r){$('wYes')&&($('wYes').disabled=true);$('wNo')&&($('wNo').disabled=true);call('saveMyWill',TOKEN,r).then(function(){if(r==='要'){alert('謝謝你回來支援！\n接著請填寫寒暑假開始時間、支援截止時間和每週可以上班的時段，再到「我的假表」填假。');enterStaff().then(function(){$('st-term').classList.remove('hide');showStaffTab('term')})}else{toast('已回覆：不回來上班，已通知周副');enterStaff()}}).catch(function(e){alert(e.message)})};
+  var go=function(r){$('wYes')&&($('wYes').disabled=true);$('wNo')&&($('wNo').disabled=true);call('saveMyWill',TOKEN,r).then(function(x){if(x&&x.already){okBox('你已經回覆過了','你之前已經在 LINE 回覆「'+(x.reply==='要'?'要回來上班':'不回來上班')+'」，不用再回覆一次。要更改請聯絡周副。');enterStaff();return}if(r==='要'){alert('謝謝你回來支援！\n接著請填寫寒暑假開始時間、支援截止時間和每週可以上班的時段，再到「我的假表」填假。');enterStaff().then(function(){$('st-term').classList.remove('hide');showStaffTab('term')})}else{toast('已回覆：不回來上班，已通知周副');enterStaff()}}).catch(function(e){alert(e.message)})};
   if($('wYes')){$('wYes').onclick=function(){go('要')};$('wNo').onclick=function(){go('不要')}}
 }
 /* 預計行程通知：別人新增的行程（彈休有開的人才看得到），按「知道了」就消失 */
@@ -1083,10 +1083,10 @@ function cnyStTxt(c){if(!c||!c.configured)return'目前：<b>還沒設定</b>，
 /* 第一次填寫的提示語（周副在設定改）：{截止日}、{月} 會換成實際內容 */
 function tipFill(t,to,m){return esc(t||'').replace(/\{截止日\}/g,esc(to)).replace(/\{月\}/g,esc(m)).replace(/\n/g,'<br>')}
 /* 「加入官方 LINE」提示：後台確認已是好友就不顯示；確認不是好友就顯示；查不到才看自己按過「已加入」沒 */
-var OAURL='',OAF=null;
-function oaBoxUpd(){if(!OAURL)return;$('oaBox').classList.toggle('hide',OAF===true||(OAF===null&&!!localStorage.getItem('oaX')))}
+var OAURL='',OAF=null,OAW=true;/* OAW：還沒查完是不是好友 → 先不顯示，避免一閃就消失 */
+function oaBoxUpd(){if(!OAURL)return;$('oaBox').classList.toggle('hide',OAW||OAF===true||(OAF===null&&!!localStorage.getItem('oaX')))}
 function renderStaff(d){d.tip=d.tip1;
-  if(d.oaFriend===true||d.oaFriend===false){OAF=d.oaFriend;oaBoxUpd()}
+  OAW=false;if(d.oaFriend===true||d.oaFriend===false)OAF=d.oaFriend;oaBoxUpd();
   willBar(d);drawItinNews(d);
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
   $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
@@ -1125,7 +1125,7 @@ function renderStaff(d){d.tip=d.tip1;
     if(!on&&!confirm('取消「交給公司排」，改成自己填？'))return;
     this.disabled=true;call('saveMyCo',TOKEN,on).then(function(){toast(on?'已交給公司排':'已取消，請自己填休假');enterStaff()}).catch(function(e){alert(e.message);enterStaff()})};
   [].forEach.call($('sbanner').querySelectorAll('[data-bx]'),function(x){x.onclick=function(){try{localStorage.setItem(bxk(x.dataset.bx),'1')}catch(e){}var p=x.closest('.banner');if(p)p.remove()}});
-  [].forEach.call($('sbanner').querySelectorAll('[data-fy],[data-fn]'),function(x){x.onclick=function(){var y=!!x.dataset.fy,id=x.dataset.fy||x.dataset.fn;x.disabled=true;call('saveMyFlex',TOKEN,id,y).then(function(r){toast(r.kind==='指定'?(r.status==='同意'?'好的，已幫你指定 '+r.shift+' 班':'好的，不指定'):r.shift?(r.status==='同意'?'謝謝你！已排支援 '+r.shift:'好的，了解'):(r.status==='同意'?'已排休假'+(r.note||''):'好的，不排休假'));enterStaff()}).catch(function(e){alert(e.message);x.disabled=false})}});
+  [].forEach.call($('sbanner').querySelectorAll('[data-fy],[data-fn]'),function(x){x.onclick=function(){var y=!!x.dataset.fy,id=x.dataset.fy||x.dataset.fn;x.disabled=true;call('saveMyFlex',TOKEN,id,y).then(function(r){if(r&&r.already){okBox('你已經回覆過了','這件事你之前已經在 LINE 回覆過了，不用再回覆一次（畫面已幫你更新）。要更改請聯絡周副。');enterStaff();return}toast(r.kind==='指定'?(r.status==='同意'?'好的，已幫你指定 '+r.shift+' 班':'好的，不指定'):r.shift?(r.status==='同意'?'謝謝你！已排支援 '+r.shift:'好的，了解'):(r.status==='同意'?'已排休假'+(r.note||''):'好的，不排休假'));enterStaff()}).catch(function(e){alert(e.message);x.disabled=false})}});
   VALS=[];ORIG=[];
   for(var i=0;i<d.days;i++){var v=d.pending.hasOwnProperty(i+1)?d.pending[i+1]:d.values[i];VALS.push(v);ORIG.push(v)}
   $('days').innerHTML='';
