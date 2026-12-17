@@ -146,11 +146,10 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .grow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;margin:0;cursor:pointer}.grow+.grow{border-top:1px dashed #e6eaf3}.grow.gcol{display:block;cursor:default}.gt b{display:block;font-size:14px;color:#1d2433}.gt small{color:#778;font-size:12.5px;font-weight:400}
 .gsw{appearance:none;-webkit-appearance:none;position:relative;width:48px!important;height:28px;border-radius:999px;background:#d6dbe8;flex:none;margin:0;padding:0;border:0;cursor:pointer;transition:background .2s}.gsw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:left .2s}.gsw:checked{background:#16a34a}.gsw:checked::after{left:23px}
 .ginp{width:100%;padding:10px 12px;border:1.5px solid #cfd6ea;border-radius:12px;font-size:14px;margin-top:6px}
-.gtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.glab{font-size:12.5px;color:#667;font-weight:700}.gdt{display:flex;align-items:center;gap:6px;border:1.5px solid #cfd6ea;border-radius:12px;padding:4px 8px;margin-top:6px;background:#fff}.gdt input{border:0;padding:6px 2px;width:100%;min-width:0;margin:0;font-size:14px;background:transparent}.gdt i{font-style:normal;color:#99a}
+.glab{font-size:12.5px;color:#667;font-weight:700}.gdt{display:flex;align-items:center;gap:6px;border:1.5px solid #cfd6ea;border-radius:12px;padding:4px 8px;margin-top:6px;background:#fff}.gdt input{border:0;padding:6px 2px;width:100%;min-width:0;margin:0;font-size:14px;background:transparent}.gdt i{font-style:normal;color:#99a}
 .gpill{display:inline-block;background:#fff4e5;color:#b45309;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;vertical-align:middle}
 .gbtnr{display:flex;justify-content:flex-end;margin-top:12px}.gbtn{width:auto;background:var(--c)!important;border-color:var(--c)!important;padding:9px 20px}
 .gnote{font-size:12.5px;color:#778;margin-top:4px}.gsave{position:sticky;bottom:0;background:linear-gradient(180deg,#fff0,#fff 35%);padding:14px 0 4px;display:flex;justify-content:flex-end;z-index:4}.gsave button{width:auto;padding:11px 28px;font-size:15px;box-shadow:0 2px 8px #2f4fd055}
-@media(max-width:560px){.gtwo{grid-template-columns:1fr}}
 .stabs{display:flex;gap:6px;margin:4px 0 12px;position:sticky;top:0;z-index:5;background:#fff;padding:6px 0}.stabs span{flex:1;text-align:center;padding:10px 6px;border-radius:10px;background:#eef1fb;color:#334;font-weight:700;cursor:pointer;font-size:14px}.stabs span.on{background:#2f4fd0;color:#fff}[data-sp].hide{display:none}
 .kxb{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--kc)}.kxb button{width:auto;padding:7px 18px;margin:0;font-size:14px}.kxb button.p{background:var(--kc);border-color:var(--kc)}
 .fmk.kx.lock textarea{background:#f8fafc;color:#556}.fmk.kx.lock button.fmc{cursor:default;opacity:.85}.fmk.kx.ing{box-shadow:0 0 0 4px var(--kb),0 0 0 6px var(--kc)}.kxing{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:var(--kc);border-radius:999px;padding:1px 8px}
@@ -329,6 +328,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
 .spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{opacity:.55;pointer-events:none}
+.cnyst{margin:4px 0 6px;padding:9px 12px;border-radius:10px;background:#fff;border:1px dashed #fca5a5;font-size:14px;line-height:1.6}.cnyst b.on{color:#15803d}
 /* 時數小幫手：整月直接輸入 */
 .hmBtn{width:100%;margin:10px 0 2px}
 .hrep,.hmon{margin:10px 0 2px;padding:12px 14px;border-radius:12px;background:#ecfdf3;border:1px solid #a7e3bf;line-height:1.7}
@@ -997,6 +997,11 @@ function drawItinNews(d){var L=d.itinNews||[],h='',ic={'出行':'✈️','指定
   [].forEach.call($('itnews').querySelectorAll('[data-itok]'),function(b){b.onclick=function(){done([b.dataset.itok])}});
   if($('itAll'))$('itAll').onclick=function(){done(L.map(function(n){return n.id}))};
 }
+/* 設定頁：過年假表目前狀態 */
+function cnyStTxt(c){if(!c||!c.configured)return'目前：<b>還沒設定</b>，三個日期都填好按「儲存」。';
+  var f=function(s){var p=s.split('-').map(Number);return p[1]+'/'+p[2]+'（'+WKN[new Date(p[0],p[1]-1,p[2]).getDay()]+'）'};
+  var td=(window.MT&&MT.today)||new Date().toISOString().slice(0,10);
+  return'年假 <b>'+f(c.from)+'～'+f(c.to)+'</b>　目前：'+(c.open?'<b class="on">開放填寫中</b>，'+f(c.oTo)+'中午 12 點截止':td<c.oFrom?(c.confirmed?'<b>'+f(c.oFrom)+' 早上自動開放</b>':'<b>已取消開放</b>'):td>c.to?'<b>過年已經結束</b>':'<b>已截止</b>（'+f(c.oTo)+'中午 12 點）')}
 /* 第一次填寫的提示語（周副在設定改）：{截止日}、{月} 會換成實際內容 */
 function tipFill(t,to,m){return esc(t||'').replace(/\{截止日\}/g,esc(to)).replace(/\{月\}/g,esc(m)).replace(/\n/g,'<br>')}
 function renderStaff(d){d.tip=d.tip1;
@@ -1224,7 +1229,7 @@ function drawHours(){
     '<div class="hfilt"><button data-hf="all"'+(HF==='all'?' class="on"':'')+'>全部日期</button><button data-hf="has"'+(HF==='has'?' class="on"':'')+'>只看有上班</button></div></div>'+
     '<div id="hSum">'+hSumH(o)+'</div>'+hMonthH()+
     '<div class="hcalw"><div class="hcal">'+c+'</div><div class="hlg"><span><i style="background:#dbe4ff"></i>4 小時內</span><span><i style="background:#8fa6f5"></i>4～8</span><span><i style="background:#2f4fd0"></i>8 以上</span><span><i style="background:#fdeeee"></i>休假</span>'+(hasB?'<span><i style="box-shadow:inset 0 0 0 2px #f59e0b"></i>特殊日</span>':'')+'<span class="g">點日期會跳到那一天</span></div></div>'+
-    (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。填了就自動存。</div>':'<div class="banner warn" style="margin-top:10px">這個月已經過了，只能看、不能改。</div>')+
+    (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。填了就自動存。</div>':'<div class="banner warn" style="margin-top:10px">上個月的時數已經在 1 號中午 12 點截止，只能看、不能改（以公司記的為準）。</div>')+
     '<div style="margin-top:12px">'+(h||'<div class="muted" style="padding:14px 4px">這個月還沒有記任何時數。</div>')+'</div>'+
     '<div class="hfoot"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+(R.copy?'<button id="hCopy">複製給主管</button>':'')+'</div>';
   $('hPrev').onclick=function(){if(R.prev)loadHours(R.prev)};$('hNext').onclick=function(){if(R.next)loadHours(R.next)};
@@ -1390,7 +1395,7 @@ function backToStaff(){
 function err(e){alert(e.message)}
 
 var OSX={};
-function cnyBox(c){if(!c||!c.configured)return'';var md=function(s){var p=s.split('-');return+p[1]+'/'+(+p[2])};return '<div class="banner '+(c.confirmed?'ok':'warn')+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>過年假表（'+md(c.from)+'～'+md(c.to)+'）：'+(c.confirmed?'已開放':'尚未開放')+'</b><div class="muted" style="margin-top:2px">員工填寫期間 '+md(c.oFrom)+'～'+md(c.oTo)+'；'+(c.confirmed?'期間內員工可以填，填的內容直接寫進月假表。':'你按「確認開放」之後，到了開放日員工才能填。')+'</div></div><button class="'+(c.confirmed?'g':'p')+'" id="ccf">'+(c.confirmed?'取消開放':'確認開放過年假表')+'</button></div>'}
+function cnyBox(c){if(!c||!c.configured)return'';var md=function(s){var p=s.split('-');return+p[1]+'/'+(+p[2])};return '<div class="banner '+(c.confirmed?'ok':'warn')+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>過年假表（'+md(c.from)+'～'+md(c.to)+'）：'+(c.open?'開放填寫中':c.confirmed?'會自動開放':'已取消開放')+'</b><div class="muted" style="margin-top:2px">員工填寫期間 '+md(c.oFrom)+'～'+md(c.oTo)+' 中午 12 點；'+(c.confirmed?'開放日早上自動開放並 LINE 通知大家，填的內容直接寫進月假表。':'已取消，按「確認開放過年假表」恢復。')+'</div></div><button class="'+(c.confirmed?'g':'p')+'" id="ccf">'+(c.confirmed?'取消開放':'確認開放過年假表')+'</button></div>'}
 function openBox(o){return cnyBox(o.cny)+'<div class="banner '+(o.confirmed?'ok':'warn')+'" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>'+o.m+' 月劃假：'+(o.confirmed?'已開放':'尚未開放')+'</b><div class="muted" style="margin-top:2px">開放日期每月 '+o.from+'～'+o.to+' 日；'+(o.confirmed?'員工現在可以劃 '+o.m+' 月的假。':'你按「確認開放」之後，員工才能開始劃 '+o.m+' 月的假。')+'</div></div><button class="'+(o.confirmed?'g':'p')+'" id="ocf">'+(o.confirmed?'取消開放':'確認開放 '+o.m+' 月劃假')+'</button></div>'}
 function loadPending(){
   ld('a-pending');
@@ -1871,9 +1876,11 @@ function loadSettings(){
       '<div class="gsec" style="--c:#d97706;--c1:#fff7e6"><div class="gsh"><div class="gic">⚙️</div><div><b>特殊情況 <span class="gpill">平常不用動</span></b><small>只有臨時要調整才需要改</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>現在就開放填寫</b><small>不管今天幾號，員工隨時都能填；用完記得關掉</small></span><input type="checkbox" id="s_force" class="gsw"'+(s.force?' checked':'')+'></label>'+
       '<div class="grow gcol"><span class="gt"><b>讓員工填「別的月份」</b><small>平常系統會自動填下個月，留空就對了</small></span><input id="s_ov" class="ginp" value="'+esc(s.override)+'" placeholder="例：202702（＝2027 年 2 月）　不用就留空"></div></div></div>'+
-      '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">🧧</div><div><b>過年假表（提早預排）</b><small>員工會多一個「過年假表」分頁；存好後到「待確認」按「確認開放過年假表」才會開放</small></div></div><div class="gsb">'+
-      '<div class="gtwo"><div><div class="glab">過年假表日期</div><div class="gdt"><input id="c_from" type="date" value="'+esc(cy.from||'')+'"><i>～</i><input id="c_to" type="date" value="'+esc(cy.to||'')+'"></div></div>'+
-      '<div><div class="glab">員工可以填的時間</div><div class="gdt"><input id="c_of" type="date" value="'+esc(cy.oFrom||'')+'"><i>～</i><input id="c_ot" type="date" value="'+esc(cy.oTo||'')+'"></div></div></div>'+
+      '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">🧧</div><div><b>過年假表（提早預排）</b><small>每年過年日期不一樣，在這裡設定。開放日早上自動開放，並用 LINE 通知大家；截止前 2 天提醒還沒填的人；截止日中午 12 點關閉，當天早上催繳（自動／手動跟「LINE 催繳」的假表設定一樣）。</small></div></div><div class="gsb">'+
+      '<div class="cnyst">'+cnyStTxt(cy)+'</div>'+
+      '<div class="grow gcol"><span class="gt"><b>① 年假期間</b><small>員工要填的那幾天（例：小年夜前到初五後）</small></span><div class="gdt"><input id="c_from" type="date" value="'+esc(cy.from||'')+'"><i>～</i><input id="c_to" type="date" value="'+esc(cy.to||'')+'"></div></div>'+
+      '<div class="grow gcol"><span class="gt"><b>② 開放填寫日</b><small>這天早上自動開放、通知大家</small></span><input id="c_of" class="ginp" type="date" value="'+esc(cy.oFrom||'')+'"></div>'+
+      '<div class="grow gcol"><span class="gt"><b>③ 截止日（中午 12 點）</b><small>前 2 天提醒、當天早上催繳、中午 12 點關閉</small></span><input id="c_ot" class="ginp" type="date" value="'+esc(cy.oTo||'')+'"></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="c_save">儲存過年假表</button></div></div></div>'+
       '<div class="gsec" style="--c:#0d9488;--c1:#f0fdfa"><div class="gsh"><div class="gic">📤</div><div><b>自動匯出 Excel</b><small>每週二、五 18:00 匯出本月假表（下個月已建立也一起）存到雲端，用 LINE 傳檔案連結給你</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>開啟自動匯出</b><small>Google 排程會在 18:00～19:00 之間執行</small></span><input type="checkbox" id="s_xauto" class="gsw"'+(s.exportAuto?' checked':'')+'></label>'+
@@ -1884,10 +1891,11 @@ function loadSettings(){
       '<div class="grow gcol"><span class="gt"><b>每月假表</b></span><textarea id="s_tip1" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tip1:'')+'">'+esc(s.tips&&s.tips.tip1!==(s.tipDef&&s.tipDef.tip1)?s.tips.tip1:'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>過年假表</b></span><textarea id="s_tipc" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tipCny:'')+'">'+esc(s.tips&&s.tips.tipCny!==(s.tipDef&&s.tipDef.tipCny)?s.tips.tipCny:'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>預計行程上方說明</b><small>「預計行程」分頁最上面的綠色說明，每次打開都會看到；可以換行</small></span><textarea id="s_tipi" class="ginp" rows="6" placeholder="'+esc(s.tipDef?s.tipDef.tipItin||'':'')+'">'+esc(s.tips&&s.tips.tipItin&&s.tips.tipItin!==(s.tipDef&&s.tipDef.tipItin)?s.tips.tipItin:'')+'</textarea></div>'+
+      '<div class="grow gcol"><span class="gt"><b>開放通知備註</b><small>每月開放填寫時，LINE 通知大家的卡片上，接在「X 月假表開放填寫了，X/X 中午 12 點截止。」後面的文字；寫 {月} 會換成月份；可以換行</small></span><textarea id="s_tipo" class="ginp" rows="5" placeholder="'+esc(s.tipDef?s.tipDef.tipOpen||'':'')+'">'+esc(s.tips&&s.tips.tipOpen&&s.tips.tipOpen!==(s.tipDef&&s.tipDef.tipOpen)?s.tips.tipOpen:'')+'</textarea></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="s_tipsave">儲存提示語</button></div></div></div>'+
       '<div class="gsec" style="--c:#7c3aed;--c1:#f5f3ff"><div class="gsh"><div class="gic">⏱️</div><div><b>工作時數</b><small>員工在「時數小幫手」分頁記每天上下班時間；你在管理頁「工作時數」看每個人、匯出 Excel</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>員工可以「複製給主管」貼到 LINE</b><small>開＝員工頁最下面有「複製給主管」按鈕；關＝隱藏，改成只在管理頁看</small></span><input type="checkbox" id="s_hcopy" class="gsw"'+(s.hoursCopy!==false?' checked':'')+'></label></div></div>'+
-      '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">📣</div><div><b>LINE 催繳</b><small>假表：截止當天早上 9 點；時數：每月 1 號早上檢查上個月。關＝手動：先把名單傳給你，你按「催促」才發給員工。開＝自動：時間到直接催員工，再把結果傳給你。大家都交了也會通知你。</small></div></div><div class="gsb">'+
+      '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">📣</div><div><b>LINE 催繳</b><small>假表、時數都是中午 12 點截止。假表：截止當天早上 9 點檢查；時數：每月 1 號早上 9 點檢查上個月（1 號中午 12 點截止，之後鎖住）。關＝手動：先把名單傳給你，你按「催促」才發給員工。開＝自動：時間到直接催員工，再把結果傳給你。大家都交了也會通知你。</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>假表：自動催促</b><small>'+(s.urge&&s.urge.leave==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）')+'</small></span><input type="checkbox" id="s_urgeL" class="gsw"'+(s.urge&&s.urge.leave==='自動'?' checked':'')+'></label>'+
       '<label class="grow"><span class="gt"><b>工作時數：自動催促</b><small>'+(s.urge&&s.urge.hours==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）')+'</small></span><input type="checkbox" id="s_urgeH" class="gsw"'+(s.urge&&s.urge.hours==='自動'?' checked':'')+'></label></div></div>'+
       '<div class="gnote">💬 LINE 通知（有人申請時推送給周副）要在試算表選單「劃假系統 → 設定 LINE 通知」設定。</div>'+
@@ -1900,14 +1908,14 @@ function loadSettings(){
     $('s_from').oninput=ex;$('s_to').oninput=ex;ex();loadFlexMsg();loadBonus();loadXtpl();
     var stSel=function(k){SET_TAB=k;[].forEach.call(document.querySelectorAll('#a-settings [data-sp]'),function(p){p.classList.toggle('hide',p.dataset.sp!==k)});[].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.classList.toggle('on',t.dataset.st===k)})};
     [].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.onclick=function(){stSel(t.dataset.st)}});stSel(SET_TAB||'gen');
-    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
+    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value,$('s_tipo').value).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
     [['s_urgeL','leave','假表'],['s_urgeH','hours','工作時數']].forEach(function(u){$(u[0]).onchange=function(){var cb=this,md=cb.checked?'自動':'手動';
       call('adminSetUrge',APIN,u[1],md).then(function(r){var m=r[u[1]];cb.checked=m==='自動';cb.closest('label').querySelector('small').textContent=m==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）';toast(u[2]+'催繳改成'+m)}).catch(function(e){cb.checked=!cb.checked;err(e)})}});
     $('s_hcopy').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursCopy',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開放：員工可以複製時數貼到 LINE':'已關閉：員工頁不再顯示「複製給主管」')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xauto').onchange=function(){var cb=this,on=cb.checked;call('adminExportAuto',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每週二、五 18:00 自動匯出並傳 LINE':'已關閉自動匯出')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xfsave').onclick=function(){var b=this;b.disabled=true;call('adminSetExportFolder',APIN,$('s_xfold').value).then(function(f){b.disabled=false;toast('之後會存到「'+f.name+'」');loadSettings()}).catch(function(e){b.disabled=false;err(e)})};
     $('s_xnow').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportNow',APIN).then(function(r){b.disabled=false;b.textContent='現在匯出一次並傳給我';toast(r.err?'匯出了，但 LINE 沒送到：'+r.err:'已傳到你的 LINE：'+r.list.map(function(x){return x.name}).join('、'))}).catch(function(e){b.disabled=false;b.textContent='現在匯出一次並傳給我';err(e)})};
-    $('c_save').onclick=function(){call('adminSaveCny',APIN,{from:$('c_from').value,to:$('c_to').value,oFrom:$('c_of').value,oTo:$('c_ot').value}).then(function(){toast('已儲存過年假表設定（到「待確認」按確認開放才會開放）')}).catch(err)};
+    $('c_save').onclick=function(){call('adminSaveCny',APIN,{from:$('c_from').value,to:$('c_to').value,oFrom:$('c_of').value,oTo:$('c_ot').value}).then(function(r){document.querySelector('.cnyst').innerHTML=cnyStTxt(r);toast('已儲存過年假表設定')}).catch(err)};
     $('s_save').onclick=function(){
       call('adminSaveSettings',APIN,{from:$('s_from').value,to:$('s_to').value,override:$('s_ov').value,force:$('s_force').checked}).then(function(){toast('已儲存')}).catch(err)};
   }).catch(err);
