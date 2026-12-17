@@ -168,6 +168,16 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .fxd{border:1px solid #e9ecf5;border-radius:8px;min-height:50px;padding:2px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}.fxd b{font-size:12.5px}.fxd.we{background:#fff7f7}.fxd.hl{background:#fff4d6}.fxd.on{box-shadow:inset 0 0 0 2px #6366f1}.fxd .c{font-size:11px;padding:0 3px}
 .fxm.sp{font-size:11px;padding:1px 3px}#fxpop{position:fixed;inset:0;background:rgba(20,25,45,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}#fxpop.hide{display:none}.fxpb{background:#fff;border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:560px;max-height:80vh;overflow:auto}@media(min-width:701px){#fxpop{align-items:center}.fxpb{border-radius:18px}}
 .fxpt{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fxbig{width:100%;padding:13px;font-size:16px}.fxsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.fxsh button{display:flex;flex-direction:column;align-items:center;padding:8px 4px}.fxsh button b{font-size:16px}.fxsh small{font-size:11.5px;color:#667}.fxpf{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.aved{margin:4px 0 10px;max-width:760px}
+.avwk{display:grid;grid-template-columns:64px repeat(7,minmax(56px,1fr));border:1px solid #e1e6f5;border-radius:12px;overflow:hidden;background:#fff}
+.avwk>div{padding:8px 4px;text-align:center;border-right:1px solid #eef0f7;border-bottom:1px solid #eef0f7;min-height:22px;display:flex;align-items:center;justify-content:center}
+.avwk .h{background:#f4f6fb;font-weight:700}.avwk .we{color:#c0392b}.avwk .g{background:#f8faff;font-weight:700;color:#55607a;grid-column:1}
+.avwk .cell{cursor:pointer}.avwk .cell:hover{background:#f0f4ff}.avwk .cell.sel{background:#e8eefc;box-shadow:inset 0 0 0 2px #2f5fe0}
+.aved .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:14px}.aved .chip.e{background:#fff4d6;color:#8a5a00}.aved .chip.l{background:#e3ecff;color:#2346a8}.aved .chip.all{background:#dff5e5;color:#1b7a3a}.aved .no{color:#9aa3b8;font-size:13px}
+.avpick{margin-top:10px;padding:10px 12px;border:1px solid #dfe5f5;border-radius:12px;background:#f8faff}.avpick b{display:inline-block;min-width:44px}
+.avpick .pk{border:1px solid #cfd6ea;background:#fff;border-radius:8px;padding:4px 10px;margin:3px;font-size:14px;font-weight:700;color:#1d2433;cursor:pointer}.avpick .pk small{display:block;font-size:11px;font-weight:400;color:#6b7591}
+.avpick .pk.on{background:#2f5fe0;color:#fff;border-color:#2f5fe0}.avpick .pk.on small{color:#dfe7ff}.avpick .g.on{background:#e8eefc;border-color:#2f5fe0;color:#2f5fe0}.avpick .avx{float:right}
+.avob{margin-right:8px}.avob.on{background:#e8eefc;border-color:#2f5fe0;color:#2f5fe0}
 .fxwrap{overflow:auto;max-width:100%;border:1px solid #e1e6f5;border-radius:12px}.fxt{border-collapse:separate;border-spacing:0;font-size:13px}.fxt th,.fxt td{border-bottom:1px solid #eef0f7;border-right:1px solid #f1f3f9;text-align:center;padding:3px 2px;min-width:40px;height:40px;vertical-align:middle}
 .fxt thead th{position:sticky;top:0;background:#f6f8fe;z-index:2;font-size:13px;line-height:1.1}.fxt thead th small{display:block;font-size:11px;color:#889;font-weight:400}.fxt th.we,.fxt th.we small{color:#c33}.fxt th.hl{background:#ffe9a8}
 .fxt .fxn{position:sticky;left:0;background:#fff;z-index:1;text-align:left;padding:3px 8px;min-width:84px;white-space:nowrap}.fxt thead .fxn{z-index:3;background:#f6f8fe}.fxnb{font-size:10.5px;color:#b45309}
@@ -1686,6 +1696,35 @@ function bindCal(){
 var PLIST=null,PO={},PCH={},PSNAP={};
 /* 人員管理：部門、身分、顏色、開關改了先只改畫面（PCH 記著），按這個人的「儲存變更」才存，而且只重讀這個人 */
 function pFind(n){for(var i=0;i<(PLIST||[]).length;i++)if(PLIST[i].name===n)return PLIST[i];return null}
+/* 人員管理：可上班時間「查看／編輯」——每天早班 1 個、晚班 1 個（或整天都可以），改完按「儲存變更」才生效 */
+var AVO={};
+function avGrp(g){return((ADM&&ADM.shifts)||[]).filter(function(x){return x.group===g})}
+function avOk(){return avGrp('早班').concat(avGrp('晚班')).map(function(x){return x.code})}
+function avPick(day,g){var L=avGrp(g).filter(function(x){return day.indexOf(x.code)>=0});if(!L.length)return'';   // 舊資料一天有好幾個：取時間最長的
+  L.sort(function(a,b){var A=rg(a.time),B=rg(b.time);return(B?B[1]-B[0]:0)-(A?A[1]-A[0]:0)});return L[0].code}
+var AVSEL={};   // 人員管理可上班時間：目前點開的是哪一天（樣式 A：一週格子，點一格下面出現那天的班別按鈕）
+function avDay(d){var ok=avOk(),all=!!(ok.length&&ok.every(function(c){return d.indexOf(c)>=0}));return{all:all,e:all?'':avPick(d,'早班'),l:all?'':avPick(d,'晚班')}}
+function avEdBox(s){var D=s.availDays||[[],[],[],[],[],[],[]],N=esc(s.name),sel=AVSEL[s.name],WD=[1,2,3,4,5,6,0];
+  var X=WD.map(function(w){return avDay(D[w]||[])});
+  var h='<div class="aved">'+(s.availDays?'':'<div class="banner warn" style="margin:0 0 8px">他還沒填，點下面的格子就可以直接幫他填。</div>')+'<div class="avwk">';
+  h+='<div class="h"></div>'+WD.map(function(w){return'<div class="h'+(w===0||w===6?' we':'')+'">'+'日一二三四五六'[w]+'</div>'}).join('');
+  h+='<div class="g" style="grid-row:2">早班</div><div class="g" style="grid-row:3">晚班</div>';
+  WD.forEach(function(w,i){var x=X[i],col=i+2,on=sel===w?' sel':'',at=' data-avc="'+N+'" data-w="'+w+'"';
+    if(x.all){h+='<div class="cell'+on+'"'+at+' style="grid-column:'+col+';grid-row:2/4"><span class="chip all">全天</span></div>';return}
+    if(!x.e&&!x.l){h+='<div class="cell'+on+'"'+at+' style="grid-column:'+col+';grid-row:2/4"><span class="no">上班或上課</span></div>';return}
+    h+='<div class="cell'+on+'"'+at+' style="grid-column:'+col+';grid-row:2">'+(x.e?'<span class="chip e">'+esc(x.e)+'</span>':'<span class="no">—</span>')+'</div>';
+    h+='<div class="cell'+on+'"'+at+' style="grid-column:'+col+';grid-row:3">'+(x.l?'<span class="chip l">'+esc(x.l)+'</span>':'<span class="no">—</span>')+'</div>'});
+  h+='</div>';
+  if(sel!=null){var x=X[WD.indexOf(sel)],pk=function(g,v){return avGrp(g).map(function(o){return'<button class="pk'+(!x.all&&o.code===v?' on':'')+'" data-avp="'+N+'" data-g="'+(g==='早班'?'e':'l')+'" data-c="'+esc(o.code)+'">'+esc(o.code)+'<small>'+esc(o.time||'')+'</small></button>'}).join('')};
+    h+='<div class="avpick"><div style="margin-bottom:6px"><b>週'+'日一二三四五六'[sel]+'</b> <small>點一下選、再點一下取消；早班、晚班各選一個</small><button class="g avx" data-avx="'+N+'">完成</button></div>'+
+      '<div><b>早班</b>'+pk('早班',x.e)+'</div><div><b>晚班</b>'+pk('晚班',x.l)+'</div>'+
+      '<div style="margin-top:6px"><button class="g'+(x.all?' on':'')+'" data-avp="'+N+'" data-g="all">整天都可以</button> <button class="g'+(!x.all&&!x.e&&!x.l?' on':'')+'" data-avp="'+N+'" data-g="none">整天不行（上班或上課）</button></div></div>'}
+  else h+='<small style="display:block;margin-top:6px">點某一天的格子就可以改。</small>';
+  return h+'<small style="display:block;margin-top:6px">幫他改＝直接生效（不用他再送申請），會自動更新之後的假表；他還沒處理的申請會被取代。改完按右下角「儲存變更」。</small></div>'}
+function avSetDay(n,w,g,c){var s=pFind(n);if(!s)return;var D=(s.availDays||[[],[],[],[],[],[],[]]).map(function(d){return(d||[]).slice()}),x=avDay(D[w]),nd;
+  if(g==='all')nd=avOk().slice();else if(g==='none')nd=[];
+  else{var e=x.e,l=x.l;if(g==='e')e=e===c?'':c;else l=l===c?'':c;nd=[e,l].filter(Boolean)}
+  D[w]=nd;pSet(n,'availDays',D)}
 function pSet(n,k,v){var s=pFind(n);if(!s)return;if(!PCH[n]){PCH[n]={};PSNAP[n]=JSON.parse(JSON.stringify(s))}
   PCH[n][k]=v;if(k==='av')s.eligible=v;else s[k]=v;
   if(k==='type'&&s.eligible)s.canAvail=v!=='無';   // 身分改成「無」＝可上班時間關閉（開關跟著變）
@@ -1742,7 +1781,8 @@ function drawPeople(){
           sec('功能開關',
             (s.dept==='大主管'||s.admMain?(s.admMain?line('','<span class="ppill ok">主管理員</span><span class="lb" style="min-width:96px;margin-left:8px">管理頁</span><small>固定可以進管理頁</small>'):line('','<input type="checkbox" class="gsw" data-admsw="'+N+'"'+(s.admOn?' checked':'')+(ADM.main?'':' disabled')+'><span class="lb" style="min-width:96px">可進管理頁</span><small>'+(ADM.main?'打開後，他用 LINE 登入會多一顆「進入管理頁」按鈕':'只有周副可以修改')+'</small>')):'')+
             (s.flexDept?line('','<input type="checkbox" class="gsw" data-fxsw="'+N+'"'+(s.flexOn?' checked':'')+'><span class="lb" style="min-width:96px">彈性休假</span><small>打開才會出現在「彈休安排」和「設定 → 彈休設定」①～⑤ 的人員名單；關掉會從 ①～⑤ 全部拿掉</small>'):'')+
-            line('','<input type="checkbox" class="gsw" data-avsw="'+N+'"'+(s.availFixed?(s.canAvail?' checked':'')+' data-avfix="1"':(s.eligible?' checked':''))+'><span class="lb" style="min-width:96px">可上班時間</span><small>'+avNote+'</small>'))+
+            line('','<input type="checkbox" class="gsw" data-avsw="'+N+'"'+(s.availFixed?(s.canAvail?' checked':'')+' data-avfix="1"':(s.eligible?' checked':''))+'><span class="lb" style="min-width:96px">可上班時間</span>'+(s.canAvail?'<button class="g avob'+(AVO[s.name]?' on':'')+'" data-avo="'+N+'">'+(AVO[s.name]?'收起':'查看／編輯')+'</button>':'')+'<small>'+avNote+'</small>')+
+            (s.canAvail&&AVO[s.name]?avEdBox(s):''))+
           (ADM.main&&!s.admMain&&s.bound&&(s.dept==='大主管'||s.dept==='小主管')?sec('主管理員',line('','<button class="g" data-xfer="'+N+'">把主管理員交給 '+N+'</button><small>交付後由他審核、收員工申請通知；你會變成一般管理員（他可以再關掉）</small>')):'')+
           (s.will?sec('寒暑假意願',line('',willBtns(s.name,s.will))):'')+
           sec('LINE',line('',s.bound?'<span class="ppill ok">已綁定</span><button class="g" data-ub="'+N+'">解除綁定</button><small>解除後要重新申請加入</small>':'<span class="ppill">未綁定</span><small>請本人用 LINE 登入申請加入，再到「待確認」核准</small>'))+
@@ -1788,6 +1828,10 @@ function drawPeople(){
       if(!confirm(c.checked?'要打開 '+n+' 的可上班時間嗎？\n身分會改回「學生」（之後可以在「身分」改成「在職」）。':'要關掉 '+n+' 的可上班時間嗎？\n身分會改成「無」，他的員工頁就不會出現「可上班時間」。')){c.checked=!c.checked;return}
       var sel=P.querySelector('select[data-type="'+n+'"]');if(sel)sel.value=to;
       pSet(n,'type',to);toast(c.checked?'已改成：身分「學生」，按下面「儲存」才會生效':'已改成：身分「無」，按下面「儲存」才會生效')}});
+    q('[data-avo]').forEach(function(b){b.onclick=function(){var n=b.dataset.avo;AVO[n]=!AVO[n];drawPeople()}});
+    q('[data-avc]').forEach(function(el){el.onclick=function(){var n=el.dataset.avc,w=+el.dataset.w;AVSEL[n]=AVSEL[n]===w?null:w;drawPeople()}});
+    q('[data-avp]').forEach(function(el){el.onclick=function(){avSetDay(el.dataset.avp,AVSEL[el.dataset.avp],el.dataset.g,el.dataset.c)}});
+    q('[data-avx]').forEach(function(el){el.onclick=function(){AVSEL[el.dataset.avx]=null;drawPeople()}});
     q('[data-psv]').forEach(function(b){b.onclick=function(){pSave(b.dataset.psv,b)}});
     q('[data-pcx]').forEach(function(b){b.onclick=function(){pCancel(b.dataset.pcx)}});
     [].forEach.call(document.querySelectorAll('[data-will]'),function(b){b.onclick=function(){setWill(b.dataset.w,b.dataset.will)}});
