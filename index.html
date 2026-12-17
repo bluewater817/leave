@@ -651,7 +651,7 @@ function p2(n){return(n<10?'0':'')+n}
 var LDH='<div class="ldx"><div class="ldv"></div><div class="ldt">資料讀取中…</div><div class="spin"></div></div>';   /* 貓咪翻桌曆（Gemini 影片抽 29 格：loading-cat-v.webp） */   /* 貓咪翻桌曆：loading-cat.jpg 4 格輪播 */
 function ld(id){var e=document.getElementById(id);if(!e.firstChild||/^\s*(載入中|資料讀取中)/.test(e.textContent)){e.innerHTML=LDH;return}
   /* 已經有畫面（例如換月份）：舊畫面變淡，超過 0.6 秒浮出貓咪「資料讀取中…」；新內容一換上就恢復（最多 30 秒保險） */
-  e.classList.add('stale');var o=new MutationObserver(function(){e.classList.remove('stale');o.disconnect()});o.observe(e,{childList:true});setTimeout(function(){o.disconnect();e.classList.remove('stale')},30000)}
+  e.classList.add('stale');var o=new MutationObserver(function(){e.classList.remove('stale');o.disconnect()});o.observe(e,{childList:true});setTimeout(function(){o.disconnect();e.classList.remove('stale')},120000)}   // 讀完才拿掉貓（最多 2 分鐘，避免卡住）
 function loadItin(){
   ld('itinCard');
   call('getMyItin',TOKEN).then(function(a){ITN=a;ITW=itWide();var p=a.from.split('-');if(!IM)IM={y:+p[0],m:+p[1]};ISEL=ISEL||a.from;drawItin()}).catch(function(e){$('itinCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
@@ -1693,7 +1693,8 @@ function pSet(n,k,v){var s=pFind(n);if(!s)return;if(!PCH[n]){PCH[n]={};PSNAP[n]=
   drawPeople()}
 function pCancel(n){var o=PSNAP[n];if(o)for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=o;delete PCH[n];delete PSNAP[n];drawPeople()}
 function pSave(n,b){var ch=PCH[n];if(!ch)return;b.disabled=true;b.textContent='儲存中…';
-  call('adminSaveStaffOne',APIN,n,ch).then(function(r){for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=r;delete PCH[n];delete PSNAP[n];drawPeople();toast('已儲存 '+n+' 的變更')})
+  call('adminSaveStaffOne',APIN,n,ch).then(function(r){for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=r;delete PCH[n];delete PSNAP[n];drawPeople();toast('已儲存 '+n+' 的變更');
+    ALAST.people=0;setTimeout(loadPeople,300)})   // 存好後再重新讀一次最新資料，畫面才不會顯示舊的說明
     .catch(function(e){b.disabled=false;b.textContent='儲存變更';err(e)})}
 function psaveBar(n){var ch=PCH[n],c=ch?Object.keys(ch).length:0,N=esc(n);
   return'<div class="psave'+(c?' on':'')+'"><span>'+(c?'有 '+c+' 項變更還沒儲存':'部門、身分、顏色、開關改完，按右邊「儲存變更」')+'</span>'+(c?'<button class="g" data-pcx="'+N+'">取消</button>':'')+'<button class="p" data-psv="'+N+'"'+(c?'':' disabled')+'>儲存變更</button></div>'}
@@ -1774,8 +1775,8 @@ function drawPeople(){
     q('select[data-fxd]').forEach(function(sel){sel.onchange=function(){var n=sel.dataset.fxd,s=pFind(n),a=(s.fixedDays||['','','','','','','']).slice();a[+sel.dataset.w]=sel.value;pSet(n,'fixedDays',a)}});
     q('input[data-llsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.llsw,'longLeave',c.checked)}});
     q('input[data-admsw]').forEach(function(c){c.onchange=function(){var on=c.checked,n=c.dataset.admsw;
-      if(!confirm(on?'讓 '+n+' 可以進管理頁？（可以看到所有人的假表、設定，也能核准／駁回）':'關閉 '+n+' 的管理頁權限？'))return void(c.checked=!on);
-      call('adminSetAdmin',APIN,n,on).then(function(){toast(on?n+' 已可以進管理頁':n+' 已不能進管理頁');reload()}).catch(function(e){c.checked=!on;err(e)})}});
+      if(!confirm(on?'讓 '+n+' 可以進管理頁？（可以看到所有人的假表、設定，也能核准／駁回）\n按下面「儲存變更」才會生效。':'關閉 '+n+' 的管理頁權限？\n按下面「儲存變更」才會生效。'))return void(c.checked=!on);
+      pSet(n,'admOn',on)}});   // 改成按「儲存變更」才生效
     q('[data-xfer]').forEach(function(b){b.onclick=function(){var n=b.dataset.xfer;
       if(!confirm('確定把「主管理員」交給 '+n+'？\n\n・之後員工申請的 LINE 通知會傳給 '+n+'\n・只有 '+n+' 能設定誰可以進管理頁、再交付給別人\n・你會變成一般管理員'))return;
       if(!confirm('⚠️ 再確認一次\n\n真的要把主管理員交給 '+n+' 嗎？\n按「確定」就會馬上交付，之後要由 '+n+' 才能交還給你。')){toast('已取消，沒有交付');return}
@@ -1796,7 +1797,9 @@ function drawPeople(){
       var m=prompt('「'+s.name+'」的排班月份\n例：1,2,7,8 或 1-2,7-8（留空＝全年）',s.months||'');if(m===null)return;
       var f=prompt('專屬開放起日（1～31，留空＝跟全域設定）',s.pfrom||'');if(f===null)return;
       var t=prompt('專屬開放迄日（1～31，留空＝跟全域設定）',s.pto||'');if(t===null)return;
-      call('adminSetStaffSchedule',APIN,s.name,m,f,t).then(function(){toast('已儲存');reload()}).catch(err)}});
+      var st=pFind(s.name);if(st&&!PCH[s.name]){PCH[s.name]={};PSNAP[s.name]=JSON.parse(JSON.stringify(st))}   // 先記下原本的，按「取消」才能還原
+      if(st){st.months=m.trim();st.pfrom=f.trim();st.pto=t.trim()}
+      pSet(s.name,'sched',{months:m.trim(),pfrom:f.trim(),pto:t.trim()});toast('按下面「儲存變更」才會生效')}});   // 排班月份也改成按「儲存變更」才生效
 }
 
 function loadQr(){
@@ -2101,6 +2104,8 @@ function loadSettings(){
     $('v_save').onclick=function(){call('adminSaveVac',APIN,{wf:$('v_wf').value,wt:$('v_wt').value,sf:$('v_sf').value,st:$('v_st').value,term:1,pd:$('v_pd').value,qd:$('v_qd').value}).then(function(r){$('vacst').innerHTML=vacStTxt(r);toast('已儲存寒暑假詢問和新學期可上班時間期限')}).catch(err)};
     $('c_save').onclick=function(){call('adminSaveCny',APIN,{from:$('c_from').value,to:$('c_to').value,oFrom:$('c_of').value,oTo:$('c_ot').value}).then(function(r){document.querySelector('.cnyst').innerHTML=cnyStTxt(r);toast('已儲存過年假表設定')}).catch(err)};
     /* 每月填假日期、特殊情況各自有儲存鍵（原本右下角的「儲存設定」拿掉了） */
+    /* 設定頁的開關一律「一按就存」：「現在就開放填寫」原本要再按儲存，容易以為已經存了 */
+    $('s_force').onchange=function(){var cb=this,on=cb.checked;call('adminSaveSettings',APIN,{from:$('s_from').value,to:$('s_to').value,override:$('s_ov').value,force:on}).then(function(){toast(on?'已開放：員工現在就能填（用完記得關掉）':'已關閉「現在就開放填寫」')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_save').onclick=$('s_save2').onclick=function(){var b=this;b.disabled=true;
       call('adminSaveSettings',APIN,{from:$('s_from').value,to:$('s_to').value,override:$('s_ov').value,force:$('s_force').checked}).then(function(){b.disabled=false;toast('已儲存')}).catch(function(e){b.disabled=false;err(e)})};
   }).catch(err);
