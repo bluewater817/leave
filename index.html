@@ -352,7 +352,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 .hmon label{justify-content:space-between}.hmon label input{flex:0 0 140px;width:140px;margin:0 0 0 auto;text-align:right;padding:9px 10px}.hmon label span{font-weight:400;color:#556}
 .hmon label.sp{color:#92400e}
 .hrepb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.hrepb button{width:auto}
-.hrt .rp{display:inline-block;margin-left:3px;padding:0 5px;border-radius:5px;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:700;vertical-align:1px}.rpl{display:flex;align-items:center;gap:8px;margin-top:6px}.rpl span{flex:0 0 9.5em;font-size:13px;color:#475569;font-weight:600}.rpl input{margin:0;flex:1}@media(max-width:560px){.rpl{flex-direction:column;align-items:stretch;gap:2px}.rpl span{flex:none}}
+.hrt .rp{display:inline-block;margin-left:3px;padding:0 5px;border-radius:5px;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:700;vertical-align:1px}.it2go{cursor:pointer;border-radius:8px}.it2go:hover{background:#f1f5ff}.ic.flash{animation:itfl 2.4s ease}@keyframes itfl{0%,60%{box-shadow:inset 0 0 0 3px #2f4fd0;background:#e8eeff}100%{box-shadow:none}}.it2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:20px;align-items:start;margin-top:10px}.it2m{margin-bottom:18px}.it2m h4{margin:0 0 6px;font-size:17px}.it2r{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid #e3e6ef;border-radius:12px;padding:12px 14px;background:#fff}.it2r h3{margin:0 0 6px;font-size:17px}.it2r h3 .muted{font-size:13px;font-weight:400;margin-left:4px}.lgdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.lgdr span{font-size:14px;color:#475569;font-weight:600}.lgdr input{width:auto;margin:0;padding:7px 8px}.lgdr i{font-style:normal;color:#94a3b8}.lgdr button{width:auto;padding:8px 14px}.tdl{display:grid;gap:4px;margin:6px 0 8px}.tdl div{display:flex;gap:10px;align-items:baseline}.tdl span{min-width:5.5em;color:#64748b;font-size:13px}.tdl b{font-size:16px;color:#1d2433}.tdr{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px}.tdr input{width:5em;margin:0;text-align:center}.rpl{display:flex;align-items:center;gap:8px;margin-top:6px}.rpl span{flex:0 0 9.5em;font-size:13px;color:#475569;font-weight:600}.rpl input{margin:0;flex:1}@media(max-width:560px){.rpl{flex-direction:column;align-items:stretch;gap:2px}.rpl span{flex:none}}
 </style>
 </head>
 <body>
@@ -386,7 +386,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
   <div id="staff" class="hide" style="max-width:640px;margin:0 auto">
     <div id="pwa" class="banner ok hide" style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>想像 App 一樣一點就開？</b><div id="pwaT" style="margin-top:4px"></div></div><button class="g" id="pwaX" style="flex:none">知道了</button></div>
 <div id="oaBox" class="banner ok hide" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><b>加入官方 LINE，才收得到通知</b></div><a id="oaBoxA" target="_blank" rel="noopener" style="flex:none;text-decoration:none;background:#06c755;color:#fff;border-radius:8px;padding:8px 14px;font-weight:600">加入</a><button class="g" id="oaBoxX" style="flex:none">已加入</button></div>
-<div class="tabs hide" id="stabs"><button id="toAdmin" class="hide">管理頁</button><button id="st-sched" class="on">我的假表</button><button id="st-cny" class="hide">過年假表</button><button id="st-avail">可上班時間</button><button id="st-itin">預計行程</button><button id="st-hours">時數小幫手</button></div>
+<div class="tabs hide" id="stabs"><button id="toAdmin" class="hide">管理頁</button><button id="st-sched" class="on">我的假表</button><button id="st-cny" class="hide">過年假表</button><button id="st-avail">可上班時間</button><button id="st-term" class="hide">寒暑假</button><button id="st-itin">預計行程</button><button id="st-hours">時數小幫手</button></div>
     <div class="card hide" id="availCard"></div>
 <div class="card hide" id="itinCard"></div>
 <div class="card hide" id="hoursCard"></div>
@@ -560,15 +560,15 @@ function restorePanes(){
 var SD=null;
 var VALS=[],ORIG=[],EDI=-1;
 function showStaffTab(w){
-  ['sched','avail','itin','hours','cny'].forEach(function(k){$('st-'+k).classList.toggle('on',w===k)});   // 只切換「選中」，不要動到「隱藏」（不然不該看的分頁會冒出來）
+  ['sched','avail','term','itin','hours','cny'].forEach(function(k){$('st-'+k).classList.toggle('on',w===k)});   // 只切換「選中」，不要動到「隱藏」（不然不該看的分頁會冒出來）
   $('cnyCard').classList.toggle('hide',w!=='cny');if(w==='cny')loadCny();
-  $('schedCard').classList.toggle('hide',w!=='sched');$('availCard').classList.toggle('hide',w!=='avail');$('itinCard').classList.toggle('hide',w!=='itin');$('hoursCard').classList.toggle('hide',w!=='hours');hTopUpd();
+  $('schedCard').classList.toggle('hide',w!=='sched');$('availCard').classList.toggle('hide',w!=='avail'&&w!=='term');$('itinCard').classList.toggle('hide',w!=='itin');$('hoursCard').classList.toggle('hide',w!=='hours');hTopUpd();
   $('staff').style.maxWidth='640px';
-  if(w==='avail')loadAvail();
+  if(w==='avail'||w==='term'){AVTAB=w;loadAvail()}
   if(w==='itin')loadItin();
   if(w==='hours')loadHours();
 }
-$('st-sched').onclick=function(){showStaffTab('sched')};$('st-avail').onclick=function(){showStaffTab('avail')};$('st-itin').onclick=function(){showStaffTab('itin')};$('st-cny').onclick=function(){showStaffTab('cny')};$('st-hours').onclick=function(){showStaffTab('hours')};
+$('st-sched').onclick=function(){showStaffTab('sched')};$('st-avail').onclick=function(){showStaffTab('avail')};$('st-term').onclick=function(){showStaffTab('term')};$('st-itin').onclick=function(){showStaffTab('itin')};$('st-cny').onclick=function(){showStaffTab('cny')};$('st-hours').onclick=function(){showStaffTab('hours')};
 var CNY=null,CNYE=false,CNYO=[];
 function loadCny(){ld('cnyCard');call('getMyCny',TOKEN).then(function(a){CNY=a;CNYE=false;CNYO=a.values.slice();drawCny()}).catch(function(e){$('cnyCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function cnyShOpts(list){return(list||[]).filter(function(s){return s.group!=='其他'}).map(function(s){return'<option value="'+esc(s.code)+'">'+esc(s.code)+(s.time?'　'+esc(s.time):'')+'</option>'}).join('')}
@@ -664,7 +664,16 @@ function itRow(x){
   var mine=x.name===ITN.name;
   return'<div class="itrow"><div style="min-width:0"><div>'+itChip(x)+' <b>'+esc(x.text)+'</b>'+(x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+(x.pend?'<span class="ipd">等待周副確認</span>':'')+'</div><div class="muted" style="margin-top:2px">'+esc(fmtRS(x.s,x.e))+'</div>'+itNote(x,mine)+'</div>'+(mine?'<button class="r" data-d="'+esc(x.id)+'">'+(x.pend?'取消申請':'刪除')+'</button>':'')+'</div>';
 }
-function itWide(){return false} /* 員工頁電腦版也用單月版面，和手機一樣（不再撐滿整個畫面） */
+function itWide(){return window.innerWidth>=1000} /* 電腦版：左邊月曆往下排、右邊列出所有預計行程 */
+/* 電腦版兩欄：左＝可填期間的每個月月曆往下排；右＝所有預計行程（固定在畫面上，可自己捲） */
+function it2Col(from,to,items,rowFn){
+  var fp=from.split('-'),tp=to.split('-'),y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1],L='';
+  while(y*12+m<=end){L+='<div class="it2m" data-ym="'+y+'-'+p2(m)+'"><h4>'+y+'年'+m+'月</h4>'+itMonth(y,m,6,true)+'</div>';m++;if(m>12){m=1;y++}}
+  var list=itGroup(items);
+  return'<div class="it2"><div class="it2l">'+L+'</div><div class="it2r"><h3>所有預計行程<span class="muted">（'+list.length+' 筆）</span></h3>'+(list.length?list.map(function(x){return'<div class="it2go" data-gs="'+x.s+'" data-ge="'+x.e+'" title="點一下跳到月曆">'+rowFn(x)+'</div>'}).join(''):'<div class="muted">目前沒有人預填行程。</div>')+'</div></div>';
+}
+/* 點右邊的行程 → 左邊捲到那個月，行程的日子閃一下 */
+function it2Bind(root){[].forEach.call(root.querySelectorAll('.it2go'),function(g){g.onclick=function(e){if(e.target.closest('button'))return;var s=g.dataset.gs,en=g.dataset.ge,mb=root.querySelector('.it2m[data-ym="'+s.slice(0,7)+'"]');if(!mb)return toast('這個行程不在可填期間的月曆內');mb.scrollIntoView({behavior:'smooth',block:'start'});[].forEach.call(root.querySelectorAll('.ic.flash'),function(c){c.classList.remove('flash')});[].forEach.call(root.querySelectorAll('.ic[data-ds]'),function(c){var d=c.dataset.ds;if(d>=s&&d<=en){c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}})}})}
 /* 一個月的格子（週一在最左、週末灰底紅字；max＝每格最多顯示幾個名字） */
 /* 每筆行程固定排在同一條「軌道」：天數越多、開始日越早的排越上面，同一筆行程每天都在同一列 */
 function itLanes(){
@@ -687,7 +696,7 @@ function itMonth(y,m,max,full){itLanes();
   for(var i=0;i<first;i++)h+='<div class="ic emp"></div>';
   for(var d=1;d<=nd;d++){
     var ds=y+'-'+p2(m)+'-'+p2(d),dw=(first+d-1)%7,on=itOn(ds);
-    h+='<div class="ic'+(dw>=5?' we':'')+(ds<a.from?' past':'')+(itBusy(ds).length>1?' busy':'')+(ds===itToday()?' td':'')+'"><div class="id'+(dw>=5?' r':'')+'">'+d+'</div>'+itLaneHtml(on,max,full)+'</div>';
+    h+='<div data-ds="'+ds+'" class="ic'+(dw>=5?' we':'')+(ds<a.from?' past':'')+(itBusy(ds).length>1?' busy':'')+(ds===itToday()?' td':'')+'"><div class="id'+(dw>=5?' r':'')+'">'+d+'</div>'+itLaneHtml(on,max,full)+'</div>';
   }
   return h+'</div>';
 }
@@ -695,12 +704,8 @@ function drawItin(){
   var a=ITN,wide=itWide(),fp=a.from.split('-'),tp=a.to.split('-');
   var h='<div class="bar"><h3 style="margin:0">預計行程</h3><button class="p" id="itNew">＋ 新增我的行程</button></div>'+
    (a.tip?'<div class="banner ok" style="margin-top:8px;white-space:pre-line">'+esc(a.tip)+'</div>':'');   // 周副在「設定 → 提示語」自己改
-  if(wide){ // 電腦／iPad：半年總覽
-    h+='<div class="itms">';
-    var y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1];
-    while(y*12+m<=end){h+='<div class="itmc"><h4>'+m+'月'+(m===1||(y===+fp[0]&&m===+fp[1])?'<small>'+y+'</small>':'')+'</h4>'+itMonth(y,m,3,true)+'</div>';m++;if(m>12){m=1;y++}}
-    h+='</div><h3 style="margin:16px 0 6px">行程說明</h3>';
-    h+=a.items.length?'<div class="itlg">'+a.items.map(function(x){var mine=x.name===a.name;return'<div class="itl"><div class="k" style="background:'+(x.bg||'#fff')+';color:'+(x.fg||'#000')+'">'+esc(x.name)+'</div><div class="t">'+esc(fmtRS(x.s,x.e))+'　<b>'+esc(x.text)+'</b>'+(x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+'</div>'+(mine?'<button class="r" data-d="'+esc(x.id)+'">刪除</button>':'<span></span>')+'</div>'}).join('')+'</div>':'<div class="muted">目前沒有人預填行程。</div>';
+  if(wide){ // 電腦：左月曆、右所有行程
+    h+=it2Col(a.from,a.to,a.items,itRow);
   }else{ // 手機：單月＋當月說明
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
     h+='<div class="bar"><span class="btn" id="itPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="itNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
@@ -709,7 +714,7 @@ function drawItin(){
   }
   $('itinCard').innerHTML=h;
   $('staff').style.maxWidth=wide?'1280px':'640px';
-  $('itNew').onclick=function(){itForm()};
+  $('itNew').onclick=function(){itForm()};it2Bind($('itinCard'));
   if($('itPrev'))$('itPrev').onclick=function(){IM.m--;if(IM.m<1){IM.m=12;IM.y--}drawItin()};
   if($('itNext'))$('itNext').onclick=function(){IM.m++;if(IM.m>12){IM.m=1;IM.y++}drawItin()};
   [].forEach.call($('itinCard').querySelectorAll('[data-d]'),function(b){b.onclick=function(){
@@ -767,7 +772,7 @@ function itForm(){
     if(!x){alert(KIND==='o'?'請填寫目的地（例：日本）':KIND==='s'?'請選擇指定的班別':'請填寫事由（例：特休）');return}
     var pre=KIND==='o'?$('itPre').value:'',post=KIND==='o'?$('itPost').value:'';
     $('itAdd').disabled=true;
-    call('saveMyItin',TOKEN,s,e,x,kn,pre,post).then(function(r){m.classList.add('hide');ISEL=s;var p=s.split('-');IM={y:+p[0],m:+p[1]};toast(r&&r.pending?'已送出，等周副確認後才會生效':r&&r.filled?'已加入，並填進已建立的假表 '+r.filled+' 格':'已加入預計行程');loadItin()}).catch(function(er){alert(er.message);$('itAdd').disabled=false});
+    call('saveMyItin',TOKEN,s,e,x,kn,pre,post).then(function(r){m.classList.add('hide');ISEL=s;var p=s.split('-');IM={y:+p[0],m:+p[1]};if(r&&r.pending)okBox('已送出行程申請','周副確認後才會生效，並用 LINE 通知你結果。行程清單上會先標「等待周副確認」。');else okBox('已加入預計行程',r&&r.filled?'也已經填進已建立的假表 '+r.filled+' 格。':'大家在「預計行程」都看得到。');loadItin()}).catch(function(er){alert(er.message);$('itAdd').disabled=false});
   };
 }
 function dayAddJs(ds,n){var p=ds.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
@@ -776,7 +781,7 @@ var AVL=null,AV=[],AV0=[],AVB=[];
 var WORDER=[1,2,3,4,5,6,0];
 function loadAvail(){
   ld('availCard');
-  call('getMyAvail',TOKEN).then(function(a){AVL=a;AVSET=null;AV0=a.days.map(function(x){return x.slice()});AVB=(a.pending||a.days).map(function(x){return x.slice()});AV=AVB.map(function(x){return x.slice()});AVF=AV.map(function(x){return avAll(x)?'a':(x.length||!(a.has||a.pending))?'':'n'});AVE=false;AVMODE='reg';AVNOTE='';drawAvail()}).catch(function(e){$('availCard').innerHTML='<div class="banner bad">'+esc(e.message)+'</div>'});
+  return call('getMyAvail',TOKEN).then(function(a){AVL=a;AVSET=null;AV0=a.days.map(function(x){return x.slice()});AVB=(a.pending||a.days).map(function(x){return x.slice()});AV=AVB.map(function(x){return x.slice()});AVF=AV.map(function(x){return avAll(x)?'a':(x.length||!(a.has||a.pending))?'':'n'});AVE=false;AVMODE='reg';AVNOTE='';drawAvail()}).catch(function(e){$('availCard').innerHTML='<div class="banner bad">'+esc(e.message)+'</div>'});
 }
 var AVF=[],AVE=false,AVMODE='reg',TV={},AVNOTE='';
 function rg(time){var m=String(time||'').match(/(\d{2})(\d{2})\s*~\s*(\d{2})(\d{2})/);return m?[+m[1]*60+ +m[2],+m[3]*60+ +m[4]]:null}
@@ -785,7 +790,7 @@ function inside(a,b){var x=rg(a.time),y=rg(b.time);return !!(x&&y&&a.code!==b.co
 var VAC_CODES=['1a','1','12a','23','2b3','3'],AVSET=null;
 function shS(){return AVSET?AVL.shifts.filter(function(s){return AVSET.indexOf(s.code)>=0}):AVL.shifts}
 function avAll(l){var S=(AVL&&AVL.shifts)?shS():null;return !!(S&&S.length&&S.every(function(s){return l.indexOf(s.code)>=0}))}
-function avMax(l){var S=shS();l=S.map(function(s){return s.code}).filter(function(c){return l.indexOf(c)>=0});return l.filter(function(c){var a=S.filter(function(s){return s.code===c})[0];return!l.some(function(d){var b=S.filter(function(s){return s.code===d})[0];return a&&b&&inside(a,b)})})}
+function avMax(l){var S=shS(),sn={};l=S.map(function(s){return s.code}).filter(function(c){if(l.indexOf(c)<0||sn[c])return false;sn[c]=1;return true});return l.filter(function(c){var a=S.filter(function(s){return s.code===c})[0];return!l.some(function(d){var b=S.filter(function(s){return s.code===d})[0];return a&&b&&inside(a,b)})})}
 function avRange(l){var S=shS();return avMax(l).map(function(c){var s=S.filter(function(x){return x.code===c})[0];return s&&s.time?s.time.replace(/(\d{2})(\d{2})~(\d{2})(\d{2})/,'$1:$2~$3:$4'):c}).join('、')}
 /* 週表格：上面一到日，左邊早班／晚班；一眼看完一週 */
 var JUMPON=false;
@@ -830,24 +835,30 @@ function blank7(){return[[],[],[],[],[],[],[]]}
 function termDays(l){return(l||blank7()).map(function(x){return x.slice()})}
 function fmtTD(s){var p=String(s||'').split('-');return p.length<3?'':p[0]+'/'+(+p[1])+'/'+(+p[2])}
 function dsh(s,n){var p=s.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]+n);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
-/* 學期狀態卡（只有學生看得到）：放假／開學日、假期可上班時段、新學期課表 */
-function termCard(){
-  var T=AVL.term,r=T.rec,seas=T.seasonal,h='<div class="termc"><div class="b2">'+(seas?'寒暑假上班時間':'我的學期')+'</div>';
-  if(!r){
+/* 學期狀態卡（只有學生看得到）：放假／開學日、假期可上班時段、新學期可上班時間 */
+var AVTAB='avail';
+/* part：'vac'＝寒暑假分頁（假期回報）；'new'＝可上班時間分頁（新學期選修前／選修後可上班時間） */
+function termCard(part){
+  var T=AVL.term,r=T.rec,seas=T.seasonal,h='<div class="termc"><div class="b2">'+(part==='new'?'新學期可上班時間':(seas?'寒暑假上班時間':'寒暑假回報'))+'</div>';
+  if(part==='new'){if(!r||seas)return'';h+='<div class="tdl"><div><span>開學日</span><b>'+fmtTD(r.end)+'</b></div></div>'}
+  else if(!r){
     h+='<div class="m2">'+(seas?'還沒回報這次寒暑假。請填放假日、開學日，和假期期間每週可以上班的時段。':'目前是上課期間。放寒暑假時，請回報放假日、開學日和假期可支援的時段。')+'</div><button class="p" id="tvBtn">'+(seas?'回報寒暑假上班時間':'放寒暑假了，回報日期')+'</button>';
-  }else{
+  }else if(part!=='new'){
     var done=T.today>=r.end;
-    h+='<div class="m2"><b>'+esc(r.kind)+'</b>　'+(seas?fmtTD(r.start)+' ～ '+fmtTD(dsh(r.end,-1))+' 支援':fmtTD(r.start)+' ～ '+fmtTD(r.end)+' 開學')+'　<span class="tpill '+(T.phase==='上課中'?'t4':'t3')+'">'+esc(T.phase)+'</span></div>';
+    h+='<div class="m2"><span class="tpill '+(T.phase==='上課中'?'t4':'t3')+'">'+esc(T.phase)+'</span></div><div class="tdl"><div><span>'+esc(r.kind)+'開始</span><b>'+fmtTD(r.start)+'</b></div><div><span>'+(seas?'支援截止':'開學日')+'</span><b>'+fmtTD(seas?dsh(r.end,-1):r.end)+'</b></div></div>';
     h+='<div class="m2" style="margin:8px 0 4px">'+(seas?'假期期間每週可上班時段：':'假期期間每週可支援時段：')+'</div>'+(AVSET=VAC_CODES,(function(){var x=avTable(r.vac||blank7(),(r.vac||blank7()).map(function(x){return avAll(x)?'a':''}),!!r.vac);AVSET=null;return x})());
     if(T.pend)h+='<div class="banner warn" style="margin:8px 0 4px">你的'+esc(r.kind)+'修改申請<b>等待周副確認中</b>，確認後才會更新。</div>';
     h+=done?(T.today>dsh(r.end,90)?'<button class="p" id="tvNew">新的寒暑假來了，回報新日期</button>':''):'<button class="g" id="tvBtn">'+(T.started?'申請修改':'修改')+esc(r.kind)+'資料</button>'+(T.started?'<div class="m2" style="margin-top:4px">'+esc(r.kind)+'已經開始，修改要等周副確認才會生效。</div>':'');
-    if(!seas){
-      var td=T.today,after=td>=r.end,of=T.openFrom||dsh(r.end,-14),openN=td>=of&&td<=dsh(r.end,60);
+  }
+  if(part==='new'&&r&&!seas){{
+      var td=T.today,W=T.win||{preFrom:dsh(r.end,-14),preTo:dsh(r.end,-1),postFrom:r.end,postDue:dsh(r.end,10),postTo:dsh(r.end,14)};
+      var preOpen=td>=W.preFrom&&td<=W.preTo,preEnd=td>W.preTo,postOpen=td>=W.postFrom,postLock=!!r.postv&&td>W.postTo;
       var stg=function(title,sub,pill,tbl,btn,note){return'<div class="stg"><div class="stgh"><b>'+title+'</b> '+pill+'</div><div class="m2">'+sub+'</div>'+(tbl||'')+(btn||'')+(note?'<div class="m2" style="margin-top:6px">'+note+'</div>':'')+'</div>'};
       var pt=function(c,t){return'<span class="tpill '+c+'">'+t+'</span>'};
-      h+='<div class="m2" style="margin:12px 0 2px">新學期每週可上班時間：<b>兩個都要按「確定」</b>，按了會自動更新到每月假表。</div>';
-      h+=stg('① 選修前課表','開學前先填（選修還沒出來時的課表）。開學日起，假表先照這份帶入。',r.newv?pt('t4','已確定 ✓'):(openN?pt('t5','還沒確定'):pt('t1','未開放')),r.newv?avTable(r.newv,r.newv.map(function(x){return avAll(x)?'a':''}),true):'',(openN&&!after)?'<button class="'+(r.newv?'g':'p')+'" id="tnPre">'+(r.newv?'修改選修前課表':'填選修前課表')+'</button>':'',after?'開學後選修前課表已鎖定，不能再改。':((!openN&&!r.newv)?fmtTD(of)+' 起開放填寫（開始劃開學那個月的假），系統會 LINE 提醒你。':'開學前都可以修改，開學日起鎖定。'));
-      h+=stg('② 選修後課表','開學後選修確定，再填這份。確定後會取代你的每週可上班時間。',r.postv?pt('t4','已確定 ✓'):(after?pt('t5','還沒確定'):pt('t1','開學後開放')),r.postv?avTable(r.postv,r.postv.map(function(x){return avAll(x)?'a':''}),true):'',(after&&openN&&(!r.postv||td<=dsh(r.end,14)))?'<button class="'+(r.postv?'g':'p')+'" id="tnPost">'+(r.postv?'修改選修後課表':'填選修後課表')+'</button>':'',(after&&!r.postv)?'請在開學後 10 天內（'+fmtTD(dsh(r.end,10))+' 前）回報選修完成。':((after&&r.postv)?(td<=dsh(r.end,14)?'填錯了可以按「修改選修後課表」重新確定（開學後 14 天內，到 '+fmtTD(dsh(r.end,14))+'）。':'開學超過 14 天，選修後課表已鎖定。'):''));
+      var dleft=function(due){var n=Math.round((new Date(due+'T00:00:00')-new Date(td+'T00:00:00'))/864e5);return'<br><b style="color:'+(n<=3?'#c0392b':'#b45309')+'">'+(n<0?'已經超過 '+(-n)+' 天':n===0?'今天截止':'還剩 '+n+' 天')+'</b>'};
+      h+='<div class="m2" style="margin:8px 0 2px">新學期每週可上班時間：<b>兩個都要按「確定」</b>，按了會自動更新到每月假表。</div>';
+      h+=stg('① 選修前可上班時間','開學前先填（選修還沒出來時的課表）。開學日起，假表先照這份帶入。',r.newv?pt('t4','已確定 ✓'):(preOpen?pt('t5','還沒確定'):preEnd?pt('t1','已截止'):pt('t1','未開放')),r.newv?avTable(r.newv,r.newv.map(function(x){return avAll(x)?'a':''}),true):'',preOpen?'<button class="'+(r.newv?'g':'p')+'" id="tnPre">'+(r.newv?'修改選修前可上班時間':'填選修前可上班時間')+'</button>':'',preEnd?'選修前可上班時間已經截止（'+fmtTD(W.preTo)+'），不能再改。':(!preOpen?fmtTD(W.preFrom)+' 起開放填寫，系統會 LINE 提醒你。':'填寫期間：'+fmtTD(W.preFrom)+' ～ '+fmtTD(W.preTo)+'，截止前都可以修改。'+(r.newv?'':dleft(W.preTo))));
+      h+=stg('② 選修後可上班時間','選修確定後再填這份。確定後會取代你的每週可上班時間。',r.postv?pt('t4','已確定 ✓'):(postOpen?pt('t5','還沒確定'):pt('t1','未開放')),r.postv?avTable(r.postv,r.postv.map(function(x){return avAll(x)?'a':''}),true):'',(postOpen&&!postLock)?'<button class="'+(r.postv?'g':'p')+'" id="tnPost">'+(r.postv?'修改選修後可上班時間':'填選修後可上班時間')+'</button>':'',!postOpen?fmtTD(W.postFrom)+' 起開放填寫。':(!r.postv?'請在 '+fmtTD(W.postDue)+' 前回報選修完成。'+dleft(W.postDue):(postLock?'選修後可上班時間已經截止（'+fmtTD(W.postTo)+'）。':'填錯了可以按「修改選修後可上班時間」重新確定（到 '+fmtTD(W.postTo)+'）。')));
     }
   }
   return h+'</div>';
@@ -907,13 +918,16 @@ function vacHead(simple){
   return'<h3 style="margin:0 0 6px">回報'+esc(TV.kind)+'</h3>'+dates+
     '<label class="lb" style="margin-top:14px;font-size:14px;font-weight:700;color:#1d2433">'+(seas?'假期期間，每週可以上班的時段':'假期期間，每週可以支援的時段')+'</label><div class="muted" style="margin-bottom:8px">每天都要填：可以上班的天選時段，不能上班的按「全天不可」。</div>';
 }
-function newHead(){var post=TV.stage==='post';return'<h3 style="margin:0 0 6px">'+(post?'選修後課表':'選修前課表')+'</h3><div class="banner warn">'+(post?'選修確定了，請填你<b>選修後</b>每週可上班的時間。按「確定」後會取代你原本的每週可上班時間，並自動更新到每月假表。':'請填你<b>選修前</b>（開學時）每週可上班的時間。按「確定」後，假表從開學日（'+fmtTD(AVL.term.rec.end)+'）起會先照這份帶入。')+'</div>'}
+function newHead(){var post=TV.stage==='post';return'<h3 style="margin:0 0 6px">'+(post?'選修後可上班時間':'選修前可上班時間')+'</h3><div class="banner warn">'+(post?'選修確定了，請填你<b>選修後</b>每週可上班的時間。按「確定」後會取代你原本的每週可上班時間，並自動更新到每月假表。':'請填你<b>選修前</b>（開學時）每週可上班的時間。按「確定」後，假表從開學日（'+fmtTD(AVL.term.rec.end)+'）起會先照這份帶入。')+'</div>'}
 function drawAvail(){
   var a=AVL,G=shiftGroups(shS()),T=a.term,seas=!!(T&&T.seasonal),h='';
   if(AVMODE==='reg'&&!AVE){ // 先列出目前的可上班時間，按「更改」才進入編輯
     var TS=!!(T&&T.show);
-    if(TS)h+=termCard();
-    else if(seas)h+='<div class="termc"><div class="b2">寒暑假上班時間</div><div class="m2">目前不是寒暑假回報期間（只在 12、1、2、3、6、7、8、9 月、且還沒開學時出現）。</div></div>';
+    if(AVTAB==='term'){   // 寒暑假分頁：只放假期回報
+      h+=TS?termCard('vac'):'<div class="termc"><div class="b2">寒暑假回報</div><div class="m2">目前不是寒暑假回報期間（12、1、2、3、6、7、8、9 月、還沒開學時才會開放）。</div></div>';
+      $('availCard').innerHTML=h;bindTerm();return;
+    }
+    var NT=TS&&T.rec&&!seas?termCard('new'):'';if(NT)h+=NT;TS=!!NT;
     if(!seas){
       h+='<h3 style="margin:'+(TS?'16':'0')+'px 0 6px">'+(TS?'上課期間每週可上班時間':'每週可上班時間')+'</h3>';
       if(!a.has&&!a.pending)h+='<div class="banner warn">你還沒有填過，請填寫後按「送出申請」。</div>';
@@ -969,14 +983,14 @@ function drawAvail(){
     // 預覽：先列出他自己選的班別，再選「返回修改」或「送出」
     var S=shS(),tx=function(l){if(!l.length)return'<span style="color:#c0392b;font-weight:700">不能上班</span>';if(avAll(l))return'<b>整天都可以</b>';return avMax(l).map(function(c){var s=S.filter(function(x){return x.code===c})[0];return'<b>'+esc(c)+'</b>'+(s&&s.time?'（'+esc(s.time.replace(/(\d{2})(\d{2})~(\d{2})(\d{2})/,'$1:$2~$3:$4'))+'）':'')}).join('、')};
     $('cT').textContent='預覽：請確認你選的可上班時間';
-    $('cD').textContent=TV.kind+'：'+fmtTD(TV.start)+' ～ '+fmtTD(TV.end)+'。沒問題請按「送出」，要改請按「返回修改」。';
+    $('cD').textContent=TV.kind+'開始：'+fmtTD(TV.start)+'　'+(sz?'支援截止：'+fmtTD(dsh(TV.end,-1)):'開學日：'+fmtTD(TV.end))+'。沒問題請按「送出」，要改請按「返回修改」。';
     $('cL').innerHTML='<table class="ct"><tr><th>星期</th><th>可上班時段</th></tr>'+WORDER.map(function(w){return'<tr><td>週'+WKN[w]+'</td><td>'+tx(AV[w])+'</td></tr>'}).join('')+'</table>';
     $('cNo').textContent='返回修改';$('cOk').textContent='送出';
     CONF_FN=doSaveVac;$('confirm').classList.remove('hide');
   };
   if($('tnSave'))$('tnSave').onclick=function(){
     $('tnSave').disabled=true;
-    call('saveMyTerm',TOKEN,'new',{days:AV,stage:TV.stage}).then(function(){toast((TV.stage==='post'?'選修後':'選修前')+'課表已確定，會自動更新到每月假表');return loadAvail()}).catch(function(e){alert(e.message);$('tnSave').disabled=false});
+    call('saveMyTerm',TOKEN,'new',{days:AV,stage:TV.stage}).then(function(){var stg=TV.stage;return loadAvail().then(function(){okBox((stg==='post'?'選修後':'選修前')+'可上班時間已確定',stg==='post'?'已經取代你的每週可上班時間，每月假表會自動更新。':'開學日起，假表會照這份自動帶入。')})}).catch(function(e){alert(e.message);$('tnSave').disabled=false});
   };
   if($('avSave'))$('avSave').onclick=function(){
     var rows=[];WORDER.forEach(function(wd){if(avKey(AV[wd])!==avKey(AV0[wd]))rows.push({day:'週'+WKN[wd],o:AV0[wd],n:AV[wd]})});
@@ -995,29 +1009,35 @@ function doSaveVac(){
   call('saveMyTerm',TOKEN,'vac',{kind:TV.kind,start:TV.start,end:TV.end,days:AV}).then(function(r){return loadAvail().then(function(){return r||{}},function(){return r||{}})}).catch(function(e){alert(e.message);return false}).then(function(ok){
     reset();if(!ok)return;
     if(ok.same){toast('和目前內容相同，沒有變更');return}
-    if(ok.pending){toast('已送出修改申請，等周副確認後才會更新');return}
-    if(!sz){toast('已送出，周副收到通知了');return}
+    if(ok.pending){okBox('已送出修改申請',kd+'已經開始，周副確認後才會更新，並用 LINE 通知你結果。');return}
+    if(!sz){okBox('已送出'+kd+'資料','周副收到通知了。'+kd+'期間的假表會照你填的時段自動帶入。');return}
     /* 寒暑假工讀：送出後提醒下一步去「我的假表」填假 */
     $('cT').textContent='已送出，謝謝你回來支援！';
-    $('cD').textContent=kd+'上班時間（'+fmtTD(s0)+' ～ '+fmtTD(dsh(e0,-1))+'）已送出，周副收到通知了。';
+    $('cD').textContent=kd+'上班時間已送出（'+kd+'開始 '+fmtTD(s0)+'，支援截止 '+fmtTD(dsh(e0,-1))+'），周副收到通知了。';
     $('cL').innerHTML='<div class="banner ok" style="margin:4px 0 0">接著還有一步：請到<b>「我的假表」</b>填'+esc(kd)+'期間的假（哪幾天要休），填好按右下角「送出」。</div>';
     $('cNo').textContent='等一下再填';$('cOk').textContent='去填假表';
-    CONF_FN=function(){reset();CONF_FN=null;showStaffTab('sched');window.scrollTo(0,0)};
+    var toSched=function(){CONF_FN=null;CONF_NO=null;showStaffTab('sched');enterStaff().then(function(){showStaffTab('sched');var w=$('willBar');if(w&&w.innerHTML)w.scrollIntoView({block:'center'});else window.scrollTo(0,0)})};   // 重新讀假表，上方才會出現「寒假期間的假還沒填」
+    CONF_FN=function(){reset();toSched()};
+    CONF_NO=toSched;   // 等一下再填：一樣回到我的假表   // 等一下再填：一樣回到我的假表（上方會提醒還沒填）
     $('confirm').classList.remove('hide');
   });
 }
 function doSaveAvail(){
   $('cOk').disabled=true;$('cNo').disabled=true;
-  call('saveMyAvail',TOKEN,AV,AVNOTE.trim()).then(function(r){toast(r&&r.same?'和目前內容相同，沒有變更':r&&r.direct?'已更新':'已送出申請，等待周副確認');return loadAvail()}).catch(function(e){alert(e.message)}).then(function(){$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide')});
+  var done=null;
+  call('saveMyAvail',TOKEN,AV,AVNOTE.trim()).then(function(r){if(r&&r.same)toast('和目前內容相同，沒有變更');else done=r&&r.direct?['可上班時間已更新','之後的每月假表會照新的時間自動帶入。']:['已送出可上班時間申請','周副確認後才會生效，並用 LINE 通知你結果。'];return loadAvail()}).catch(function(e){alert(e.message)}).then(function(){$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide');if(done)okBox(done[0],done[1])});
 }
 var CONF_FN=null;
 function willBar(d){
   var el=$('willBar');if(!el)return;
-  if(!d.will){el.innerHTML='';return}
+  var vt=d.vacTodo?'<div class="banner warn" style="font-size:15px;margin-top:8px"><b>'+esc(d.vacTodo.kind)+'期間的假還沒填</b><div style="margin-top:4px">'+d.month+' 月裡，你'+esc(d.vacTodo.kind)+'回來支援的日子是 <b>'+fmtTD(d.vacTodo.from)+' ～ '+fmtTD(d.vacTodo.to)+'</b>。請在下面假表點這幾天填好要休的日子，按右下角「送出」（'+fmtTD(d.vacTodo.due)+' 中午 12 點截止）。'+(d.vacTodo.from>d.year+'-'+p2(d.month)+'-01'?'<br>'+fmtTD(d.year+'-'+p2(d.month)+'-01')+' ～ '+fmtTD(dsh(d.vacTodo.from,-1))+' 是上課期間，系統已經自動填「上課」。':'')+'</div></div>':'';
+  var TT=d.termTodo;if(TT){var nm=TT.stage==='pre'?'選修前可上班時間':'選修後可上班時間',late=TT.left<0,red=TT.left<=3;vt+='<div class="banner '+(red?'bad':'warn')+'" style="font-size:15px;margin-top:8px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>'+nm+'還沒交</b><div style="margin-top:4px">'+(TT.stage==='pre'?'你 '+fmtTD(TT.start)+' 開學，':'')+nm+' <b>'+fmtTD(TT.due)+'</b> 截止，'+(late?'已經超過 '+(-TT.left)+' 天了，請盡快填好。':TT.left===0?'<b>今天截止</b>。':'還剩 <b>'+TT.left+' 天</b>。')+'</div></div><button class="p" id="ttGo" style="white-space:nowrap">去填</button></div>'}
+  if(!d.will){el.innerHTML=vt;if($('ttGo'))$('ttGo').onclick=function(){showStaffTab('avail');window.scrollTo(0,0)};return}
   if(d.will.reply==='待回覆')el.innerHTML='<div class="banner warn" style="font-size:15px"><b>這個寒暑假，你還要回來上班嗎？</b><div style="margin-top:8px;display:flex;gap:8px"><button class="p" id="wYes">要回來</button><button class="g" id="wNo">不回來</button></div><div class="muted" style="margin-top:6px">回「不回來」就不用劃假。按錯請聯絡周副。</div></div>';
   else if(d.will.reply==='不要')el.innerHTML='<div class="banner bad">你已回覆「這次不回來上班」，所以不需要劃假。如果按錯了，請聯絡周副。</div>';
-  else el.innerHTML='';
-  var go=function(r){$('wYes')&&($('wYes').disabled=true);$('wNo')&&($('wNo').disabled=true);call('saveMyWill',TOKEN,r).then(function(){if(r==='要'){alert('謝謝你回來支援！\n接著請填寫寒暑假開始時間、支援截止時間和每週可以上班的時段，再到「我的假表」填假。');enterStaff().then(function(){if(!$('st-avail').classList.contains('hide'))showStaffTab('avail')})}else{toast('已回覆：不回來上班，已通知周副');enterStaff()}}).catch(function(e){alert(e.message)})};
+  else el.innerHTML=vt;
+  if($('ttGo'))$('ttGo').onclick=function(){showStaffTab('avail');window.scrollTo(0,0)};
+  var go=function(r){$('wYes')&&($('wYes').disabled=true);$('wNo')&&($('wNo').disabled=true);call('saveMyWill',TOKEN,r).then(function(){if(r==='要'){alert('謝謝你回來支援！\n接著請填寫寒暑假開始時間、支援截止時間和每週可以上班的時段，再到「我的假表」填假。');enterStaff().then(function(){$('st-term').classList.remove('hide');showStaffTab('term')})}else{toast('已回覆：不回來上班，已通知周副');enterStaff()}}).catch(function(e){alert(e.message)})};
   if($('wYes')){$('wYes').onclick=function(){go('要')};$('wNo').onclick=function(){go('不要')}}
 }
 /* 預計行程通知：別人新增的行程（彈休有開的人才看得到），按「知道了」就消失 */
@@ -1067,12 +1087,12 @@ function renderStaff(d){d.tip=d.tip1;
   if(d.oaFriend===true||d.oaFriend===false){OAF=d.oaFriend;oaBoxUpd()}
   willBar(d);drawItinNews(d);
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
-  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail);$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
+  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
   VIEWYM=d.ym||null;
   var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn" id="vprev" style="padding:2px 12px">‹</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn" id="vnext" style="padding:2px 12px">›</span>':'');
   if(d.inactive){
     $('sh').innerHTML=head;navBind(d);
-    $('sbanner').innerHTML='<div class="banner warn">'+(d.will&&d.will.reply==='不要'?'你已回覆這次不回來上班，所以':d.month+' 月')+'沒有你的排班，不需要填寫。'+(d.months?'你的排班月份：'+esc(d.months)+' 月。':'')+'</div>';
+    $('sbanner').innerHTML=d.longLeave?'<div class="banner warn"><b>你目前是長期休假中</b>，不需要劃假，也不會收到通知。要回來上班時，請聯絡周副。</div>':'<div class="banner warn">'+(d.will&&d.will.reply==='不要'?'你已回覆這次不回來上班，所以':d.month+' 月')+'沒有你的排班，不需要填寫。'+(d.months?'你的排班月份：'+esc(d.months)+' 月。':'')+'</div>';
     $('smcal').innerHTML='';$('days').innerHTML='';$('save').classList.add('hide');return;
   }
   SD=d;fillCodes(d.codes);SEL={};REASON={};EDITING=false;drawShifts(d.shifts||[]);sheet.classList.add('hide');
@@ -1209,15 +1229,21 @@ $('save').onclick=function(){
   $('cL').innerHTML=rows.length?'<table class="ct"><tr><th>日期</th><th>更改前</th><th></th><th>更改後</th></tr>'+rows.map(function(r){return'<tr><td>'+r.day+'</td><td>'+chv(r.o)+'</td><td>→</td><td>'+(r.n?chv(r.n):'<span class="muted">不休</span>')+'</td></tr>'+(r.why?'<tr><td colspan="4" class="muted" style="padding-top:0">理由：'+esc(r.why)+'</td></tr>':'')}).join('')+'</table>':'';
   CONF_FN=doSaveSched;$('confirm').classList.remove('hide');
 };
-$('cNo').onclick=function(){$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認'};
+var CONF_NO=null;
+/* 送出後的結果視窗：要按「知道了」才會關（不像小提示幾秒就消失） */
+function okBox(t,d,html){$('cT').textContent=t;$('cD').textContent=d||'';$('cL').innerHTML=html||'';$('cNo').classList.add('hide');$('cOk').disabled=false;$('cOk').textContent='知道了';CONF_NO=null;CONF_FN=function(){$('confirm').classList.add('hide');$('cNo').classList.remove('hide');$('cOk').textContent='確認';CONF_FN=null};$('confirm').classList.remove('hide')}
+$('cNo').onclick=function(){$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認';if(CONF_NO){var f=CONF_NO;CONF_NO=null;f()}};
 $('cOk').onclick=function(){CONF_FN&&CONF_FN()};
 function doSaveSched(){
   $('cOk').disabled=true;$('cNo').disabled=true;
   $('save').disabled=true;$('smsg').textContent='送出中…';
+  var done=null;
   call('saveMySchedule',TOKEN,curVals(),(function(){var o={};VALS.forEach(function(v,i){if(String(v||'').trim()!==String(ORIG[i]||'')&&REASON[i])o[i]=REASON[i]});return o})()).then(function(r){
-    toast(r.mode==='direct'?'已填寫完成，假表已更新':(r.count?'已送出 '+r.count+' 筆修改申請，等待周副確認':'沒有任何變更'));
+    if(r.mode==='direct')done=['已填寫完成','你的假表已經更新了。之後要改，請按「申請變更」，周副確認後才會更新。'];
+    else if(r.count)done=['已送出 '+r.count+' 筆休假申請','周副確認後，會用 LINE 通知你結果。日曆上綠色虛線框的日子就是等待確認中。'];
+    else toast('沒有任何變更');
     return gms().then(renderStaff);
-  }).catch(function(e){alert(e.message)}).then(function(){$('save').disabled=false;$('smsg').textContent='';$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide')});
+  }).catch(function(e){alert(e.message)}).then(function(){$('save').disabled=false;$('smsg').textContent='';$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide');if(done)okBox(done[0],done[1])});
 };
 
 /* ---------- 工作時數（員工） ---------- */
@@ -1434,14 +1460,14 @@ function loadTerm(){
   call('adminTerm',APIN).then(function(list){
     var P={'已確定':'t4','待確定':'t5','未開放':'t1'};
     var done=0,mid=0,none=0,late=0;list.forEach(function(s){if(s.seasonal||!s.hasRec)return;if(s.newStatus==='已確定')done++;else if(s.newStatus==='選修前已確定')mid++;else if(s.newStatus==='待填')none++;if(s.overdue)late++});
-    var h='<div class="bar"><span class="mon">學生學期總覽</span><span class="prog">共 '+list.length+' 人</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><span class="tpill t4">選修後也確定 '+done+' 人</span><span class="tpill t3">只確定選修前 '+mid+' 人</span><span class="tpill t5">選修前還沒確定 '+none+' 人</span>'+(late?'<span class="tpill t5" style="background:#c0392b;color:#fff">已逾開學後 10 天 '+late+' 人</span>':'')+'</div><p class="muted">最急的排在最上面。「LINE 提醒」會直接傳訊息給這位學生（需已加入官方 LINE）；開學前 14、7、3、1 天提醒填選修前課表，開學後第 7、10 天提醒回報選修完成，系統會自動提醒（選單「劃假系統 → 開啟每日自動提醒」）。</p><div class="tw2"><table class="tbl mt tm"><tr><th>姓名</th><th>身分</th><th>目前階段</th><th>放假日</th><th>開學日</th><th>假期上班時段</th><th>選修前課表</th><th>選修後課表</th><th>回來上班？</th><th></th></tr>';
+    var h='<div class="bar"><span class="mon">學生學期總覽</span><span class="prog">共 '+list.length+' 人</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><span class="tpill t4">選修後也確定 '+done+' 人</span><span class="tpill t3">只確定選修前 '+mid+' 人</span><span class="tpill t5">選修前還沒確定 '+none+' 人</span>'+(late?'<span class="tpill t5" style="background:#c0392b;color:#fff">已逾開學後 10 天 '+late+' 人</span>':'')+'</div><p class="muted">最急的排在最上面。「LINE 提醒」會直接傳訊息給這位學生（需已加入官方 LINE）；開學前 14、7、3、1 天提醒填選修前可上班時間，開學後第 7、10 天提醒回報選修完成，系統會自動提醒（選單「劃假系統 → 開啟每日自動提醒」）。</p><div class="tw2"><table class="tbl mt tm"><tr><th>姓名</th><th>身分</th><th>目前階段</th><th>放假日</th><th>開學日</th><th>假期上班時段</th><th>選修前可上班時間</th><th>選修後可上班時間</th><th>回來上班？</th><th></th></tr>';
     list.forEach(function(s){
       var vac=s.hasVac?'<span class="tpill t4" title="'+esc(s.vac)+'">已填</span>':((s.seasonal||s.phase!=='上課中')?'<span class="tpill t5">還沒填</span>':'<span class="muted">—</span>');
       var pc=function(v){return v==='—'?'<span class="muted">—</span>':'<span class="tpill '+(P[v]||'t1')+'">'+esc(v)+'</span>'};
       var c1=s.seasonal?'<span class="muted">不需要</span>':pc(s.preS)+(s.newTime&&s.preS==='已確定'?'<div class="muted" style="font-size:11.5px">更新 '+esc(String(s.newTime).slice(5))+'</div>':'');
       var c2=s.seasonal?'<span class="muted">不需要</span>':pc(s.postS)+(s.postS==='待確定'&&s.due?'<div style="font-size:11.5px;color:'+(s.overdue?'#c0392b;font-weight:700':'#667')+'">'+(s.overdue?'已逾期（':'要在 ')+fmtTD(s.due)+(s.overdue?' 前）':' 前回報')+'</div>':'');
       var rm=(s.needRemind||(s.seasonal&&!s.hasRec))?'<button class="g" data-rm="'+esc(s.name)+'">LINE 提醒</button>':'';
-      h+='<tr><td class="who ws">'+nameChip(s.name,s.bg,s.fg)+'<span class="mo"> <span class="muted">'+(s.seasonal?'寒暑假工讀':'一般學生')+'</span> <span class="tpill '+(s.phase==='上課中'?'t4':'t3')+'">'+esc(s.phase)+'</span></span></td><td class="hs" data-l="身分">'+(s.seasonal?'寒暑假工讀':'一般學生')+'</td><td class="hs" data-l="目前階段"><span class="tpill '+(s.phase==='上課中'?'t4':'t3')+'">'+esc(s.phase)+'</span></td><td data-l="放假日">'+(s.start?fmtTD(s.start):'<span class="muted">—</span>')+'</td><td data-l="開學日">'+(s.end?fmtTD(s.end)+(s.left!=null&&s.left>=0?'<br><span class="muted">還有 '+s.left+' 天</span>':''):'<span class="muted">—</span>')+'</td><td data-l="假期上班時段">'+vac+'</td><td data-l="選修前課表">'+c1+'</td><td data-l="選修後課表">'+c2+'</td>'+(s.seasonal?'<td data-l="回來上班？">'+(s.will?willBtns(s.name,s.will):'<span class="muted">—</span>')+'</td>':'<td class="hs"></td>')+'<td>'+rm+'</td></tr>';
+      h+='<tr><td class="who ws">'+nameChip(s.name,s.bg,s.fg)+'<span class="mo"> <span class="muted">'+(s.seasonal?'寒暑假工讀':'一般學生')+'</span> <span class="tpill '+(s.phase==='上課中'?'t4':'t3')+'">'+esc(s.phase)+'</span></span></td><td class="hs" data-l="身分">'+(s.seasonal?'寒暑假工讀':'一般學生')+'</td><td class="hs" data-l="目前階段"><span class="tpill '+(s.phase==='上課中'?'t4':'t3')+'">'+esc(s.phase)+'</span></td><td data-l="放假日">'+(s.start?fmtTD(s.start):'<span class="muted">—</span>')+'</td><td data-l="開學日">'+(s.end?fmtTD(s.end)+(s.left!=null&&s.left>=0?'<br><span class="muted">還有 '+s.left+' 天</span>':''):'<span class="muted">—</span>')+'</td><td data-l="假期上班時段">'+vac+'</td><td data-l="選修前可上班時間">'+c1+'</td><td data-l="選修後可上班時間">'+c2+'</td>'+(s.seasonal?'<td data-l="回來上班？">'+(s.will?willBtns(s.name,s.will):'<span class="muted">—</span>')+'</td>':'<td class="hs"></td>')+'<td>'+rm+'</td></tr>';
     });
     $('a-term').innerHTML=h+'</table></div>';
     [].forEach.call($('a-term').querySelectorAll('[data-will]'),function(b){b.onclick=function(){setWill(b.dataset.w,b.dataset.will)}});
@@ -1450,7 +1476,7 @@ function loadTerm(){
 }
 /* 管理員按「← 返回我的假表」：回到自己的員工畫面（重新讀一次，上面會有「進入管理頁」可以再回來） */
 function backToStaff(){
-  $('staff').style.margin='';window.scrollTo(0,0);enterStaff();
+  $('staff').style.margin='0 auto';$('staff').style.maxWidth='640px';window.scrollTo(0,0);enterStaff();   // 保持置中
 }
 function err(e){alert(e.message)}
 
@@ -1656,7 +1682,7 @@ function drawPeople(){
       ps.forEach(function(s,i){
         byName[s.name]=s;var N=esc(s.name),open=!!PO[s.name];
         var sched=(s.months?esc(s.months)+' 月':'全年')+((s.pfrom||s.pto)?'｜專屬開放 '+(s.pfrom||1)+'～'+(s.pto||31)+' 日':'');
-        var meta=[sched,s.bound?'LINE ✓':'<b>LINE 未綁定</b>',s.active?(s.submitted?'本月已填':'<b>本月未填</b>'):'本月無排班'];
+        var meta=[sched,s.bound?'LINE ✓':'<b>LINE 未綁定</b>',s.longLeave?'<b style="color:#7c3aed">長期休假中</b>':s.active?(s.submitted?'本月已填':'<b>本月未填</b>'):'本月無排班'];
         if(s.dept==='大主管'||s.admMain)meta.push(s.admMain?'主管理員':'管理頁 '+(s.admOn?'開':'關'));
         if(s.flexDept)meta.push('彈休 '+(s.flexOn?'開':'關'));
         if(s.eligible)meta.push(s.canAvail?(s.avail?'可上班時間 開':'<b>可上班時間未填</b>'):'可上班時間 不顯示');
@@ -1668,6 +1694,7 @@ function drawPeople(){
         h+='<div class="ppn">'+
           sec('基本資料',
             line('姓名','<input class="pin" data-rnv="'+N+'" value="'+N+'"><button class="g" data-rn="'+N+'">改名</button><small>所有月份假表會一起改</small>')+
+            line('長期休假中','<input type="checkbox" class="gsw" data-llsw="'+N+'"'+(s.longLeave?' checked':'')+'><small>'+(s.longLeave?'<b style="color:#7c3aed">開啟中</b>：':'')+'開啟後到你關掉前，這個人都不用劃假（劃假月份的假表不會有他）、也不會收到任何 LINE 通知</small>')+
             line('部門','<select data-dept="'+N+'">'+ADM.depts.map(function(a){return'<option'+(a===s.dept?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select><span class="lb" style="min-width:0;margin-left:10px">順序</span><button class="g" data-up="'+N+'"'+(i===0?' disabled':'')+'>▲ 上移</button><button class="g" data-dn="'+N+'"'+(i===ps.length-1?' disabled':'')+'>▼ 下移</button>')+
             line('排班月份','<b>'+sched+'</b><button class="g" data-sc="'+N+'">修改</button><small>工讀生才需要設；也可以設這個人專屬的開放填寫日</small>')+
             (s.eligible?line('身分','<select data-type="'+N+'"><option'+(s.type==='學生'?' selected':'')+'>學生</option><option'+(s.type==='寒暑假工讀'?' selected':'')+'>寒暑假工讀</option><option'+(s.type==='在職'?' selected':'')+'>在職</option><option'+(s.type==='無'?' selected':'')+'>無</option></select>'):''))+
@@ -1705,6 +1732,7 @@ function drawPeople(){
       call('adminRenameStaff',APIN,o,nn).then(function(){if(PO[o]){delete PO[o];PO[nn]=true}toast('已改名，所有月份假表已同步');reload()}).catch(err)}});
     q('[data-ub]').forEach(function(b){b.onclick=function(){if(confirm('解除 '+b.dataset.ub+' 的 LINE 綁定？對方需重新申請加入'))call('adminUnbind',APIN,b.dataset.ub).then(function(){toast('已解除');reload()}).catch(err)}});
     q('input[data-fxsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.fxsw,'flexOn',c.checked)}});
+    q('input[data-llsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.llsw,'longLeave',c.checked)}});
     q('input[data-admsw]').forEach(function(c){c.onchange=function(){var on=c.checked,n=c.dataset.admsw;
       if(!confirm(on?'讓 '+n+' 可以進管理頁？（可以看到所有人的假表、設定，也能核准／駁回）':'關閉 '+n+' 的管理頁權限？'))return void(c.checked=!on);
       call('adminSetAdmin',APIN,n,on).then(function(){toast(on?n+' 已可以進管理頁':n+' 已不能進管理頁');reload()}).catch(function(e){c.checked=!on;err(e)})}});
@@ -1754,6 +1782,8 @@ function drawItinAdmin(){
       '<div class="bar"><span class="btn" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(d.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),d.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(aiRow).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
+  }else if(window.innerWidth>=1000){ /* 電腦：左月曆、右所有行程 */
+    h='<div class="bar"><span class="mon">預計行程</span><span class="prog">可填到 '+esc(fmtD(d.to))+'</span></div><p class="muted" style="margin:4px 0 10px">'+intro+'</p>'+it2Col(d.from,d.to,d.items,aiRow);
   }else{
     var y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1];
     h='<div class="bar"><span class="mon">預計行程</span><span class="prog">可填到 '+esc(fmtD(d.to))+'</span></div><p class="muted" style="margin:4px 0 6px">'+intro+'</p>'+
@@ -1762,7 +1792,7 @@ function drawItinAdmin(){
     h+='</div><h3 style="margin:16px 0 6px">行程說明</h3>';
     h+=d.items.length?'<div class="itlg">'+itGroup(d.items).map(function(x){return'<div class="itl"><div class="k" style="background:'+(x.bg||'#fff')+';color:'+(x.fg||'#000')+'">'+esc(x.name)+'</div><div class="t">'+esc(fmtRS(x.s,x.e))+'　<b>'+esc(x.text)+'</b>'+(x.kind&&x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+' <span class="muted">'+esc(x.dept||'')+'</span>'+itNote(x,true)+'</div><button class="r" data-d="'+esc(x.id)+'">刪除</button></div>'}).join('')+'</div>':'<div class="muted">目前沒有預計行程。</div>';
   }
-  $('a-itin').innerHTML=h;
+  $('a-itin').innerHTML=h;it2Bind($('a-itin'));
   if($('aiPrev'))$('aiPrev').onclick=function(){IM.m--;if(IM.m<1){IM.m=12;IM.y--}drawItinAdmin()};
   if($('aiNext'))$('aiNext').onclick=function(){IM.m++;if(IM.m>12){IM.m=1;IM.y++}drawItinAdmin()};
   [].forEach.call($('a-itin').querySelectorAll('[data-d]'),function(b){b.onclick=function(){if(confirm('確定刪除這筆行程？（出行連帶的前後指定班會一起刪；已填進假表、內容相同的格子會一併清除）'))call('adminDelItin',APIN,b.dataset.d).then(function(){toast('已刪除');loadItinAdmin()}).catch(err)}});
@@ -1865,9 +1895,10 @@ function drawFlex(){
   }});
 }
 var RNL=[];
+var LGR={f:'',t:''};   // 修改紀錄：日期區間（空＝最近 300 筆）
 function loadLog(){
   ld('a-log');
-  Promise.all([call('adminLog',APIN,300),call('adminReqNotifyList',APIN)]).then(function(r){LOGS=r[0];RNL=r[1]||[];drawLog('')}).catch(function(e){$('a-log').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
+  Promise.all([LGR.f?call('adminLog',APIN,300,LGR.f,LGR.t):call('adminLog',APIN,300),call('adminReqNotifyList',APIN)]).then(function(r){LOGS=r[0];RNL=r[1]||[];drawLog($('lgq')?$('lgq').value:'')}).catch(function(e){$('a-log').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
 }
 /* 彈休人員改假：要不要通知大家（點錯可以在這裡改） */
 function rnlHtml(){if(!RNL.length)return'';
@@ -1878,12 +1909,15 @@ function rnlBind(){[].forEach.call(document.querySelectorAll('[data-rn2]'),funct
   call('adminSetReqNotify',APIN,id,on).then(function(){RNL.forEach(function(x){if(x.id===id)x.on=on});toast(on?'已改成通知大家（已放進預計行程）':'已改成不通知（已從預計行程拿掉）');drawLog($('lgq')?$('lgq').value:'')}).catch(function(e){c.checked=!on;c.disabled=false;err(e)})}})}
 function drawLog(kw){
   var l=LOGS.filter(function(x){return!kw||(x.who+x.type+x.target+x.ym+x.detail).indexOf(kw)>=0});
-  var h='<div class="bar"><span class="mon">修改紀錄</span><span class="prog">最近 '+LOGS.length+' 筆（新到舊）</span></div><p class="muted">系統自動記錄：誰、什麼時候、改了什麼。完整紀錄在試算表的「修改紀錄」分頁。</p>'+
-   rnlHtml()+'<input id="lgq" placeholder="搜尋姓名、類型或內容" value="'+esc(kw)+'" style="max-width:320px;margin-bottom:8px">';
+  var md=function(s){var p=s.split('-');return(+p[1])+'/'+(+p[2])};
+  var h='<div class="bar"><span class="mon">修改紀錄</span><span class="prog">'+(LGR.f?(LGR.t&&LGR.t!==LGR.f?md(LGR.f)+' ～ '+md(LGR.t):md(LGR.f)+' 當天')+'：'+LOGS.length+' 筆':'最近 '+LOGS.length+' 筆')+'（新到舊）</span></div><p class="muted">系統自動記錄：誰、什麼時候、改了什麼。完整紀錄在試算表的「修改紀錄」分頁。</p>'+
+   rnlHtml()+'<div class="lgdr"><span>日期</span><input type="date" id="lgf" value="'+esc(LGR.f)+'"><i>～</i><input type="date" id="lgt" value="'+esc(LGR.t&&LGR.t!==LGR.f?LGR.t:'')+'" title="沒填＝只搜起始日那一天"><button class="p" id="lgs">搜尋</button>'+(LGR.f?'<button class="g" id="lgc">清除</button>':'')+'</div><div class="muted" style="font-size:12px;margin:-2px 0 8px">只填起始日＝只搜那一天；兩個都填＝搜這段期間（含頭尾）。不填日期＝最近 300 筆。</div>'+'<input id="lgq" placeholder="再用姓名、類型或內容篩選" value="'+esc(kw)+'" style="max-width:320px;margin-bottom:8px">';
   if(!l.length)h+='<div class="muted">沒有符合的紀錄。</div>';
   else h+='<table class="mt lg"><tr><th>時間</th><th>操作者</th><th>類型</th><th>對象</th><th>月份</th><th>內容</th></tr>'+l.map(function(x){var self=x.who&&x.who===x.target;return'<tr><td class="muted dt" style="white-space:nowrap">'+esc(x.time)+'</td><td class="lgw">'+esc(x.who)+'</td><td class="ty"><b>'+esc(x.type)+'</b></td><td'+(self?' class="lgx"':' data-l="對象"')+'>'+(self?'':esc(x.target))+'</td><td'+(x.ym?' data-l="月份"':' class="lgx"')+'>'+esc(x.ym)+'</td><td class="dd">'+esc(x.detail)+'</td></tr>'}).join('')+'</table>';
   $('a-log').innerHTML=h;rnlBind();
   var i=$('lgq');i.oninput=function(){var p=i.selectionStart;drawLog(i.value);var n=$('lgq');n.focus();n.setSelectionRange(p,p)};
+  $('lgs').onclick=function(){var f=$('lgf').value,t=$('lgt').value;if(!f&&t){f=t;t=''}if(!f)return toast('請先選起始日');if(t&&t<f){var x=f;f=t;t=x}LGR={f:f,t:t||f};loadLog()};
+  if($('lgc'))$('lgc').onclick=function(){LGR={f:'',t:''};loadLog()};
 }
 
 /* ---------- 設定 ⑤：彈休／支援的 LINE 通知語＋人員 ---------- */
@@ -1961,6 +1995,10 @@ function loadSettings(){
       '<div class="cnyst" id="vacst">'+vacStTxt(s.vac)+'</div>'+
       '<div class="grow gcol"><span class="gt"><b>寒假</b><small>每年寒假時間不一樣，請自己填；沒填＝1/1～1/12</small></span><div class="gdt"><input id="v_wf" type="date" value="'+esc(s.vac&&s.vac.wf||'')+'"><i>～</i><input id="v_wt" type="date" value="'+esc(s.vac&&s.vac.wt||'')+'"></div></div>'+
       '<div class="grow gcol"><span class="gt"><b>暑假</b><small>每年自動 6/1～6/12（大學最快 6/15 後放假）；要改才填</small></span><div class="gdt"><input id="v_sf" type="date" value="'+esc(s.vac&&s.vac.sf||'')+'"><i>～</i><input id="v_st" type="date" value="'+esc(s.vac&&s.vac.st||'')+'"></div></div>'+
+      '<div class="grow gcol"><span class="gt"><b>學生新學期可上班時間的期限</b><small>以每個學生自己回報的開學日為準。選修前可上班時間在開學那個月的前一個月 1 號開放；選修後可上班時間在開學日開放。留空＝預設</small></span>'+
+        '<div class="tdr">開學前 <input id="v_pd" type="number" min="1" max="60" class="ginp" placeholder="'+(s.vac&&s.vac.pdDef||1)+'" value="'+esc(s.vac&&s.vac.pd||'')+'"> 天要交 <b>① 選修前可上班時間</b></div>'+
+        '<div class="tdr">開學後 <input id="v_qd" type="number" min="1" max="60" class="ginp" placeholder="'+(s.vac&&s.vac.qdDef||10)+'" value="'+esc(s.vac&&s.vac.qd||'')+'"> 天要交 <b>② 選修後可上班時間</b></div>'+
+        '<div class="muted" style="font-size:12px;margin-top:4px">例：9/11 開學，填 7 和 14 → 選修前 8/1～9/4，選修後 9/11～9/25</div></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="v_save">儲存寒暑假詢問</button></div></div></div>'+
       '<div class="gsec" style="--c:#0d9488;--c1:#f0fdfa"><div class="gsh"><div class="gic">📤</div><div><b>自動匯出 Excel</b><small>每週二、五 18:00 匯出本月假表（下個月已建立也一起）存到雲端，用 LINE 傳檔案連結給你</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>開啟自動匯出</b><small>Google 排程會在 18:00～19:00 之間執行</small></span><input type="checkbox" id="s_xauto" class="gsw"'+(s.exportAuto?' checked':'')+'></label>'+
@@ -2000,7 +2038,7 @@ function loadSettings(){
     $('s_xfsave').onclick=function(){var b=this;b.disabled=true;call('adminSetExportFolder',APIN,$('s_xfold').value).then(function(f){b.disabled=false;toast('之後會存到「'+f.name+'」');loadSettings()}).catch(function(e){b.disabled=false;err(e)})};
     $('s_xnow').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportNow',APIN).then(function(r){b.disabled=false;b.textContent='現在匯出一次並傳給我';toast(r.err?'匯出了，但 LINE 沒送到：'+r.err:'已傳到你的 LINE：'+r.list.map(function(x){return x.name}).join('、'))}).catch(function(e){b.disabled=false;b.textContent='現在匯出一次並傳給我';err(e)})};
     SHL=(s.shifts||[]).map(function(x){return{code:x.code,time:x.time,group:x.group}});SYSC=s.sysCodes||['休','必休','上班','上課','全'];drawShiftSet();
-    $('v_save').onclick=function(){call('adminSaveVac',APIN,{wf:$('v_wf').value,wt:$('v_wt').value,sf:$('v_sf').value,st:$('v_st').value}).then(function(r){$('vacst').innerHTML=vacStTxt(r);toast('已儲存寒暑假詢問期間')}).catch(err)};
+    $('v_save').onclick=function(){call('adminSaveVac',APIN,{wf:$('v_wf').value,wt:$('v_wt').value,sf:$('v_sf').value,st:$('v_st').value,term:1,pd:$('v_pd').value,qd:$('v_qd').value}).then(function(r){$('vacst').innerHTML=vacStTxt(r);toast('已儲存寒暑假詢問和新學期可上班時間期限')}).catch(err)};
     $('c_save').onclick=function(){call('adminSaveCny',APIN,{from:$('c_from').value,to:$('c_to').value,oFrom:$('c_of').value,oTo:$('c_ot').value}).then(function(r){document.querySelector('.cnyst').innerHTML=cnyStTxt(r);toast('已儲存過年假表設定')}).catch(err)};
     $('s_save').onclick=function(){
       call('adminSaveSettings',APIN,{from:$('s_from').value,to:$('s_to').value,override:$('s_ov').value,force:$('s_force').checked}).then(function(){toast('已儲存')}).catch(err)};
