@@ -329,6 +329,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
 .spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{opacity:.55;pointer-events:none}
+.psave{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed #dde2f0;font-size:13px;color:#778}.psave span{flex:1;text-align:right}.psave button{width:auto}.psave.on{color:#b45309;font-weight:700}.psave.on button.p{box-shadow:0 0 0 3px #fde68a}
 /* 手機：管理頁分頁排成整齊的 4 格方格；「← 返回我的假表」佔 2 格、框線樣式 */
 @media(max-width:700px){
   #atabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -387,7 +388,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 <div class="tabs hide" id="stabs"><button id="toAdmin" class="hide">管理頁</button><button id="st-sched" class="on">我的假表</button><button id="st-cny" class="hide">過年假表</button><button id="st-avail">可上班時間</button><button id="st-itin">預計行程</button><button id="st-hours">時數小幫手</button></div>
     <div class="card hide" id="availCard"></div>
 <div class="card hide" id="itinCard"></div>
-<div class="card hide" id="hoursCard"></div><button class="htop" id="hTop" title="回到最上面">↑</button>
+<div class="card hide" id="hoursCard"></div>
 <div class="card hide" id="cnyCard"></div>
     <div class="card" id="schedCard">
       <div id="itnews"></div>
@@ -428,6 +429,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 <div id="a-settings" class="card hide" style="max-width:640px;margin-left:auto;margin-right:auto"></div>
   </div>
 </main>
+<button class="htop" id="hTop" title="回到最上面" aria-label="回到最上面">↑</button>
 <datalist id="codes"></datalist>
 <div id="sheet" class="hide"><div class="sbox"><div class="sh1"><b id="sheetT"></b></div><div id="sheetC"></div><div class="muted" style="margin-bottom:4px">這幾天要改成？</div><div class="yn" id="sheetYN"></div><div id="sheetShw" class="hide"><div id="sheetMulti" class="hide"><div class="muted">可以選很多個（早班、晚班都可複選）。先選「和」或「或」，再點班別：</div><div class="yn" id="sheetAO"></div><div class="muted" id="sheetAOn" style="margin-top:2px"></div></div><div id="sheetS"></div></div><div id="sheetNo" class="nrm hide">✔ 改為「不休」＝<b>PT 會自動補上你原本填的每週可上班時段</b>；其他人員保持空白。</div><input id="sheetR" autocomplete="off" placeholder="申請理由（會通知周副，例：家人看診）"><div class="sbtn"><button class="g" id="sCancel">取消選取</button><span style="flex:1"></span><button class="p" id="sOk" style="padding:12px 26px">更改</button></div></div></div>
 <div id="confirm" class="hide"><div class="cbg"></div><div class="cbox"><h3 id="cT" style="margin:0 0 6px"></h3><div class="muted" id="cD" style="margin-bottom:8px"></div><div id="cL"></div><div class="cbtn"><button class="g" id="cNo">取消重改</button><button class="p" id="cOk">確認</button></div></div></div>
@@ -1209,7 +1211,7 @@ function hFmt(m){return String(Math.round(m/60*100)/100)}
 function hDay(d){return HR.data[d]=HR.data[d]||{s:[],n:''}}
 function hDayMin(d){var r=HR.data[d],t=0;if(r)r.s.forEach(function(s){t+=hMin(s[0],s[1])});return t}
 function hParse(v){v=String(v).replace(/\D/g,'');if(v.length===3)v='0'+v;if(v.length!==4)return null;var h=+v.slice(0,2),m=+v.slice(2);if(h>23||m>59)return null;return v.slice(0,2)+':'+v.slice(2)}
-function hTopUpd(){$('hTop').classList.toggle('on',!$('staff').classList.contains('hide')&&!$('hoursCard').classList.contains('hide')&&window.scrollY>300)}
+function hTopUpd(){$('hTop').classList.toggle('on',(!$('staff').classList.contains('hide')||!$('admin').classList.contains('hide'))&&window.scrollY>300)}   // 員工頁、管理頁往下捲就出現「回到最上面」
 window.addEventListener('scroll',hTopUpd);$('hTop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 function loadHours(ym){ld('hoursCard');HMO=false;call('getMyHours',TOKEN,ym||(HR&&HR.ym)||'').then(function(r){HR=r;drawHours()}).catch(function(e){$('hoursCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function hTotals(){var T=0,D=0,TB=0,B=HR.bonus||{};for(var d=1;d<=HR.days;d++){var t=hDayMin(d);T+=t;if(t)D++;if(B[d])TB+=t}
@@ -1603,7 +1605,19 @@ function bindCal(){
 }
 
 /* ----- 人員管理（部門／順序／顏色） ----- */
-var PLIST=null,PO={};
+var PLIST=null,PO={},PCH={},PSNAP={};
+/* 人員管理：部門、身分、顏色、開關改了先只改畫面（PCH 記著），按這個人的「儲存變更」才存，而且只重讀這個人 */
+function pFind(n){for(var i=0;i<(PLIST||[]).length;i++)if(PLIST[i].name===n)return PLIST[i];return null}
+function pSet(n,k,v){var s=pFind(n);if(!s)return;if(!PCH[n]){PCH[n]={};PSNAP[n]=JSON.parse(JSON.stringify(s))}
+  PCH[n][k]=v;if(k==='av')s.eligible=v;else s[k]=v;
+  var o=PSNAP[n],same=k==='av'?o.eligible===v:o[k]===v;if(same)delete PCH[n][k];if(!Object.keys(PCH[n]).length){delete PCH[n];delete PSNAP[n]}
+  drawPeople()}
+function pCancel(n){var o=PSNAP[n];if(o)for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=o;delete PCH[n];delete PSNAP[n];drawPeople()}
+function pSave(n,b){var ch=PCH[n];if(!ch)return;b.disabled=true;b.textContent='儲存中…';
+  call('adminSaveStaffOne',APIN,n,ch).then(function(r){for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=r;delete PCH[n];delete PSNAP[n];drawPeople();toast('已儲存 '+n+' 的變更')})
+    .catch(function(e){b.disabled=false;b.textContent='儲存變更';err(e)})}
+function psaveBar(n){var ch=PCH[n],c=ch?Object.keys(ch).length:0,N=esc(n);
+  return'<div class="psave'+(c?' on':'')+'"><span>'+(c?'有 '+c+' 項變更還沒儲存':'部門、身分、顏色、開關改完，按右邊「儲存變更」')+'</span>'+(c?'<button class="g" data-pcx="'+N+'">取消</button>':'')+'<button class="p" data-psv="'+N+'"'+(c?'':' disabled')+'>儲存變更</button></div>'}
 function loadPeople(){ld('a-people');call('adminStaff',APIN).then(function(list){PLIST=list;drawPeople()}).catch(err)}
 function drawPeople(){
     var list=PLIST,sy=window.scrollY;
@@ -1650,6 +1664,7 @@ function drawPeople(){
           (s.will?sec('寒暑假意願',line('',willBtns(s.name,s.will))):'')+
           sec('LINE',line('',s.bound?'<span class="ppill ok">已綁定</span><button class="g" data-ub="'+N+'">解除綁定</button><small>解除後要重新申請加入</small>':'<span class="ppill">未綁定</span><small>請本人用 LINE 登入申請加入，再到「待確認」核准</small>'))+
           sec('刪除',line('','<button class="r" data-del="'+N+'">刪除這個人</button><small>按了會再確認一次</small>'),'dz')+
+          psaveBar(s.name)+
           '</div>';
       });
       h+='</div>';
@@ -1661,19 +1676,19 @@ function drawPeople(){
     $('nadd').onclick=function(){call('adminAddStaff',APIN,$('ndept').value,$('nname').value,$('nmon').value).then(function(){toast('已新增');reload()}).catch(err)};
     q('[data-up]').forEach(function(b){b.onclick=function(){call('adminMoveStaff',APIN,b.dataset.up,-1).then(reload).catch(err)}});
     q('[data-dn]').forEach(function(b){b.onclick=function(){call('adminMoveStaff',APIN,b.dataset.dn,1).then(reload).catch(err)}});
-    q('select[data-dept]').forEach(function(s){s.onchange=function(){call('adminSetDept',APIN,s.dataset.dept,s.value).then(function(){toast('已改部門');reload()}).catch(err)}});
-    q('input[data-bg]').forEach(function(i){i.onchange=function(){var s=byName[i.dataset.bg];call('adminSetColor',APIN,s.name,i.value,s.fg).then(function(){toast('已儲存顏色');reload()}).catch(err)}});
-    q('input[data-fg]').forEach(function(i){i.onchange=function(){var s=byName[i.dataset.fg];call('adminSetColor',APIN,s.name,s.bg,i.value).then(function(){toast('已儲存顏色');reload()}).catch(err)}});
+    q('select[data-dept]').forEach(function(s){s.onchange=function(){pSet(s.dataset.dept,'dept',s.value)}});
+    q('input[data-bg]').forEach(function(i){i.onchange=function(){pSet(i.dataset.bg,'bg',i.value)}});
+    q('input[data-fg]').forEach(function(i){i.onchange=function(){pSet(i.dataset.fg,'fg',i.value)}});
     q('[data-dall]').forEach(function(b){b.onclick=function(){var D=b.dataset.dall,bg=P.querySelector('input[data-dbg="'+D+'"]').value,fg=P.querySelector('input[data-dfg="'+D+'"]').value;if(confirm('把「'+D+'」全部 '+b.textContent.replace(/\D/g,'')+' 人的顏色都改成這個？'))call('adminSetDeptColor',APIN,D,bg,fg).then(function(n){toast('已統一 '+n+' 人的顏色');reload()}).catch(err)}});
-    q('select[data-cp]').forEach(function(sel){sel.onchange=function(){var src=byName[sel.value],me=sel.dataset.cp;if(!src)return;call('adminSetColor',APIN,me,src.bg||'',src.fg||'#000000').then(function(){toast(me+' 已套用 '+src.name+' 的顏色');reload()}).catch(err)}});
-    q('[data-nobg]').forEach(function(b){b.onclick=function(){var s=byName[b.dataset.nobg];call('adminSetColor',APIN,s.name,'',s.fg).then(function(){toast('已清除底色');reload()}).catch(err)}});
+    q('select[data-cp]').forEach(function(sel){sel.onchange=function(){var src=byName[sel.value],me=sel.dataset.cp;if(!src)return;pSet(me,'bg',src.bg||'');pSet(me,'fg',src.fg||'#000000')}});
+    q('[data-nobg]').forEach(function(b){b.onclick=function(){pSet(b.dataset.nobg,'bg','')}});
     q('[data-del]').forEach(function(b){b.onclick=function(){if(confirm('確定刪除 '+b.dataset.del+'？'))call('adminDeleteStaff',APIN,b.dataset.del).then(function(){delete PO[b.dataset.del];toast('已刪除');reload()}).catch(err)}});
     q('[data-rn]').forEach(function(b){b.onclick=function(){var o=b.dataset.rn,inp=P.querySelector('input[data-rnv="'+o+'"]'),nn=(inp?inp.value:'').trim();
       if(!nn||nn===o){toast('先在左邊打新的名字');if(inp)inp.focus();return}
       if(!confirm('把「'+o+'」改名為「'+nn+'」？所有月份假表會一起改。'))return;
       call('adminRenameStaff',APIN,o,nn).then(function(){if(PO[o]){delete PO[o];PO[nn]=true}toast('已改名，所有月份假表已同步');reload()}).catch(err)}});
     q('[data-ub]').forEach(function(b){b.onclick=function(){if(confirm('解除 '+b.dataset.ub+' 的 LINE 綁定？對方需重新申請加入'))call('adminUnbind',APIN,b.dataset.ub).then(function(){toast('已解除');reload()}).catch(err)}});
-    q('input[data-fxsw]').forEach(function(c){c.onchange=function(){var on=c.checked,n=c.dataset.fxsw;call('adminSetFlexOn',APIN,n,on).then(function(){toast(n+(on?' 已開啟彈性休假':' 已關閉彈性休假（不會出現在彈休安排）'));reload()}).catch(function(e){c.checked=!on;err(e)})}});
+    q('input[data-fxsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.fxsw,'flexOn',c.checked)}});
     q('input[data-admsw]').forEach(function(c){c.onchange=function(){var on=c.checked,n=c.dataset.admsw;
       if(!confirm(on?'讓 '+n+' 可以進管理頁？（可以看到所有人的假表、設定，也能核准／駁回）':'關閉 '+n+' 的管理頁權限？'))return void(c.checked=!on);
       call('adminSetAdmin',APIN,n,on).then(function(){toast(on?n+' 已可以進管理頁':n+' 已不能進管理頁');reload()}).catch(function(e){c.checked=!on;err(e)})}});
@@ -1681,9 +1696,11 @@ function drawPeople(){
       if(!confirm('確定把「主管理員」交給 '+n+'？\n\n・之後員工申請的 LINE 通知會傳給 '+n+'\n・只有 '+n+' 能設定誰可以進管理頁、再交付給別人\n・你會變成一般管理員'))return;
       if(!confirm('⚠️ 再確認一次\n\n真的要把主管理員交給 '+n+' 嗎？\n按「確定」就會馬上交付，之後要由 '+n+' 才能交還給你。')){toast('已取消，沒有交付');return}
       call('adminTransferMain',APIN,n).then(function(){alert('已把主管理員交給 '+n+'。頁面會重新整理。');location.reload()}).catch(err)}});
-    q('input[data-avsw]').forEach(function(c){c.onchange=function(){var on=c.checked,n=c.dataset.avsw;call('adminSetAvailOpen',APIN,n,on).then(function(){toast((on?'已開放 ':'已關閉 ')+n+' 的可上班時間');reload()}).catch(function(e){c.checked=!on;err(e)})}});
+    q('input[data-avsw]').forEach(function(c){c.onchange=function(){pSet(c.dataset.avsw,'av',c.checked)}});
+    q('[data-psv]').forEach(function(b){b.onclick=function(){pSave(b.dataset.psv,b)}});
+    q('[data-pcx]').forEach(function(b){b.onclick=function(){pCancel(b.dataset.pcx)}});
     [].forEach.call(document.querySelectorAll('[data-will]'),function(b){b.onclick=function(){setWill(b.dataset.w,b.dataset.will)}});
-    q('select[data-type]').forEach(function(s){s.onchange=function(){call('adminSetType',APIN,s.dataset.type,s.value).then(function(){toast(s.value==='無'?'已設為無：員工頁不再顯示可上班時間':s.value==='寒暑假工讀'?'已設為寒暑假工讀：員工只需回報寒暑假日期與上班時段':'已設為'+s.value+'：可上班時間會自動填進每月假表');reload()}).catch(err)}});
+    q('select[data-type]').forEach(function(s){s.onchange=function(){pSet(s.dataset.type,'type',s.value)}});
     q('[data-sc]').forEach(function(b){b.onclick=function(){
       var s=byName[b.dataset.sc];
       var m=prompt('「'+s.name+'」的排班月份\n例：1,2,7,8 或 1-2,7-8（留空＝全年）',s.months||'');if(m===null)return;
