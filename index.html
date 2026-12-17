@@ -435,7 +435,8 @@ var WKN=['日','一','二','三','四','五','六'],WKM=['一','二','三','四'
 var APIN='',INIT=null,ADM=null,TOKEN=BOOT.token||'';
 
 /* ---------- 登入 ---------- */
-$('logout').onclick=function(){APIN='';TOKEN='';localStorage.removeItem('tk');localStorage.removeItem('sdc');show('login')};
+$('logout').onclick=function(){APIN='';TOKEN='';localStorage.removeItem('tk');localStorage.removeItem('sdc');localStorage.removeItem('admc');
+  for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('adc_')===0)localStorage.removeItem(k)}show('login')};
 /* 只有真的要顯示登入畫面時，才準備「使用 LINE 登入」按鈕（登入過的人不用多等這一趟） */
 var LOGIN_READY=false;
 function prepLogin(){if(LOGIN_READY)return;LOGIN_READY=true;
@@ -501,8 +502,32 @@ function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.
       $('t-mine').classList.toggle('hide',pin.indexOf('line:')!==0);
       document.body.classList.toggle('viewer',!!d.noApprove);
       if(d.noApprove&&!$('vwBn')){var bn=document.createElement('div');bn.id='vwBn';bn.className='banner warn';bn.textContent='你的帳號不負責審批：「待確認」的核准／駁回按鈕已隱藏，其他功能都能使用。';$('admin').insertBefore(bn,$('admin').firstChild)}
-      document.querySelector('#atabs [data-t="pending"]').click()}   // 每次進管理頁都從「待確認」開始
-$('toAdmin').onclick=function(){call('adminLogin','line:'+TOKEN).then(function(d){adminEnter(d,'line:'+TOKEN)}).catch(function(e){alert(e.message)})};
+      restorePanes();
+      document.querySelector('#atabs [data-t="pending"]').click();   // 每次進管理頁都從「待確認」開始
+      setTimeout(prefetchTabs,600)}
+/* 進管理頁：有上次的身分資料就先秀出來，背後再跟後台確認（後台每個動作本來就會檢查權限） */
+$('toAdmin').onclick=function(){
+  var pin='line:'+TOKEN,c=null;try{c=JSON.parse(localStorage.getItem('admc')||'null')}catch(e){}
+  var fresh=call('adminLogin',pin).then(function(d){try{localStorage.setItem('admc',JSON.stringify({t:TOKEN,d:d}))}catch(e){}return d});
+  if(c&&c.t===TOKEN&&c.d){adminEnter(c.d,pin);fresh.then(function(d){ADM=d;fillCodes(d.codes);document.body.classList.toggle('viewer',!!d.noApprove)}).catch(function(e){localStorage.removeItem('admc');alert(e.message);backToStaff()})}
+  else fresh.then(function(d){adminEnter(d,pin)}).catch(function(e){alert(e.message)});
+};
+/* ---- 管理頁加速：記住每個分頁上次的畫面、背景預先載入 ---- */
+var ATABS=['pending','month','flex','people','term','qr','itin','hours','log','settings'],ALAST={},AOBS=false,ACAP=null;
+var call0=call;call=function(){var p=call0.apply(this,arguments);if(ACAP)ACAP.push(p);return p};   // 記下分頁載入時發出的請求，全部回來才解鎖
+function aLoad(t,force){if(!force&&ALAST[t]&&Date.now()-ALAST[t]<20000)return;ALAST[t]=Date.now();
+  ACAP=[];try{({pending:loadPending,month:loadMonth,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[t]()}finally{var ps=ACAP;ACAP=null}
+  var p=$('a-'+t);Promise.all(ps.map(function(x){return x.catch(function(){})})).then(function(){setTimeout(function(){p.classList.remove('stale')},50)})}
+function prefetchTabs(){if($('admin').classList.contains('hide'))return;ATABS.forEach(function(t){if(t!=='pending')aLoad(t)})}
+function restorePanes(){
+  ATABS.forEach(function(t){var p=$('a-'+t);if(p.firstChild&&!/^載入中/.test(p.textContent))return;
+    try{var c=JSON.parse(localStorage.getItem('adc_'+t)||'null');if(c&&c.t===TOKEN&&c.h){p.innerHTML=c.h;p.classList.add('stale')}}catch(e){}});
+  if(AOBS)return;AOBS=true;
+  ATABS.forEach(function(t){var p=$('a-'+t),tm=0;
+    new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){
+      if(/^載入中/.test(p.textContent)||!p.firstChild)return;try{localStorage.setItem('adc_'+t,JSON.stringify({t:TOKEN,h:p.innerHTML}))}catch(e){}},800)}).observe(p,{childList:true,subtree:true,characterData:true});
+  });
+}
 
 /* ---------- 員工（只顯示自己的假） ---------- */
 var SD=null;
@@ -1290,8 +1315,8 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
 [].forEach.call($('atabs').children,function(b){b.onclick=function(){
   if(b.dataset.t==='mine'){backToStaff();return}   // 「← 返回我的假表」：離開管理頁，回到員工畫面（上面有「進入管理頁」）
   [].forEach.call($('atabs').children,function(x){x.classList.toggle('on',x===b)});
-  ['pending','month','flex','people','term','qr','itin','hours','log','settings'].forEach(function(t){$('a-'+t).classList.toggle('hide',t!==b.dataset.t)});
-  ({pending:loadPending,month:loadMonth,flex:loadFlex,people:loadPeople,term:loadTerm,qr:loadQr,itin:loadItinAdmin,hours:loadHoursAdmin,log:loadLog,settings:loadSettings})[b.dataset.t]();
+  ATABS.forEach(function(t){$('a-'+t).classList.toggle('hide',t!==b.dataset.t)});
+  aLoad(b.dataset.t,b.dataset.t==='pending');   // 剛預先載入過（20 秒內）就直接顯示，不再重抓；待確認每次都重抓
 }});
 function willBtns(n,r){
   var b=function(v,t,c){return'<button class="'+(c||'g')+'" style="font-size:12px" data-w="'+esc(n)+'" data-will="'+v+'">'+t+'</button>'};
