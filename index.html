@@ -352,7 +352,8 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 .hmon label{justify-content:space-between}.hmon label input{flex:0 0 140px;width:140px;margin:0 0 0 auto;text-align:right;padding:9px 10px}.hmon label span{font-weight:400;color:#556}
 .hmon label.sp{color:#92400e}
 .hrepb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.hrepb button{width:auto}
-.hrt .rp{display:inline-block;margin-left:3px;padding:0 5px;border-radius:5px;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:700;vertical-align:1px}</style>
+.hrt .rp{display:inline-block;margin-left:3px;padding:0 5px;border-radius:5px;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:700;vertical-align:1px}.rpl{display:flex;align-items:center;gap:8px;margin-top:6px}.rpl span{flex:0 0 9.5em;font-size:13px;color:#475569;font-weight:600}.rpl input{margin:0;flex:1}@media(max-width:560px){.rpl{flex-direction:column;align-items:stretch;gap:2px}.rpl span{flex:none}}
+</style>
 </head>
 <body>
 <header><span id="title">線上劃假系統</span><button id="logout" class="hide">登出</button></header>
@@ -838,7 +839,8 @@ function termCard(){
     var done=T.today>=r.end;
     h+='<div class="m2"><b>'+esc(r.kind)+'</b>　'+(seas?fmtTD(r.start)+' ～ '+fmtTD(dsh(r.end,-1))+' 支援':fmtTD(r.start)+' ～ '+fmtTD(r.end)+' 開學')+'　<span class="tpill '+(T.phase==='上課中'?'t4':'t3')+'">'+esc(T.phase)+'</span></div>';
     h+='<div class="m2" style="margin:8px 0 4px">'+(seas?'假期期間每週可上班時段：':'假期期間每週可支援時段：')+'</div>'+(AVSET=VAC_CODES,(function(){var x=avTable(r.vac||blank7(),(r.vac||blank7()).map(function(x){return avAll(x)?'a':''}),!!r.vac);AVSET=null;return x})());
-    h+=done?(T.today>dsh(r.end,90)?'<button class="p" id="tvNew">新的寒暑假來了，回報新日期</button>':''):'<button class="g" id="tvBtn">修改'+esc(r.kind)+'資料</button>';
+    if(T.pend)h+='<div class="banner warn" style="margin:8px 0 4px">你的'+esc(r.kind)+'修改申請<b>等待周副確認中</b>，確認後才會更新。</div>';
+    h+=done?(T.today>dsh(r.end,90)?'<button class="p" id="tvNew">新的寒暑假來了，回報新日期</button>':''):'<button class="g" id="tvBtn">'+(T.started?'申請修改':'修改')+esc(r.kind)+'資料</button>'+(T.started?'<div class="m2" style="margin-top:4px">'+esc(r.kind)+'已經開始，修改要等周副確認才會生效。</div>':'');
     if(!seas){
       var td=T.today,after=td>=r.end,openN=td>=dsh(r.end,-14)&&td<=dsh(r.end,60);
       var stg=function(title,sub,pill,tbl,btn,note){return'<div class="stg"><div class="stgh"><b>'+title+'</b> '+pill+'</div><div class="m2">'+sub+'</div>'+(tbl||'')+(btn||'')+(note?'<div class="m2" style="margin-top:6px">'+note+'</div>':'')+'</div>'};
@@ -988,7 +990,21 @@ function drawAvail(){
 }
 function doSaveVac(){
   $('cOk').disabled=true;$('cNo').disabled=true;
-  call('saveMyTerm',TOKEN,'vac',{kind:TV.kind,start:TV.start,end:TV.end,days:AV}).then(function(){toast('已送出，周副收到通知了');return loadAvail()}).catch(function(e){alert(e.message)}).then(function(){$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認'});
+  var sz=AVL.term&&AVL.term.seasonal,kd=TV.kind,s0=TV.start,e0=TV.end;
+  var reset=function(){$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認'};
+  call('saveMyTerm',TOKEN,'vac',{kind:TV.kind,start:TV.start,end:TV.end,days:AV}).then(function(r){return loadAvail().then(function(){return r||{}},function(){return r||{}})}).catch(function(e){alert(e.message);return false}).then(function(ok){
+    reset();if(!ok)return;
+    if(ok.same){toast('和目前內容相同，沒有變更');return}
+    if(ok.pending){toast('已送出修改申請，等周副確認後才會更新');return}
+    if(!sz){toast('已送出，周副收到通知了');return}
+    /* 寒暑假工讀：送出後提醒下一步去「我的假表」填假 */
+    $('cT').textContent='已送出，謝謝你回來支援！';
+    $('cD').textContent=kd+'上班時間（'+fmtTD(s0)+' ～ '+fmtTD(dsh(e0,-1))+'）已送出，周副收到通知了。';
+    $('cL').innerHTML='<div class="banner ok" style="margin:4px 0 0">接著還有一步：請到<b>「我的假表」</b>填'+esc(kd)+'期間的假（哪幾天要休），填好按右下角「送出」。</div>';
+    $('cNo').textContent='等一下再填';$('cOk').textContent='去填假表';
+    CONF_FN=function(){reset();CONF_FN=null;showStaffTab('sched');window.scrollTo(0,0)};
+    $('confirm').classList.remove('hide');
+  });
 }
 function doSaveAvail(){
   $('cOk').disabled=true;$('cNo').disabled=true;
@@ -1453,7 +1469,7 @@ function loadPending(){
     }
     if(AP.length){
       h+='<h3 style="margin-top:0">可上班時間申請（'+AP.length+'）</h3><label class="mall"><input type="checkbox" id="aall" style="width:auto"> 全選</label><table class="mt"><tr><th></th><th>人員</th><th>變更內容（更改前 → 更改後）</th><th>申請時間</th></tr>';
-      AP.forEach(function(q){h+='<tr><td class="ck"><input type="checkbox" class="ak" style="width:auto" value="'+esc(q.id)+'"></td><td class="who">'+nameChip(q.name,q.bg,q.fg,true)+' <span class="muted">'+esc(q.dept)+'</span>'+(q.first?' <span class="tg">首次填寫</span>':'')+(q.type&&q.type!=='學生'?'<div class="muted">身分「'+q.type+'」：核准後，整天沒勾的星期，假表會自動填「'+(q.type==='在職'?'上班':'上課')+'」</div>':'')+'</td><td data-l="變更內容（更改前 → 更改後）">'+q.rows.map(function(r){return'<div class="rw"><b class="dy">'+r.day+'</b><span class="bd"><span class="ol">'+(r.o.length?esc(r.o.join('、')):'<span class="muted">上班或上課</span>')+'</span> <span class="ar3">→</span> <b class="nw">'+(r.n.length?esc(r.n.join('、')):'<span class="c class">上班或上課</span> <span class="muted">（假表填上課）</span>')+'</b></span></div>'}).join('')+(q.note?'<div style="margin-top:4px"><b style="color:#7c3aed">備註：</b>'+esc(q.note)+'</div>':'')+'</td><td class="muted" data-l="申請時間">'+esc(q.time)+'</td></tr>'});
+      AP.forEach(function(q){h+='<tr><td class="ck"><input type="checkbox" class="ak" style="width:auto" value="'+esc(q.id)+'"></td><td class="who">'+nameChip(q.name,q.bg,q.fg,true)+' <span class="muted">'+esc(q.dept)+'</span>'+(q.first?' <span class="tg">首次填寫</span>':'')+(q.term?' <span class="tg">'+esc(q.term)+'資料修改</span><div class="muted">'+esc(q.term)+'已經開始；OK 後更新他的支援期間和每週時段，並重新帶入假表</div>':'')+(!q.term&&q.type&&q.type!=='學生'?'<div class="muted">身分「'+q.type+'」：核准後，整天沒勾的星期，假表會自動填「'+(q.type==='在職'?'上班':'上課')+'」</div>':'')+'</td><td data-l="變更內容（更改前 → 更改後）">'+q.rows.map(function(r){return'<div class="rw"><b class="dy">'+r.day+'</b><span class="bd"><span class="ol">'+(r.o.length?esc(r.o.join('、')):'<span class="muted">上班或上課</span>')+'</span> <span class="ar3">→</span> <b class="nw">'+(r.n.length?esc(r.n.join('、')):'<span class="c class">上班或上課</span> <span class="muted">（假表填上課）</span>')+'</b></span></div>'}).join('')+(q.note?'<div style="margin-top:4px"><b style="color:#7c3aed">備註：</b>'+esc(q.note)+'</div>':'')+'</td><td class="muted" data-l="申請時間">'+esc(q.time)+'</td></tr>'});
       h+='</table><p><button class="p" id="aok">OK（勾選）</button> <button class="r" id="ano" style="padding:10px 18px">再討論（勾選）</button></p><hr style="border:0;border-top:1px solid #e3e6ef;margin:16px 0">';
     }
     var hA=h;h='';
@@ -1957,6 +1973,8 @@ function loadSettings(){
       '<div class="grow gcol"><span class="gt"><b>預計行程上方說明</b><small>「預計行程」分頁最上面的綠色說明，每次打開都會看到；可以換行</small></span><textarea id="s_tipi" class="ginp" rows="6" placeholder="'+esc(s.tipDef?s.tipDef.tipItin||'':'')+'">'+esc(s.tips&&s.tips.tipItin&&s.tips.tipItin!==(s.tipDef&&s.tipDef.tipItin)?s.tips.tipItin:'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>寒暑假工讀「不回來」的回覆語</b><small>工讀生按「不回來上班」後，你在 LINE 按「確認收到」時傳給他的話；寫 {名字} 會換成他的名字</small></span><textarea id="s_tipn" class="ginp" rows="2" placeholder="'+esc(s.tipDef?s.tipDef.tipNoBack||'':'')+'">'+esc(s.tips&&s.tips.tipNoBack&&s.tips.tipNoBack!==(s.tipDef&&s.tipDef.tipNoBack)?s.tips.tipNoBack:'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>開放通知備註</b><small>每月開放填寫時，LINE 通知大家的卡片上，接在「X 月假表開放填寫了，X/X 中午 12 點截止。」後面的文字；寫 {月} 會換成月份；可以換行</small></span><textarea id="s_tipo" class="ginp" rows="5" placeholder="'+esc(s.tipDef?s.tipDef.tipOpen||'':'')+'">'+esc(s.tips&&s.tips.tipOpen&&s.tips.tipOpen!==(s.tipDef&&s.tipDef.tipOpen)?s.tips.tipOpen:'')+'</textarea></div>'+
+      '<div class="grow gcol"><span class="gt"><b>待確認按「OK」「再討論」時，LINE 回覆員工的話</b><small>員工申請改假表、改可上班時間、或預計行程，你在「待確認」按 OK 或再討論後，系統用 LINE 傳給他。同一個人的多筆會合成一則，最上面是「【劃假】周副 的回覆」。寫 {日期} 換成日期（例：12/5；預計行程會換成行程，例：12/5～12/8 出國）、{內容} 換成申請的內容（例：休）、{名字} 換成他的名字、{管理員} 換成按的人。留空＝用系統預設（灰字）</small></span>'+
+        [['ok','改假表　OK'],['no','改假表　再討論'],['avOk','可上班時間　OK'],['avNo','可上班時間　再討論'],['itOk','預計行程　OK'],['itNo','預計行程　再討論']].map(function(k){var R=s.tips&&s.tips.reply||{},D=s.tipDef&&s.tipDef.reply||{},v=R[k[0]]&&R[k[0]]!==D[k[0]]?R[k[0]]:'';return'<div class="rpl"><span>'+k[1]+'</span><input id="s_rp_'+k[0]+'" class="ginp" placeholder="'+esc(D[k[0]]||'')+'" value="'+esc(v)+'"></div>'}).join('')+'</div>'+
       '<div class="gbtnr"><button class="p gbtn" id="s_tipsave">儲存提示語</button></div></div></div>'+
       '<div class="gsec" style="--c:#4f46e5;--c1:#eef2ff"><div class="gsh"><div class="gic">🕘</div><div><b>班別</b><small>假表、可上班時間、預計行程用的所有班別。可以新增、改時段或分類；改完按「儲存班別」。刪除或改代碼不會改到已經填好的假表。</small></div></div><div class="gsb" id="shset"></div></div>'+
       '<div class="gsec" style="--c:#7c3aed;--c1:#f5f3ff"><div class="gsh"><div class="gic">⏱️</div><div><b>工作時數</b><small>員工在「時數小幫手」分頁記每天上下班時間；你在管理頁「工作時數」看每個人、匯出 Excel</small></div></div><div class="gsb">'+
@@ -1974,7 +1992,7 @@ function loadSettings(){
     $('s_from').oninput=ex;$('s_to').oninput=ex;ex();loadFlexMsg();loadBonus();loadXtpl();
     var stSel=function(k){SET_TAB=k;[].forEach.call(document.querySelectorAll('#a-settings [data-sp]'),function(p){p.classList.toggle('hide',p.dataset.sp!==k)});[].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.classList.toggle('on',t.dataset.st===k)})};
     [].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.onclick=function(){stSel(t.dataset.st)}});stSel(SET_TAB||'gen');
-    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value,$('s_tipo').value,$('s_tipn').value).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
+    $('s_tipsave').onclick=function(){var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value,$('s_tipo').value,$('s_tipn').value,{ok:$('s_rp_ok').value,no:$('s_rp_no').value,avOk:$('s_rp_avOk').value,avNo:$('s_rp_avNo').value,itOk:$('s_rp_itOk').value,itNo:$('s_rp_itNo').value}).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
     [['s_urgeL','leave','假表'],['s_urgeH','hours','工作時數']].forEach(function(u){$(u[0]).onchange=function(){var cb=this,md=cb.checked?'自動':'手動';
       call('adminSetUrge',APIN,u[1],md).then(function(r){var m=r[u[1]];cb.checked=m==='自動';cb.closest('label').querySelector('small').textContent=m==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）';toast(u[2]+'催繳改成'+m)}).catch(function(e){cb.checked=!cb.checked;err(e)})}});
     $('s_hcopy').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursCopy',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開放：員工可以複製時數貼到 LINE':'已關閉：員工頁不再顯示「複製給主管」')}).catch(function(e){cb.checked=!on;err(e)})};
