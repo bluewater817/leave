@@ -1732,8 +1732,7 @@ function pSet(n,k,v){var s=pFind(n);if(!s)return;if(!PCH[n]){PCH[n]={};PSNAP[n]=
   drawPeople()}
 function pCancel(n){var o=PSNAP[n];if(o)for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=o;delete PCH[n];delete PSNAP[n];drawPeople()}
 function pSave(n,b){var ch=PCH[n];if(!ch)return;b.disabled=true;b.textContent='儲存中…';
-  call('adminSaveStaffOne',APIN,n,ch).then(function(r){for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=r;delete PCH[n];delete PSNAP[n];drawPeople();toast('已儲存 '+n+' 的變更');
-    ALAST.people=0;setTimeout(loadPeople,300)})   // 存好後再重新讀一次最新資料，畫面才不會顯示舊的說明
+  call('adminSaveStaffOne',APIN,n,ch).then(function(r){for(var i=0;i<PLIST.length;i++)if(PLIST[i].name===n)PLIST[i]=r;delete PCH[n];delete PSNAP[n];drawPeople();toast('已儲存 '+n+' 的變更')})   // 後台存完直接回傳這個人的最新資料，不用整份名單重讀
     .catch(function(e){b.disabled=false;b.textContent='儲存變更';err(e)})}
 function psaveBar(n){var ch=PCH[n],c=ch?Object.keys(ch).length:0,N=esc(n);
   return'<div class="psave'+(c?' on':'')+'"><span>'+(c?'有 '+c+' 項變更還沒儲存':'部門、身分、顏色、開關改完，按右邊「儲存變更」')+'</span>'+(c?'<button class="g" data-pcx="'+N+'">取消</button>':'')+'<button class="p" data-psv="'+N+'"'+(c?'':' disabled')+'>儲存變更</button></div>'}
