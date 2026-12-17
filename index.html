@@ -431,7 +431,17 @@ $('lineBtn').style.display='none';
 fetch(API_URL+'?api=boot').then(function(r){return r.json()}).then(function(j){if(j.loginUrl){$('lineBtn').href=j.loginUrl;$('lineBtn').style.display='inline-block'}if(j.msg&&!$('lmsg').textContent)$('lmsg').textContent=j.msg}).catch(function(){if(!$('lmsg').textContent)$('lmsg').textContent='連線失敗，請確認網路後重新整理'});
 $('lmsg').textContent=BOOT.msg||'';
 if(TOKEN)localStorage.setItem('tk',JSON.stringify({t:TOKEN,at:Date.now()}));
-else{try{var sv=JSON.parse(localStorage.getItem('tk')||'null');if(sv&&Date.now()-sv.at<20*3600*1000)TOKEN=sv.t}catch(e){}}
+else{try{var sv=JSON.parse(localStorage.getItem('tk')||'null');if(sv&&sv.t)TOKEN=sv.t}catch(e){}}   // 登入一直有效，直到按「登出」或被解除綁定（後台會擋）
+/* 從手機主畫面的劃假 App 登入時，LINE 會把人送回一般瀏覽器，App 自己拿不到登入。
+   所以按下登入時先記下這次登入的 state，回到 App 時拿它去後台領取登入憑證（10 分鐘內、只能領一次）。 */
+$('lineBtn').addEventListener('click',function(){var m=/[?&]state=([^&]+)/.exec(this.href||'');if(m)localStorage.setItem('lgSt',JSON.stringify({s:decodeURIComponent(m[1]),at:Date.now()}))});
+function claimPending(){
+  if(TOKEN)return;var o=null;try{o=JSON.parse(localStorage.getItem('lgSt')||'null')}catch(e){}
+  if(!o||Date.now()-o.at>10*60*1000){localStorage.removeItem('lgSt');return}
+  call('claimLogin',o.s).then(function(tk){if(!tk||TOKEN)return;localStorage.removeItem('lgSt');TOKEN=tk;localStorage.setItem('tk',JSON.stringify({t:TOKEN,at:Date.now()}));enterStaff()}).catch(function(){});
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)claimPending()});
+window.addEventListener('focus',claimPending);
 
 call('getInit').then(function(d){
   INIT=d;fillCodes(d.codes);
@@ -458,7 +468,7 @@ function enterStaff(){
     else{localStorage.removeItem('tk');TOKEN='';$('lmsg').textContent=e.message;show('login')}
   });
 }
-if(TOKEN)enterStaff();
+if(TOKEN){localStorage.removeItem('lgSt');enterStaff()}else claimPending();
 $('brefresh').onclick=enterStaff;
 function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.name)toast('你好，'+d.name);
       $('t-mine').classList.toggle('hide',pin.indexOf('line:')!==0);
