@@ -533,7 +533,7 @@ function restorePanes(){
 var SD=null;
 var VALS=[],ORIG=[],EDI=-1;
 function showStaffTab(w){
-  $('st-sched').className=w==='sched'?'on':'';$('st-avail').className=w==='avail'?'on':'';$('st-itin').className=w==='itin'?'on':'';$('st-hours').className=w==='hours'?'on':'';$('st-cny').className=w==='cny'?'on':'';
+  ['sched','avail','itin','hours','cny'].forEach(function(k){$('st-'+k).classList.toggle('on',w===k)});   // 只切換「選中」，不要動到「隱藏」（不然不該看的分頁會冒出來）
   $('cnyCard').classList.toggle('hide',w!=='cny');if(w==='cny')loadCny();
   $('schedCard').classList.toggle('hide',w!=='sched');$('availCard').classList.toggle('hide',w!=='avail');$('itinCard').classList.toggle('hide',w!=='itin');$('hoursCard').classList.toggle('hide',w!=='hours');hTopUpd();
   $('staff').style.maxWidth='640px';
