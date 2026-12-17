@@ -496,7 +496,8 @@ document.addEventListener('change',function(e){var t=e.target;if(t&&(t.tagName==
 function call(fn){var b=BUSYB,rd=RD_FNS.indexOf(fn)>=0;BUSYB=null;
   if(!b&&!rd&&LASTB&&Date.now()-LASTT<60000&&document.body.contains(LASTB))b=LASTB;
   if(!rd)LASTB=null;   // 一次點擊只用一次
-  var p=callRaw.apply(null,arguments);if(!b)return p;
+  var p=callRaw.apply(null,arguments);if(!rd)p.then(function(){pfClear()},function(){});   /* 改了資料：員工頁預先讀好的資料作廢，下次重讀 */
+  if(!b)return p;
   if(!b.dataset.bz&&/中…$/.test(b.textContent))return p;   // 按鈕自己已經在顯示「匯出中…」「儲存中…」：交給它自己管
   if(b.tagName==='INPUT'||b.tagName==='SELECT'){b.disabled=true;p.then(function(){b.disabled=false},function(){b.disabled=false});return p}   // 開關：存的時候先變灰不能按
   var t0=b.dataset.bz?b.dataset.t0:b.textContent,sv=/儲存/.test(t0);b.dataset.t0=t0;b.dataset.bz=1;b.disabled=true;b.classList.remove('svok');b.textContent=sv?'儲存中…':'處理中…';
@@ -565,13 +566,24 @@ function showBind(){
 }
 function nfail(r){if(r&&r.notifyFail&&r.notifyFail.length)alert('已處理，但這些人沒收到 LINE 通知（可能還沒加入官方 LINE）：\n'+r.notifyFail.join('、'))}
 var VIEWYM=null;
-function gms(){return call('getMySchedule',TOKEN,VIEWYM)}
-function navBind(d){var a=$('vprev'),b=$('vnext');if(a)a.onclick=function(){VIEWYM=d.navPrev;enterStaff()};if(b)b.onclick=function(){VIEWYM=d.navNext;enterStaff()}}
+/* 員工頁預先讀取：打開「我的假表」後，背景先把上／下個月、過年假表、時數小幫手讀好，點過去就馬上出現。
+   同一份資料 60 秒內共用；送出、回覆等任何會改資料的動作做完，就全部作廢重讀。 */
+var PFC={};
+function pfGet(k,fn){var c=PFC[k];if(!c||Date.now()-c.t>60000){c=PFC[k]={t:Date.now(),p:fn()};c.p.catch(function(){if(PFC[k]===c)delete PFC[k]})}
+  return c.p.then(function(x){return JSON.parse(JSON.stringify(x))})}   /* 給一份複本，畫面改到也不會弄髒預先讀好的資料 */
+function pfClear(){PFC={}}
+function staffPrefetch(){if(!SD||!TOKEN||$('staff').classList.contains('hide'))return;
+  [SD.navPrev,SD.navNext].forEach(function(ym){if(ym)pfGet('s:'+ym,function(){return call('getMySchedule',TOKEN,ym)}).catch(function(){})});
+  if(!$('st-cny').classList.contains('hide'))pfGet('cny',function(){return call('getMyCny',TOKEN)}).catch(function(){});
+  if(!$('st-hours').classList.contains('hide'))pfGet('h:',function(){return call('getMyHours',TOKEN,'')}).catch(function(){})}
+function gms(){var ym=VIEWYM;return pfGet('s:'+(ym||''),function(){return call('getMySchedule',TOKEN,ym)})}
+function navBind(d){var a=$('vprev'),b=$('vnext');if(a)a.onclick=function(){VIEWYM=d.navPrev;$('schedCard').classList.add('stale');enterStaff()};if(b)b.onclick=function(){VIEWYM=d.navNext;$('schedCard').classList.add('stale');enterStaff()}}   /* 按下就變淡，0.6 秒還沒好就浮出「資料讀取中…」 */
 function enterStaff(){
   var def=VIEWYM===null;   // 打開時的預設月份才記起來，下次先秒開
   return gms().then(function(d){
     renderStaff(d);show('staff');$('schedCard').classList.remove('stale');
     if(def)try{localStorage.setItem('sdc',JSON.stringify({t:TOKEN,d:d}))}catch(e){}
+    setTimeout(staffPrefetch,800);
   }).catch(function(e){
     $('schedCard').classList.remove('stale');localStorage.removeItem('sdc');
     if(e.message==='NOT_BOUND'){showBind()}
@@ -587,7 +599,7 @@ if(TOKEN){
   else show('splash');
   enterStaff();
 }else{show('login');claimPending()}
-$('brefresh').onclick=enterStaff;
+$('brefresh').onclick=function(){pfClear();enterStaff()};   /* 重新整理：不用預先讀好的，一定重讀 */
 function adminEnter(d,pin){APIN=pin;fillCodes(d.codes);ADM=d;show('admin');if(d.name)toast('你好，'+d.name);
       $('t-mine').classList.toggle('hide',pin.indexOf('line:')!==0);
       document.body.classList.toggle('viewer',!!d.noApprove);
@@ -633,7 +645,7 @@ function showStaffTab(w){
 }
 $('st-sched').onclick=function(){showStaffTab('sched')};$('st-avail').onclick=function(){showStaffTab('avail')};$('st-term').onclick=function(){showStaffTab('term')};$('st-itin').onclick=function(){showStaffTab('itin')};$('st-cny').onclick=function(){showStaffTab('cny')};$('st-hours').onclick=function(){showStaffTab('hours')};
 var CNY=null,CNYE=false,CNYO=[];
-function loadCny(){ld('cnyCard');call('getMyCny',TOKEN).then(function(a){CNY=a;CNYE=false;CNYO=a.values.slice();CV=a.values.slice();CSEL=null;drawCny()}).catch(function(e){$('cnyCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
+function loadCny(){ld('cnyCard');pfGet('cny',function(){return call('getMyCny',TOKEN)}).then(function(a){CNY=a;CNYE=false;CNYO=a.values.slice();CV=a.values.slice();CSEL=null;drawCny()}).catch(function(e){$('cnyCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function cnyShOpts(list){return(list||[]).filter(function(s){return s.group!=='其他'}).map(function(s){return'<option value="'+esc(s.code)+'">'+esc(s.code)+(s.time?'　'+esc(s.time):'')+'</option>'}).join('')}
 function cnyMark(i){var inp=$('cnyCard').querySelector('input[data-i="'+i+'"]');if(!inp)return;var v=inp.value.trim(),r=inp.closest('.cnyr'),sh=!!v&&v!=='休'&&v!=='必休';
   r.dataset.k=v==='休'?'rest':v==='必休'?'must':sh?'shift':'';
@@ -1371,7 +1383,7 @@ function hDayMin(d){var r=HR.data[d],t=0;if(r)r.s.forEach(function(s){t+=hMin(s[
 function hParse(v){v=String(v).replace(/\D/g,'');if(v.length===3)v='0'+v;if(v.length!==4)return null;var h=+v.slice(0,2),m=+v.slice(2);if(h>23||m>59)return null;return v.slice(0,2)+':'+v.slice(2)}
 function hTopUpd(){$('hTop').classList.toggle('on',(!$('staff').classList.contains('hide')||!$('admin').classList.contains('hide'))&&window.scrollY>300)}   // 員工頁、管理頁往下捲就出現「回到最上面」
 window.addEventListener('scroll',hTopUpd);$('hTop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
-function loadHours(ym){ld('hoursCard');HMO=false;call('getMyHours',TOKEN,ym||(HR&&HR.ym)||'').then(function(r){HR=r;drawHours()}).catch(function(e){$('hoursCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
+function loadHours(ym){ld('hoursCard');HMO=false;var hy=ym||(HR&&HR.ym)||'';pfGet('h:'+hy,function(){return call('getMyHours',TOKEN,hy)}).then(function(r){HR=r;drawHours()}).catch(function(e){$('hoursCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function hTotals(){var T=0,D=0,TB=0,B=HR.bonus||{};for(var d=1;d<=HR.days;d++){var t=hDayMin(d);T+=t;if(t)D++;if(B[d])TB+=t}
   if(HR.rep)return{T:Math.round((HR.rep.g+HR.rep.b)*60),TB:Math.round(HR.rep.b*60),D:D,rep:1};   // 有整月回報：統計以回報為準
   return{T:T,D:D,TB:TB}}
