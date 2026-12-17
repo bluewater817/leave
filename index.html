@@ -467,9 +467,9 @@ function fillCodes(list){$('codes').innerHTML=(list||[]).map(function(c){return'
 function cls(v){if(!v)return'';if(v==='休')return'off';if(v==='必休')return'must';if(v==='上課'||v==='上班')return'class';if(v==='待問')return'ask';if(v==='全')return'full';return'shift'}
 var TM0={'1a':'0630~0930','1':'0630~1200','12a':'0630~1500','12':'0630~1800','23':'1200~2230','2p13':'1330~2230','2b3':'1500~2230','3p4':'1600~2230','3p5':'1700~2230','3':'1800~2230'};
 function shTm(c){var L=(window.SD&&SD.shifts)||(window.ADM&&ADM.shifts)||[];for(var i=0;i<L.length;i++)if(L[i].code===c&&L[i].time)return L[i].time;return TM0[c]||''}
-function segList(v){return String(v).split(/[\/+]/).map(function(x){return x.trim()}).filter(Boolean).sort(function(a,b){return (shTm(a)||'9999').localeCompare(shTm(b)||'9999')})}
-function isOr(v){return String(v).indexOf('/')>=0}
-function chip(v){if(!v)return'';var a=segList(v);if(a.length<2)return'<span class="c '+cls(v)+'">'+esc(v)+'</span>';var o=isOr(v);return'<span class="mm'+(o?' or':'')+'">'+a.map(function(x,i){return(i?'<i class="rs">'+(o?'或':'和')+'</i>':'')+'<span class="c shift" title="'+esc(shTm(x))+'">'+esc(x)+'</span>'}).join('')+'</span>'}
+function segList(v){var a=String(v).split(/\s*(?:[\/+或和&]|or|and)\s*/i).map(function(x){return x.trim()}).filter(Boolean);return isOr(v)?a:a.sort(function(a,b){return (shTm(a)||'9999').localeCompare(shTm(b)||'9999')})}   // 二選一照寫的順序；「和」照時間排
+function isOr(v){return /\/|或|or/i.test(String(v))}   // 「休/2b3」「休or2b3」「休或2b3」都算二選一
+function chip(v){if(!v)return'';var a=segList(v);if(a.length<2)return'<span class="c '+cls(v)+'">'+esc(v)+'</span>';var o=isOr(v);return'<span class="mm'+(o?' or':'')+'">'+a.map(function(x,i){return(i?'<i class="rs">'+(o?'或':'和')+'</i>':'')+'<span class="c '+cls(x)+'" title="'+esc(shTm(x))+'">'+esc(x)+'</span>'}).join('')+'</span>'}
 function nameChip(n,bg,fg,small){return'<span class="nchip" style="display:inline-block;padding:'+(small?'1px 7px':'3px 10px')+';border-radius:6px;font-weight:800;'+(small?'font-size:11.5px;':'')+'background:'+(bg||'#fff')+';color:'+(fg||'#000')+';'+(bg?'':'border:1px solid #d9deea;')+'">'+esc(n)+'</span>'}
 var WKN=['日','一','二','三','四','五','六'],WKM=['一','二','三','四','五','六','日'];   /* 月曆一律從週一開始 */
 
@@ -649,7 +649,9 @@ function p2(n){return(n<10?'0':'')+n}
 /* 重新載入時不要先清空畫面（清空會讓頁面跳回最上面）；只有第一次才顯示「載入中」 */
 /* 讀取中：中間放貓咪翻桌曆動畫＋「資料讀取中…」＋轉圈 */
 var LDH='<div class="ldx"><div class="ldv"></div><div class="ldt">資料讀取中…</div><div class="spin"></div></div>';   /* 貓咪翻桌曆（Gemini 影片抽 29 格：loading-cat-v.webp） */   /* 貓咪翻桌曆：loading-cat.jpg 4 格輪播 */
-function ld(id){var e=document.getElementById(id);if(!e.firstChild||/^\s*(載入中|資料讀取中)/.test(e.textContent))e.innerHTML=LDH}
+function ld(id){var e=document.getElementById(id);if(!e.firstChild||/^\s*(載入中|資料讀取中)/.test(e.textContent)){e.innerHTML=LDH;return}
+  /* 已經有畫面（例如換月份）：舊畫面變淡，超過 0.6 秒浮出貓咪「資料讀取中…」；新內容一換上就恢復（最多 30 秒保險） */
+  e.classList.add('stale');var o=new MutationObserver(function(){e.classList.remove('stale');o.disconnect()});o.observe(e,{childList:true});setTimeout(function(){o.disconnect();e.classList.remove('stale')},30000)}
 function loadItin(){
   ld('itinCard');
   call('getMyItin',TOKEN).then(function(a){ITN=a;ITW=itWide();var p=a.from.split('-');if(!IM)IM={y:+p[0],m:+p[1]};ISEL=ISEL||a.from;drawItin()}).catch(function(e){$('itinCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'});
@@ -1648,7 +1650,7 @@ function tableHtml(){
     if(!r.head&&curH&&MON.col[curH])return;
     if(r.head){curH=r.head;var st=ADM.deptStyle[r.head]||ADM.deptStyle['未分組'],cl=!!MON.col[r.head];h+='<tr class="g" style="background:'+st[0]+';color:'+st[1]+'"><td style="background:'+st[0]+'">'+esc(r.head)+' <button class="cb" data-cd="'+esc(r.head)+'">'+(cl?'▸ 打開（'+cnt[r.head]+' 人）':'▾ 收起')+'</button></td><td style="background:'+st[0]+'"></td>';for(var i2=0;i2<d.days;i2++){var we2=d.weekdays[i2]==='六'||d.weekdays[i2]==='日';h+='<td class="gd'+(we2?' gw':'')+'" style="background:'+st[0]+'">'+(i2+1)+'<small>'+d.weekdays[i2]+'</small></td>'}h+='<td style="background:'+st[0]+'"></td></tr>';return}
     h+='<tr><td class="n">'+nameChip(r.name,r.bg,r.fg)+(r.co?'<span class="cotag" title="6 天休假都交給公司排">🏢 公司排</span>':'')+(r.submitted?'<em data-em="'+esc(r.name)+'">✓'+(r.updated?' '+esc(r.updated):'')+'</em>':'')+'</td><td class="t">'+r.off+' 天</td>';
-    r.values.forEach(function(v,i){var we=d.weekdays[i]==='六'||d.weekdays[i]==='日';var mp=String(v).split(/[\/+]/).filter(Boolean);
+    r.values.forEach(function(v,i){var we=d.weekdays[i]==='六'||d.weekdays[i]==='日';var mp=String(v).split(/\s*(?:[\/+或和&]|or|and)\s*/i).filter(Boolean);   // 跟 segList 同一套：/、or、或＝或；+、和、and、&＝和
       h+='<td class="'+(we?'we':'')+'">'+(mp.length>1?'<textarea class="ci shift'+(isOr(v)?' or':'')+'" data-j="'+(isOr(v)?'/':'+')+'" rows="'+mp.length+'" title="'+(isOr(v)?'或（擇一）':'和（都要上）')+'：'+esc(segList(v).map(function(x){return x+(shTm(x)?'（'+shTm(x)+'）':'')}).join(isOr(v)?' 或 ':' 和 '))+'（每行一個班；整格改成用「/」分隔＝或，用「+」或換行＝和）" data-o="'+esc(v)+'" data-n="'+esc(r.name)+'" data-d="'+(i+1)+'">'+esc(mp.join('\n'))+'</textarea>':'<input class="ci '+cls(v)+'" autocomplete="off" value="'+esc(v)+'" data-o="'+esc(v)+'" data-n="'+esc(r.name)+'" data-d="'+(i+1)+'">')+'</td>'});
     h+='<td class="ne">'+nameChip(r.name,r.bg,r.fg)+'</td></tr>';
   });
