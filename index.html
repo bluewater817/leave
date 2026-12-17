@@ -1838,12 +1838,14 @@ function tableHtml(){
   return h+'</tbody></table></div><div class="legend"><span class="c off">休</span>休假 <span class="c must">必休</span>必休 <span class="c shift">12a</span>指定 <span class="c full">全</span>全天 <span class="c class">上班</span>上班／上課 <span class="c ask">待問</span>待問　✓ 已填寫（後續有更新會註明更新日期，例：✓ 12/20）　點任一格直接打字即可（不用選單，什麼班別都能填），按 Enter 或離開格子即存入雲端假表</div>';
 }
 /* 假表總覽：表格上方也有一條橫向捲軸，和下方表格同步捲動 */
-function gtopSync(){var t=$('gtop'),w=$('gwrap');if(!t||!w)return;
-  if(!w.dataset.ro&&window.ResizeObserver){w.dataset.ro=1;new ResizeObserver(function(){gtopSync()}).observe(w)}   // 表格真正顯示出來（或寬度改變）時再量一次
+function gtopSync(){gtopBind($('gtop'),$('gwrap'),gtoday)}   /* 假表總覽 */
+function fxTop(){var el=$('a-flex');gtopBind($('fxtop'),el&&el.querySelector('.fxwrap'),null)}   /* 彈休安排 */
+function gtopBind(t,w,pre){if(!t||!w)return;
+  if(!w.dataset.ro&&window.ResizeObserver){w.dataset.ro=1;new ResizeObserver(function(){gtopBind(t,w,pre)}).observe(w)}   // 表格真正顯示出來（或寬度改變）時再量一次
   if(!w.clientWidth){t.style.display='none';return}
-  gtoday(w);var tb=w.querySelector('table');t.firstChild.style.width=(tb?tb.scrollWidth:w.scrollWidth)+'px';t.style.display=w.scrollWidth>w.clientWidth+1?'':'none';t.scrollLeft=w.scrollLeft;
+  if(pre)pre(w);var tb=w.querySelector('table');t.firstChild.style.width=(tb?tb.scrollWidth:w.scrollWidth)+'px';t.style.display=w.scrollWidth>w.clientWidth+1?'':'none';t.scrollLeft=w.scrollLeft;
   if(t.dataset.b)return;t.dataset.b=1;t.addEventListener('scroll',function(){if(Math.abs(w.scrollLeft-t.scrollLeft)>1)w.scrollLeft=t.scrollLeft});w.addEventListener('scroll',function(){if(Math.abs(t.scrollLeft-w.scrollLeft)>1)t.scrollLeft=w.scrollLeft})}
-window.addEventListener('resize',function(){gtopSync()});
+window.addEventListener('resize',function(){gtopSync();fxTop()});
 /* 打開本月時，自動捲到「今天」排在姓名欄右邊第一格，表頭標「今天」；同一個月只捲一次（收起、存格子重畫時不亂跳） */
 /* 共用（假表總覽、彈休安排）：每次點開分頁或換月份，捲到今天；收起、重畫時留在原本的位置 */
 var TABSEQ=0,GTD={},GSL={};
@@ -2162,9 +2164,9 @@ function drawFlex(){
     d.people.forEach(function(p){if(!cin(p))return;var v=p.values[k2-1]||'',w=!off(v),f=p.flex.filter(function(x){return x.day===k2&&(x.status==='安排'||x.status==='已詢問')})[0];now+=w?1:0;ifok+=f?(f.shift?1:0):(w?1:0)});
     cnt+='<td><b>'+now+'</b>'+(ifok!==now?'<small>→'+ifok+'</small>':'')+'</td>'}
   cnt+='</tr>';
-  h+='<div class="fxwrap"><table class="fxt"><thead>'+th+'</thead><tbody>'+body+cnt+'</tbody></table></div>';
+  h+='<div class="gtop" id="fxtop"><div></div></div><div class="fxwrap"><table class="fxt"><thead>'+th+'</thead><tbody>'+body+cnt+'</tbody></table></div>';
   $('a-flex').innerHTML=h;
-  toToday($('a-flex').querySelector('.fxwrap'),FX.ym,'flex');   // 打開時捲到今天
+  toToday($('a-flex').querySelector('.fxwrap'),FX.ym,'flex');fxTop();   // 打開時捲到今天，上面也放一條橫向捲軸
   var mv=function(n){var y=+FX.ym.slice(0,4),m=+FX.ym.slice(4)+n;if(m<1){m=12;y--}if(m>12){m=1;y++}FX.ym=y+p2(m);loadFlex()};
   $('fxp').onclick=function(){mv(-1)};$('fxn').onclick=function(){mv(1)};
   if($('fxa'))$('fxa').onclick=function(){
