@@ -329,6 +329,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
 .ldx{text-align:center;padding:30px 10px 34px}.ldx .ldv{margin:0 auto;width:clamp(230px,72vw,340px);aspect-ratio:560/287;background:url(loading-cat-v.webp) 0 0/1800% 200% no-repeat;animation:ldv 3739ms infinite step-end}@keyframes ldv{0%{background-position:0% 0%}13.373%{background-position:5.8824% 0%}15.592%{background-position:11.7647% 0%}17.812%{background-position:17.6471% 0%}20.032%{background-position:23.5294% 0%}22.252%{background-position:29.4118% 0%}24.472%{background-position:35.2941% 0%}26.692%{background-position:41.1765% 0%}28.911%{background-position:47.0588% 0%}31.131%{background-position:52.9412% 0%}33.351%{background-position:58.8235% 0%}35.571%{background-position:64.7059% 0%}37.791%{background-position:70.5882% 0%}40.011%{background-position:76.4706% 0%}42.231%{background-position:82.3529% 0%}44.45%{background-position:88.2353% 0%}46.67%{background-position:94.1176% 0%}48.89%{background-position:100% 0%}51.11%{background-position:0% 100%}53.33%{background-position:5.8824% 100%}55.55%{background-position:11.7647% 100%}57.769%{background-position:17.6471% 100%}59.989%{background-position:23.5294% 100%}62.209%{background-position:29.4118% 100%}64.429%{background-position:35.2941% 100%}66.649%{background-position:41.1765% 100%}68.869%{background-position:47.0588% 100%}71.089%{background-position:52.9412% 100%}73.308%{background-position:58.8235% 100%}75.528%{background-position:64.7059% 100%}77.748%{background-position:70.5882% 100%}79.968%{background-position:76.4706% 100%}82.188%{background-position:82.3529% 100%}84.408%{background-position:88.2353% 100%}86.627%{background-position:94.1176% 100%}100%{background-position:0% 0%}}.ldx .ldt{margin-top:10px;color:#64748b;font-size:16px;font-weight:600}.ldx .spin{margin-top:14px}@keyframes ldb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{pointer-events:none}.stale>*{opacity:.45}
+.aimon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;padding:10px 12px;background:#f4f7ff;border:1px solid #dfe6fb;border-radius:12px;font-size:14px}.aimon>span:first-child{font-weight:700;color:#1d2433}.aimon input{width:4.5em;margin:0;text-align:center;padding:6px}.aimon button{width:auto;padding:7px 14px}.aimon .muted{font-size:13px}
 /* 舊畫面先顯示、背景在等新資料：超過 0.6 秒還沒好，就在畫面中間浮出貓咪翻桌曆 */
 .stale::before{content:'資料讀取中…';position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,86vw);padding:calc(clamp(230px,72vw,340px)*287/560 + 26px) 0 18px;background:#fff;border-radius:16px;box-shadow:0 6px 24px #0003;text-align:center;font-weight:600;color:#555;z-index:50;animation:ldin .2s .6s both}
 .stale::after{content:'';position:fixed;left:50%;top:50%;width:clamp(230px,72vw,340px);aspect-ratio:560/287;transform:translate(-50%,calc(-50% - 21px));background:url(loading-cat-v.webp) 0 0/1800% 200% no-repeat;z-index:51;animation:ldv 3739ms infinite step-end,ldin .2s .6s both}
@@ -567,7 +568,7 @@ function showStaffTab(w){
   ['sched','avail','term','itin','hours','cny'].forEach(function(k){$('st-'+k).classList.toggle('on',w===k)});   // 只切換「選中」，不要動到「隱藏」（不然不該看的分頁會冒出來）
   $('cnyCard').classList.toggle('hide',w!=='cny');if(w==='cny')loadCny();
   $('schedCard').classList.toggle('hide',w!=='sched');$('availCard').classList.toggle('hide',w!=='avail'&&w!=='term');$('itinCard').classList.toggle('hide',w!=='itin');$('hoursCard').classList.toggle('hide',w!=='hours');hTopUpd();
-  $('staff').style.maxWidth='640px';
+  $('staff').style.maxWidth=w==='itin'&&itWide()?'1280px':'640px';   // 預計行程在電腦上是寬版：一按就先放寬，不要等資料回來才突然變大
   if(w==='avail'||w==='term'){AVTAB=w;loadAvail()}
   if(w==='itin')loadItin();
   if(w==='hours')loadHours();
@@ -1482,7 +1483,13 @@ function loadTerm(){
 }
 /* 管理員按「← 返回我的假表」：回到自己的員工畫面（重新讀一次，上面會有「進入管理頁」可以再回來） */
 function backToStaff(){
-  $('staff').style.margin='0 auto';$('staff').style.maxWidth='640px';window.scrollTo(0,0);enterStaff();   // 保持置中
+  $('staff').style.margin='0 auto';$('staff').style.maxWidth=$('st-itin').classList.contains('on')&&itWide()?'1280px':'640px';window.scrollTo(0,0);   // 保持置中；停在預計行程就維持寬版，不要先縮再放大
+  /* 先用上次存下的假表馬上切回員工畫面（淡淡的；超過 0.6 秒會浮出貓咪），後台新資料到了再換上；不要停在管理頁乾等 */
+  var c=null;try{c=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}
+  VIEWYM=null;
+  if(c&&c.t===TOKEN&&c.d){try{renderStaff(c.d);show('staff');$('schedCard').classList.add('stale')}catch(e){}}
+  else{show('staff');$('schedCard').classList.add('stale')}
+  enterStaff();
 }
 function err(e){alert(e.message)}
 
@@ -1785,23 +1792,27 @@ function aiRow(x){return'<div class="itrow"><div style="min-width:0"><div>'+itCh
 function drawItinAdmin(){
   var d=AITD,fp=d.from.split('-'),tp=d.to.split('-'),h='';
   var intro='大主管、小主管、櫃台、PT櫃台人員預先填的行程，和員工看到的畫面一樣。虛線框是指定班。每月新假表建立時會自動帶入空格；也可以在假表總覽按「補入固定指定」補進已建立的月份。';
+  /* 開放期間：周副自己改（往後幾個月）；人員看不到這個日期 */
+  var ctl='<div class="aimon"><span>開放期間：今天往後</span><input type="number" id="aiMon" min="1" max="24" value="'+(d.months||6)+'"><span>個月</span><button class="p" id="aiMonSave">儲存</button><span class="muted">目前可填到 <b>'+esc(fmtD(d.to))+'</b>（預設 '+(d.monthsDef||6)+' 個月，例如 1/1 開放到 7/1；人員看不到這個日期）</span></div>';
   if(window.innerWidth<=700){ /* 手機：和員工的預計行程同一個樣子（單月＋當月說明） */
     var cm=IM.y*12+IM.m,fm=+fp[0]*12+ +fp[1],tm=+tp[0]*12+ +tp[1],ym=IM.y+'-'+p2(IM.m);
-    h='<div class="bar"><h3 style="margin:0">預計行程</h3></div><div class="banner ok" style="margin-top:8px">'+intro+' 可填到 <b>'+esc(fmtD(d.to))+'</b>。</div>'+
+    h='<div class="bar"><h3 style="margin:0">預計行程</h3></div>'+ctl+'<div class="banner ok" style="margin-top:8px">'+intro+'</div>'+
       '<div class="bar"><span class="btn" id="aiPrev" style="'+(cm<=fm?'visibility:hidden':'')+'">‹</span><span class="mon">'+IM.y+'年'+IM.m+'月</span><span class="btn" id="aiNext" style="'+(cm>=tm?'visibility:hidden':'')+'">›</span></div>'+itMonth(IM.y,IM.m,10);
     var list=itGroup(d.items.filter(function(x){return x.s.slice(0,7)<=ym&&x.e.slice(0,7)>=ym}),d.items);
     h+='<h3 style="margin:14px 0 2px">'+IM.m+'月的行程說明</h3>'+(list.length?list.map(aiRow).join(''):'<div class="muted">這個月沒有人預填行程。</div>');
   }else if(window.innerWidth>=1000){ /* 電腦：左月曆、右所有行程 */
-    h='<div class="bar"><span class="mon">預計行程</span><span class="prog">可填到 '+esc(fmtD(d.to))+'</span></div><p class="muted" style="margin:4px 0 10px">'+intro+'</p>'+it2Col(d.from,d.to,d.items,aiRow);
+    h='<div class="bar"><span class="mon">預計行程</span></div>'+ctl+'<p class="muted" style="margin:4px 0 10px">'+intro+'</p>'+it2Col(d.from,d.to,d.items,aiRow);
   }else{
     var y=+fp[0],m=+fp[1],end=+tp[0]*12+ +tp[1];
-    h='<div class="bar"><span class="mon">預計行程</span><span class="prog">可填到 '+esc(fmtD(d.to))+'</span></div><p class="muted" style="margin:4px 0 6px">'+intro+'</p>'+
+    h='<div class="bar"><span class="mon">預計行程</span></div>'+ctl+'<p class="muted" style="margin:4px 0 6px">'+intro+'</p>'+
       '<div class="ilg"><span><span class="ich" style="background:#CC99FF">雅涵 日本</span>出行</span><span><span class="ich" style="background:#e2e8f0;color:#334155">于靖 出差</span>其他</span><span><span class="ich sh">品若 12a</span>指定班</span><span><span class="ich" style="background:#e03131;color:#fff;border-radius:50%;width:18px;height:18px;padding:0;display:inline-flex;align-items:center;justify-content:center">5</span>今天</span></div><div class="itms">';
     while(y*12+m<=end){h+='<div class="itmc"><h4>'+m+'月'+(m===1||(y===+fp[0]&&m===+fp[1])?'<small>'+y+'</small>':'')+'</h4>'+itMonth(y,m,3,true)+'</div>';m++;if(m>12){m=1;y++}}
     h+='</div><h3 style="margin:16px 0 6px">行程說明</h3>';
     h+=d.items.length?'<div class="itlg">'+itGroup(d.items).map(function(x){return'<div class="itl"><div class="k" style="background:'+(x.bg||'#fff')+';color:'+(x.fg||'#000')+'">'+esc(x.name)+'</div><div class="t">'+esc(fmtRS(x.s,x.e))+'　<b>'+esc(x.text)+'</b>'+(x.kind&&x.kind!=='其他'?' <span class="ikb">'+esc(x.kind)+'</span>':'')+' <span class="muted">'+esc(x.dept||'')+'</span>'+itNote(x,true)+'</div><button class="r" data-d="'+esc(x.id)+'">刪除</button></div>'}).join('')+'</div>':'<div class="muted">目前沒有預計行程。</div>';
   }
   $('a-itin').innerHTML=h;it2Bind($('a-itin'));
+  $('aiMonSave').onclick=function(){var b=this,k=parseInt($('aiMon').value,10);if(!(k>=1&&k<=24)){alert('請填 1～24 個月');return}b.disabled=true;
+    call('adminSetItinMonths',APIN,k).then(function(r){toast('已改成往後 '+r.months+' 個月，可填到 '+fmtD(r.to));ALAST.itin=0;loadItinAdmin()}).catch(function(e){b.disabled=false;alert(e.message)})};
   if($('aiPrev'))$('aiPrev').onclick=function(){IM.m--;if(IM.m<1){IM.m=12;IM.y--}drawItinAdmin()};
   if($('aiNext'))$('aiNext').onclick=function(){IM.m++;if(IM.m>12){IM.m=1;IM.y++}drawItinAdmin()};
   [].forEach.call($('a-itin').querySelectorAll('[data-d]'),function(b){b.onclick=function(){if(confirm('確定刪除這筆行程？（出行連帶的前後指定班會一起刪；已填進假表、內容相同的格子會一併清除）'))call('adminDelItin',APIN,b.dataset.d).then(function(){toast('已刪除');loadItinAdmin()}).catch(err)}});
