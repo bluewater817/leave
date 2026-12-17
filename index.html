@@ -267,6 +267,9 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .gt thead th small{display:block;color:#889;font-weight:400}
 .gt thead th.we,.gt td.we{background:#fff6f6}.gt thead th.we small{color:#d05a5a}
 .gt td.n{position:sticky;left:0;background:#fff;text-align:left;padding-left:8px;min-width:124px;z-index:1;border-right:1px solid #eef0f6;white-space:nowrap}
+#a-cny .gt td.n{min-width:0;padding-right:6px}   /* 過年假表：名字欄只留需要的寬度 */
+#a-cny table.gt{width:auto;margin:0 auto}#a-cny .gt thead th.dy{min-width:70px}
+#a-cny tr.sum td{background:#fff7e0;font-weight:800;color:#8a5a00;text-align:center}#a-cny tr.sum td.n{text-align:left;padding-left:10px}#a-cny tr.sum td.hi{color:#c0392b}
 .gt td.n em{font-style:normal;font-size:11px;color:#059669;margin-left:4px}
 .gt td.ne,.gt th.ne{white-space:nowrap;text-align:left;padding:0 8px;min-width:70px;border-left:2px solid #e3e7f3;background:#fff}.gt th.ne{background:#fff}
 .gt td.t,.gt th.t{min-width:48px;border-left:2px solid #e3e7f3;color:#556;font-size:12px;font-weight:700;background:#fafbfe}
@@ -1770,6 +1773,10 @@ function loadCnyAdmin(){ld('a-cny');call('adminCnyOverview',APIN).then(function(
 function cnyCellHtml(v,name,i,we){var mp=String(v).split(/\s*(?:[\/+或和&]|or|and)\s*/i).filter(Boolean);
   return '<td class="'+(we?'we':'')+'">'+(mp.length>1?'<textarea class="ci shift'+(isOr(v)?' or':'')+'" data-j="'+(isOr(v)?'/':'+')+'" rows="'+mp.length+'" data-o="'+esc(v)+'" data-n="'+esc(name)+'" data-i="'+i+'">'+esc(mp.join('\n'))+'</textarea>':'<input class="ci '+cls(v)+'" autocomplete="off" value="'+esc(v)+'" data-o="'+esc(v)+'" data-n="'+esc(name)+'" data-i="'+i+'">')+'</td>'}
 function cellJoin(inp){var j=inp.value.indexOf('/')>=0?'/':inp.value.indexOf('+')>=0?'+':(inp.dataset.j||'+');inp.value=inp.value.split(/[\n\/+]/).map(function(s){return s.trim()}).filter(Boolean).join(j)}   /* 多個班：有「/」＝或、其他＝和（單一格打的也一樣，不會變成逗號） */
+function cnyDaysTxt(n,co){return n+' 天'+(co?'<small style="display:block;color:#3b5bdb;font-weight:700;font-size:11px">公司排</small>':'')}   /* 公司排也照算休假天數 */
+function cnyCnt(){var d=ACNY,c=d.days.map(function(){return 0});d.groups.forEach(function(g){g.rows.forEach(function(p){p.v.forEach(function(v,i){if(v==='休'||v==='必休')c[i]++})})});return c}   /* 每天休幾人 */
+function cnySumRow(){return '<tr class="sum"><td class="n">當天休假</td><td class="t">人數</td>'+cnyCnt().map(function(n){return '<td'+(n>=4?' class="hi"':'')+'>'+n+' 人</td>'}).join('')+'<td class="ne"></td></tr>'}
+function cnySumUpd(){var c=cnyCnt();[].forEach.call($('a-cny').querySelectorAll('tr.sum'),function(tr){c.forEach(function(n,i){var td=tr.cells[i+2];if(td){td.textContent=n+' 人';td.className=n>=4?'hi':''}})})}
 function drawCnyAdmin(){var d=ACNY,el=$('a-cny');
   if(!d||!d.configured){el.innerHTML='<div class="banner warn">還沒設定過年假表的日期，請到「設定」填好。</div>';return}
   var md=function(s){var p=s.split('-');return +p[1]+'/'+(+p[2])},cross=d.days.some(function(x){return x.m!==d.days[0].m}),tot=0,filled=0,isWe=function(x){return x.wd==='六'||x.wd==='日'};
@@ -1778,17 +1785,17 @@ function drawCnyAdmin(){var d=ACNY,el=$('a-cny');
   if(d.missing&&d.missing.length)h+='<div class="banner warn">'+esc(d.missing.join('、'))+'的假表還沒建立，那幾天先空著。</div>';
   h+='<div class="muted" style="margin:0 0 6px;font-size:12.5px">格子就是月假表上的那一格：點一下直接打字，按 Enter 或離開格子就存好（跟假表總覽一樣）。進到 '+(+d.to.slice(5,7))+' 月，這個分頁會自動收起來。</div>';
   h+='<div style="overflow:auto"><table class="gt"><thead><tr><th style="text-align:left;padding-left:10px;position:sticky;left:0;z-index:3;background:#fff">姓名</th><th class="t">休假天數</th>';
-  d.days.forEach(function(x){h+='<th class="'+(isWe(x)?'we ':'')+(x.hol?'hl':'')+'"'+(x.hol?' title="'+esc(x.hol)+'"':'')+'>'+(cross?x.m+'/':'')+x.d+'<small>'+x.wd+'</small>'+(x.lu?'<small class="lu">'+esc(x.lu)+'</small>':'')+'</th>'});
-  h+='<th class="ne">姓名</th></tr></thead><tbody>';
+  d.days.forEach(function(x){h+='<th class="dy '+(isWe(x)?'we ':'')+(x.hol?'hl':'')+'"'+(x.hol?' title="'+esc(x.hol)+'"':'')+'>'+(cross?x.m+'/':'')+x.d+'<small>'+x.wd+'</small>'+(x.lu?'<small class="lu">'+esc(x.lu)+'</small>':'')+'</th>'});
+  h+='<th class="ne">姓名</th></tr></thead><tbody>'+cnySumRow();
   d.groups.forEach(function(g){var st=ADM.deptStyle[g.dept]||ADM.deptStyle['未分組']||['#eef2ff','#223'];
     h+='<tr class="g" style="background:'+st[0]+';color:'+st[1]+'"><td style="background:'+st[0]+'"><b class="ghn">'+esc(g.dept)+'</b></td><td style="background:'+st[0]+'"></td>';
     d.days.forEach(function(x){h+='<td class="gd'+(isWe(x)?' gw':'')+'" style="background:'+st[0]+'">'+(cross?x.m+'/':'')+x.d+'<small>'+(x.lu||x.wd)+'</small></td>'});
     h+='<td style="background:'+st[0]+'"></td></tr>';
     g.rows.forEach(function(p){var off=p.v.filter(function(x){return x==='休'||x==='必休'}).length;
-      h+='<tr><td class="n">'+nameChip(p.name,p.bg,p.fg)+(p.co?'<span class="cotag cot" data-co="'+esc(p.name)+'" title="過年休假交給公司排（點一下取消）">🏢 公司排</span>':'<button class="cob" data-co="'+esc(p.name)+'" title="設成公司排">🏢</button>')+'</td><td class="t">'+(p.co?'公司排':off+' 天')+'</td>';
+      h+='<tr><td class="n">'+nameChip(p.name,p.bg,p.fg)+(p.co?'<span class="cotag cot" data-co="'+esc(p.name)+'" title="過年休假交給公司排（點一下取消）">🏢</span>':'<button class="cob" data-co="'+esc(p.name)+'" title="設成公司排">🏢</button>')+'</td><td class="t">'+cnyDaysTxt(off,p.co)+'</td>';
       p.v.forEach(function(v,i){h+=cnyCellHtml(v,p.name,i,isWe(d.days[i]))});
       h+='<td class="ne">'+nameChip(p.name,p.bg,p.fg)+'</td></tr>'})});
-  el.innerHTML=h+'</tbody></table></div>';
+  el.innerHTML=h+cnySumRow()+'</tbody></table></div>';
   [].forEach.call(el.querySelectorAll('input.ci,textarea.ci'),function(inp){inp.onchange=function(){cellJoin(inp);saveCnyCell(inp,inp.dataset.n,+inp.dataset.i)}});
   [].forEach.call(el.querySelectorAll('[data-co]'),function(b){b.onclick=function(){coSet('cny',b.dataset.co,!b.classList.contains('cot'),b)}});
   $('cxls').onclick=function(){var b=$('cxls');b.disabled=true;b.textContent='匯出中…';
@@ -1799,7 +1806,7 @@ function saveCnyCell(inp,name,i){var x=ACNY.days[i],ym=x.ds.slice(0,4)+x.ds.slic
   call('adminSetCell',APIN,ym,name,x.d,inp.value).then(function(){inp.classList.remove('saving');
     var p=null;ACNY.groups.forEach(function(g){g.rows.forEach(function(r){if(r.name===name)p=r})});if(p)p.v[i]=inp.value.trim();
     inp.dataset.o=inp.value;if(inp.tagName==='INPUT')inp.className='ci '+cls(inp.value.trim());
-    var t=inp.closest('tr').querySelector('td.t');if(t&&p)t.textContent=p.v.filter(function(v){return v==='休'||v==='必休'}).length+' 天';
+    var t=inp.closest('tr').querySelector('td.t');if(t&&p)t.innerHTML=cnyDaysTxt(p.v.filter(function(v){return v==='休'||v==='必休'}).length,p.co);cnySumUpd();
     delete MCACHE[ym];ALAST.month=0;   /* 假表總覽那個月要重讀 */
     svDone(name,lbl0,inp.value.trim());
   }).catch(function(e){inp.classList.remove('saving');svFail();inp.value=inp.dataset.o;err(e)})}
