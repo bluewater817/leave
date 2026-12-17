@@ -328,6 +328,13 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
 #stabs #toAdmin{background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
 .spin{width:34px;height:34px;margin:22px auto 0;border:4px solid #dbe2f5;border-top-color:#304fd0;border-radius:50%;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
 .stale{opacity:.55;pointer-events:none}
+/* 手機：管理頁分頁排成整齊的 4 格方格；「← 返回我的假表」佔 2 格、框線樣式 */
+@media(max-width:700px){
+  #atabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #atabs button{padding:11px 2px;font-size:14.5px;white-space:nowrap;text-align:center}
+  #atabs #t-mine{grid-column:span 2;background:#fff;color:#2f4fd0;box-shadow:inset 0 0 0 2px #2f4fd0;font-weight:700}
+  #atabs .qrl{display:none}
+}
 /* 設定頁「班別」列表：代碼｜上班～下班｜分類｜刪除 */
 .shh,.shr{display:grid;grid-template-columns:64px minmax(0,1fr) 12px minmax(0,1fr) 74px 28px;gap:6px;align-items:center}
 .shh{font-size:11.5px;color:#667;font-weight:700;margin:2px 0 4px}.shh span:nth-child(2){grid-column:2/5}.shh span:nth-child(3){grid-column:5}
@@ -401,7 +408,7 @@ button.p{font-size:18px;padding:14px 22px}button.g,button.r,.chip{font-size:16px
       <button data-t="flex">彈休安排</button>
       <button data-t="people">人員管理</button>
       <button data-t="term">學生學期</button>
-      <button data-t="qr">加入 QR Code</button>
+      <button data-t="qr"><span class="qrl">加入 </span>QR Code</button>
       <button data-t="itin">預計行程</button>
       <button data-t="hours">工作時數</button>
 <button data-t="log">修改紀錄</button>
@@ -477,7 +484,7 @@ window.addEventListener('focus',claimPending);
 
 call('getInit').then(function(d){
   INIT=d;fillCodes(d.codes);
-  if(d.oaUrl){$('oaBindA').href=d.oaUrl;$('oaBoxA').href=d.oaUrl;$('oaBind').classList.remove('hide');if(!localStorage.getItem('oaX'))$('oaBox').classList.remove('hide')}
+  if(d.oaUrl){OAURL=d.oaUrl;$('oaBindA').href=d.oaUrl;$('oaBoxA').href=d.oaUrl;$('oaBind').classList.remove('hide');oaBoxUpd()}
   $('oaBoxX').onclick=function(){localStorage.setItem('oaX','1');$('oaBox').classList.add('hide')};
   $('title').textContent='線上劃假系統｜'+d.year+'年'+d.month+'月';
 }).catch(function(e){$('lmsg').textContent=e.message});
@@ -1035,7 +1042,11 @@ function cnyStTxt(c){if(!c||!c.configured)return'目前：<b>還沒設定</b>，
   return'年假 <b>'+f(c.from)+'～'+f(c.to)+'</b>　目前：'+(c.open?'<b class="on">開放填寫中</b>，'+f(c.oTo)+'中午 12 點截止':td<c.oFrom?(c.confirmed?'<b>'+f(c.oFrom)+' 早上自動開放</b>':'<b>已取消開放</b>'):td>c.to?'<b>過年已經結束</b>':'<b>已截止</b>（'+f(c.oTo)+'中午 12 點）')}
 /* 第一次填寫的提示語（周副在設定改）：{截止日}、{月} 會換成實際內容 */
 function tipFill(t,to,m){return esc(t||'').replace(/\{截止日\}/g,esc(to)).replace(/\{月\}/g,esc(m)).replace(/\n/g,'<br>')}
+/* 「加入官方 LINE」提示：後台確認已是好友就不顯示；確認不是好友就顯示；查不到才看自己按過「已加入」沒 */
+var OAURL='',OAF=null;
+function oaBoxUpd(){if(!OAURL)return;$('oaBox').classList.toggle('hide',OAF===true||(OAF===null&&!!localStorage.getItem('oaX')))}
 function renderStaff(d){d.tip=d.tip1;
+  if(d.oaFriend===true||d.oaFriend===false){OAF=d.oaFriend;oaBoxUpd()}
   willBar(d);drawItinNews(d);
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
   $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail);$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
