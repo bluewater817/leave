@@ -1408,9 +1408,10 @@ var HMO=false;
 function hMonthH(){var R=HR,B=R.bonus||{},ks=Object.keys(B).map(Number).sort(function(a,b){return a-b}),rp=R.rep;
   if(rp&&!HMO)return'<div class="hrep"><b>✓ 已回報 '+R.m+' 月整月時數</b><div>一般 <b>'+hFmt(rp.g*60)+'</b> 小時'+ks.map(function(k){return'、'+R.m+'/'+k+' '+esc(B[k])+' <b>'+hFmt((rp.bd[k]||0)*60)+'</b> 小時'}).join('')+'，合計 <b>'+hFmt((rp.g+rp.b)*60)+'</b> 小時</div><small>'+esc(rp.at)+' 回報；公司以這個為準。</small>'+(R.edit&&R.repOpen!==false?'<div class="hrepb"><button class="g" id="hmEdit">修改</button><button class="g" id="hmDel">取消回報</button></div>':'')+'</div>';
   if(!R.edit)return'';
-  if(R.repOpen===false){var W=R.win||{s:28,d:1,h:12};return'<div class="hmNote">📅 整月時數回報：每月 <b>'+W.s+' 日</b>起開放，次月 <b>'+W.d+' 日'+(W.h===12?'中午 12 點':W.h+' 點')+'</b>截止</div>'}   // 不在回報期間：不出現回報按鈕
-  if(!HMO)return'<button class="p hmBtn" id="hmOpen">有自己記了嗎？點此回報整月時數</button>';
-  return'<div class="hmon"><b>'+R.m+' 月整月時數</b><small>直接輸入這個月的總時數就好，例如 120 或 96.5。'+(ks.length?'特殊日的時數另外填，不要算進一般時數。':'')+'</small>'+
+  var HMW='<div class="hmNote">⚠️ 若時限內未回報，則以公司記的總時數為主</div>';
+  if(R.repOpen===false){var W=R.win||{s:28,d:1,h:12};return'<div class="hmNote">📅 整月時數回報：每月 <b>'+W.s+' 日</b>起開放，次月 <b>'+W.d+' 日'+(W.h===12?'中午 12 點':W.h+' 點')+'</b>截止</div>'+HMW}   // 不在回報期間：不出現回報按鈕
+  if(!HMO)return'<button class="p hmBtn" id="hmOpen">有自己記了嗎？點此回報整月時數</button>'+HMW;
+  return'<div class="hmon"><b>'+R.m+' 月整月時數</b><small>直接輸入這個月的總時數就好，例如 120 或 96.5。'+(ks.length?'特殊日的時數另外填，不要算進一般時數。':'')+'若時限內未回報，則以公司記的總時數為主。</small>'+
     '<label>一般時數<input id="hmG" inputmode="decimal" placeholder="例：120" value="'+(rp?rp.g:'')+'"><span>小時</span></label>'+
     ks.map(function(k){return'<label class="sp">★ '+R.m+'/'+k+' '+esc(B[k])+'<input data-hmb="'+k+'" inputmode="decimal" placeholder="沒上班留空" value="'+(rp&&rp.bd[k]?rp.bd[k]:'')+'"><span>小時</span></label>'}).join('')+
     '<div class="hrepb"><button class="g" id="hmCancel">取消</button><button class="p" id="hmSend">回報給公司</button></div></div>'}
