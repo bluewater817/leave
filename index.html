@@ -51,6 +51,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 #svtip b{max-width:70vw;line-height:1.35}#svtip.long b{font-size:17px}#svtip.warn{border-color:#f59e0b;padding-left:20px}#svtip.warn img{display:none}#svtip.warn b{color:#b45309}
 .dnbg{position:fixed;inset:0;background:rgba(20,28,50,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:9999}.dnbg.on{display:flex}
 .dnbox{background:#fff;border-radius:22px;width:100%;max-width:330px;text-align:center;padding:22px 20px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:dnpop .35s ease}@keyframes dnpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.wtring{width:168px;height:168px;margin:4px auto 16px;position:relative}.wtring img{position:absolute;inset:10px;width:148px;height:148px;border-radius:50%;object-fit:cover;background:#eef0f6}.wtring::before{content:"";position:absolute;inset:0;border-radius:50%;border:6px solid #e3e8fb;border-top-color:#2f4fd0;animation:wtspin 1s linear infinite}@keyframes wtspin{to{transform:rotate(360deg)}}.wtsec{color:#2f4fd0;font-weight:800;font-size:15px;margin-top:6px}.wtno{margin-top:10px;font-size:13px;color:#b45309;background:#fff7e6;border-radius:10px;padding:6px 8px}
 .dnimg{width:168px;height:168px;border-radius:50%;margin:4px auto 16px;overflow:hidden;background:#eef0f6;position:relative}.dnimg img{width:100%;height:100%;display:block}.dnimg.noimg img{display:none}.dnimg.noimg::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#fff;background:#22a447}
 .dnbox h3{margin:4px 0 6px;font-size:21px;color:#1d2433}.dnbox p{margin:0 0 16px;color:#55607a;font-size:15px;line-height:1.6}.dnbox button{width:100%;border-radius:14px;font-size:17px;font-weight:800;padding:13px}
 .kxok{display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;margin-left:8px;vertical-align:middle}
@@ -1378,16 +1379,27 @@ function doneBox(kind,t,d){var k=DONE_IMG[kind];if(!k)return okBox(t,d);var b=$(
 function okBox(t,d,html){$('cT').textContent=t;$('cD').textContent=d||'';$('cL').innerHTML=html||'';$('cNo').classList.add('hide');$('cOk').disabled=false;$('cOk').textContent='知道了';CONF_NO=null;CONF_FN=function(){$('confirm').classList.add('hide');$('cNo').classList.remove('hide');$('cOk').textContent='確認';CONF_FN=null};$('confirm').classList.remove('hide')}
 $('cNo').onclick=function(){$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認';if(CONF_NO){var f=CONF_NO;CONF_NO=null;f()}};
 $('cOk').onclick=function(){CONF_FN&&CONF_FN()};
+/* 送出時的等待畫面：整個畫面蓋住（不能重按），貓＋轉圈＋已經過幾秒 */
+var WTT=null;
+function waitOn(t,d){var b=$('waitbx');
+  if(!b){b=document.createElement('div');b.id='waitbx';b.className='dnbg';b.innerHTML='<div class="dnbox"><div class="wtring"><img alt="" src="cards/remind_req.png"></div><h3></h3><p class="muted" style="margin:4px 0 0"></p><div class="wtsec"></div><div class="wtno">請不要關掉畫面，也不要重按，送好會自動跳出結果</div></div>';document.body.appendChild(b);var im=b.querySelector('img');im.onerror=function(){im.style.display='none'}}
+  b.querySelector('h3').textContent=t;b.querySelector('p').textContent=d||'';var s=b.querySelector('.wtsec'),t0=Date.now();s.textContent='';
+  clearInterval(WTT);WTT=setInterval(function(){var n=Math.floor((Date.now()-t0)/1000);s.textContent=n>=2?'已經過 '+n+' 秒…':''},500);b.classList.add('on')}
+function waitOff(){clearInterval(WTT);var b=$('waitbx');if(b)b.classList.remove('on')}
+var SAVING=false;
 function doSaveSched(){
+  if(SAVING)return;SAVING=true;   // 送出中再按也不會送第二次
   $('cOk').disabled=true;$('cNo').disabled=true;
   $('save').disabled=true;$('smsg').textContent='送出中…';
+  $('confirm').classList.add('hide');waitOn('⏳ 送出中，請稍候…','正在把你的假表送給周副');
   var done=null;
   call('saveMySchedule',TOKEN,curVals(),(function(){var o={};VALS.forEach(function(v,i){if(String(v||'').trim()!==String(ORIG[i]||'')&&REASON[i])o[i]=REASON[i]});return o})(),SD.ym).then(function(r){
     if(r.mode==='direct')done=['已填寫完成','你的假表已經更新了。之後要改，請按「申請變更」，周副確認後才會更新。','sched'];
     else if(r.count)done=['已送出 '+r.count+' 筆休假申請','周副確認後，會用 LINE 通知你結果。日曆上綠色虛線框的日子就是等待確認中。','req'];
     else toast('沒有任何變更');
+    waitOff();if(done)doneBox(done[2],done[0],done[1]);   // 存好就先跳結果，假表在背景重讀
     return gms().then(renderStaff);
-  }).catch(function(e){alert(e.message)}).then(function(){$('save').disabled=false;$('smsg').textContent='';$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide');if(done)doneBox(done[2],done[0],done[1])});
+  }).catch(function(e){waitOff();alert(e.message)}).then(function(){SAVING=false;waitOff();$('save').disabled=false;$('smsg').textContent='';$('cOk').disabled=false;$('cNo').disabled=false;$('confirm').classList.add('hide')});
 };
 
 /* ---------- 工作時數（員工） ---------- */
