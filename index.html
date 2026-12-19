@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191100';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191106';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -438,6 +438,7 @@ html{scrollbar-gutter:stable}
 .hrepb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.hrepb button{width:auto}
 .hrt .rp{display:inline-block;margin-left:3px;padding:0 5px;border-radius:5px;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:700;vertical-align:1px}.fxw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fxw label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}.fxw label.we b{color:#c33}.fxw select{width:100%;padding:6px 2px;font-size:13px;text-align:center}.fxw select.on{background:#e8eeff;border-color:#2f4fd0;font-weight:700}@media(max-width:560px){.fxw{grid-template-columns:repeat(4,minmax(0,1fr))}}.it2go{cursor:pointer;border-radius:8px}.it2go:hover{background:#f1f5ff}.ic.flash{animation:itfl 2.4s ease}@keyframes itfl{0%,60%{box-shadow:inset 0 0 0 3px #2f4fd0;background:#e8eeff}100%{box-shadow:none}}.it2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:20px;align-items:start;margin-top:10px}.it2m{margin-bottom:18px}.it2m h4{margin:0 0 6px;font-size:17px}.it2r{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid #e3e6ef;border-radius:12px;padding:12px 14px;background:#fff}.it2r h3{margin:0 0 6px;font-size:17px}.it2r h3 .muted{font-size:13px;font-weight:400;margin-left:4px}.lgdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.lgdr span{font-size:14px;color:#475569;font-weight:600}.lgdr input{width:auto;margin:0;padding:7px 8px}.lgdr i{font-style:normal;color:#94a3b8}.lgdr button{width:auto;padding:8px 14px}.tdl{display:grid;gap:4px;margin:6px 0 8px}.tdl div{display:flex;gap:10px;align-items:baseline}.tdl span{min-width:5.5em;color:#64748b;font-size:13px}.tdl b{font-size:16px;color:#1d2433}.tdr{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px}.tdr input{width:5em;margin:0;text-align:center}.rpl{display:flex;align-items:center;gap:8px;margin-top:6px}.rpl span{flex:0 0 9.5em;font-size:13px;color:#475569;font-weight:600}.rpl input{margin:0;flex:1}@media(max-width:560px){.rpl{flex-direction:column;align-items:stretch;gap:2px}.rpl span{flex:none}}
 </style>
+<style>#verFt{text-align:center;font-size:12px;color:#a3aab8;padding:18px 0 104px;letter-spacing:.3px}</style>
 </head>
 <body>
 <header><span id="title">線上劃假系統</span><button id="logout" class="hide">登出</button></header>
@@ -2595,5 +2596,6 @@ function loadSettings(){
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
+<div id="verFt"></div><script>(function(){var b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)})();</script>
 </body>
 </html>
