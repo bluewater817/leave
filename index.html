@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191154';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191213';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -2166,7 +2166,7 @@ function drawPeople(){
         if(!open)return;
         var avNote=s.eligible?(s.availFixed?(s.canAvail?'早PT／晚PT／PT櫃台預設開啟；關掉＝把身分改成「無」，員工頁就不會出現可上班時間':'已關閉（身分是「無」）；打開會把身分改回「學生」'):'已開放'+(s.avail?'，目前填的：'+esc(s.avail):'，<span style="color:#c0392b">還沒填</span>')):'開放後員工頁會多「可上班時間」分頁';
         h+='<div class="ppn">'+
-          (/測試/.test(s.name)?sec('🧪 測試身分',line('','<button class="p" data-test="'+N+'" data-tdept="'+esc(s.dept)+'">用他的身分看員工頁</button><small>你的畫面會變成 '+N+'（'+esc(s.dept)+'）的員工頁，填的東西會真的存起來；要測別的部門，先在下面改部門再按。測試員不收通知、不催繳，也不會放進匯出的假表和時數 Excel</small>')):'')+
+          (/測試/.test(s.name)?sec('🧪 測試身分',line('','<button class="p" data-test="'+N+'" data-tdept="'+esc(s.dept)+'">用他的身分看員工頁</button><small>你的畫面會變成 '+N+'（'+esc(s.dept)+'）的員工頁，填的東西會真的存起來；要測別的部門，先在下面改部門再按；<b>改部門時，測試員的假表、時數、申請等資料會全部清空</b>，從頭測。測試員不收通知、不催繳，也不會放進匯出的假表和時數 Excel</small>')):'')+
           sec('基本資料',
             line('姓名','<input class="pin" data-rnv="'+N+'" value="'+N+'"><button class="g" data-rn="'+N+'">改名</button><small>所有月份假表會一起改</small>')+
             line('長期休假中','<input type="checkbox" class="gsw" data-llsw="'+N+'"'+(s.longLeave?' checked':'')+'><small>'+(s.longLeave?'<b style="color:#7c3aed">開啟中</b>：':'')+'開啟後到你關掉前，這個人都不用劃假（劃假月份的假表不會有他）、也不會收到任何 LINE 通知</small>')+
