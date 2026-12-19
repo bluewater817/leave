@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191920';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191927';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1314,7 +1314,7 @@ function renderStaff(d){d.tip=d.tip1;
   OAW=false;if(d.oaFriend===true||d.oaFriend===false)OAF=d.oaFriend;oaBoxUpd();
   willBar(d);drawItinNews(d);
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
-  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);$('st-sched').classList.remove('hide');$('st-hours').classList.remove('hide');$('st-app').classList.toggle('hide',isApp());
+  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);$('st-sched').classList.remove('hide');$('st-hours').classList.remove('hide');$('st-app').classList.toggle('hide',isApp()&&!d.isAdmin&&!(typeof TESTRET!=='undefined'&&TESTRET));   // 已經是 App 的員工不出現；管理員和測試員模式一律看得到（方便確認、截圖給員工）
   (d.tabsOff||[]).forEach(function(k){var b=$('st-'+k);if(b)b.classList.add('hide')});   // 設定頁照部門關掉的分頁
   var cur=document.querySelector('#stabs button.on:not(.hide)');if(!cur||cur.classList.contains('hide')){var f1=document.querySelector('#stabs button[id^="st-"]:not(.hide)');if(f1&&f1.id!=='st-sched')showStaffTab(f1.id.slice(3))}   // 目前分頁被關掉：跳到第一個看得到的
   window.showPwa&&showPwa();
