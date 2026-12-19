@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612192348';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612192358';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1902,8 +1902,8 @@ function rPend(res){
     else{
       var anyR=d.pending.some(function(q){return q.reason}),anyF=d.pending.some(function(q){return q.flex});
       h+='<label class="mall"><input type="checkbox" id="pall" style="width:auto"> 全選</label><table class="mt"><tr><th></th><th>人員</th><th>日期</th><th>原 → 改為</th>'+(anyR?'<th>理由</th>':'')+(anyF?'<th>通知</th>':'')+'<th>申請時間</th></tr>';
-      d.pending.forEach(function(q){h+='<tr class="pr"><td class="ck"><input type="checkbox" class="pk" style="width:auto" value="'+esc(q.id)+'"></td><td class="who">'+nameChip(q.name,q.bg,q.fg,true)+' <span class="muted">'+esc(q.dept)+'</span></td><td class="dl" data-l="日期">'+esc(q.label)+'</td><td class="ch" data-l="原 → 改為">'+(q.oldV?chip(q.oldV):'<span class="muted">（空）</span>')+' <span class="ar2">→</span> '+(q.newV?chip(q.newV):'<span class="muted">（空）</span>')+'</td>'+(anyR?(q.reason?'<td class="rsn" data-l="理由">'+esc(q.reason)+'</td>':'<td></td>'):'')+(q.flex?'<td data-l="通知"><label class="ntf" title="核准後放進預計行程，彈休的人會在「我的假表」看到，LINE 也傳清單給你"><input type="checkbox" class="pn" value="'+esc(q.id)+'"> 核准後通知大家</label></td>':(anyF?'<td></td>':''))+'<td class="muted tm2" data-l="申請時間">'+esc(q.time)+'</td></tr>'});
-      h+='</table>'+(d.pending.some(function(q){return q.flex})?'<p class="muted" style="margin:6px 0 0">彈性休假有開的人、改成「休」「必休」或指定班的才有「核准後通知大家」：勾了，按 OK 後會放進預計行程，大家在「我的假表」看得到；點錯可以到「修改紀錄」最上面改。</p>':'')+'<p><button class="p" id="pok">OK（勾選）</button> <button class="r" id="pno" style="padding:10px 18px">再討論（勾選）</button></p>';
+      d.pending.forEach(function(q){h+='<tr class="pr"><td class="ck"><input type="checkbox" class="pk" style="width:auto" value="'+esc(q.id)+'"></td><td class="who">'+nameChip(q.name,q.bg,q.fg,true)+' <span class="muted">'+esc(q.dept)+'</span></td><td class="dl" data-l="日期">'+esc(q.label)+'</td><td class="ch" data-l="原 → 改為">'+(q.oldV?chip(q.oldV):'<span class="muted">（空）</span>')+' <span class="ar2">→</span> '+(q.newV?chip(q.newV):'<span class="muted">（空）</span>')+'</td>'+(anyR?(q.reason?'<td class="rsn" data-l="理由">'+esc(q.reason)+'</td>':'<td></td>'):'')+(q.flex?'<td data-l="通知"><label class="ntf" title="核准後放進預計行程，彈休的人會在「我的假表」看到，LINE 也傳清單給你"><input type="checkbox" class="pn" value="'+esc(q.id)+'"'+(q.newV==='必休'?' checked':'')+'> 核准後通知大家</label></td>':(anyF?'<td></td>':''))+'<td class="muted tm2" data-l="申請時間">'+esc(q.time)+'</td></tr>'});
+      h+='</table>'+(d.pending.some(function(q){return q.flex})?'<p class="muted" style="margin:6px 0 0">彈性休假有開的人、改成「休」「必休」或指定班的才有「核准後通知大家」（改成必休的會自動先勾好）：勾了，按 OK 後會放進預計行程，大家在「我的假表」看得到；點錯可以到「修改紀錄」最上面改。</p>':'')+'<p><button class="p" id="pok">OK（勾選）</button> <button class="r" id="pno" style="padding:10px 18px">再討論（勾選）</button></p>';
     }
     if(hI)h+='<hr style="border:0;border-top:1px solid #e3e6ef;margin:16px 0">'+hI;
     if(hA||hJ)h+='<hr style="border:0;border-top:1px solid #e3e6ef;margin:16px 0">'+hA+hJ;
