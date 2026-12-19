@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191254';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191335';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -2312,6 +2312,10 @@ var FX={ym:null,d:null,from:'',to:''};
 function fxDs(dt){return dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate())}
 function fxRange(){ /* 預設詢問範圍：週二→週六～週二；週五→週三～週六；其他天→5～8 天後 */
   var t=(window.MT&&MT.today)?new Date(MT.today+'T00:00:00'):new Date(),w=t.getDay(),a=w===2?4:5,b=a+3;var s=new Date(t);s.setDate(t.getDate()+a);var e=new Date(t);e.setDate(t.getDate()+b);return[fxDs(s),fxDs(e)]}
+/* 手動詢問的預設結束日：最新匯入班表的最後一天（還沒過的話），不然用下一張班表的最後一天 */
+function fxDefTo(d,mn){var e=d.lastImport&&d.lastImport.end;return e&&/^\d{4}-\d{2}-\d{2}$/.test(e)&&e>=mn.from?e:mn.to}
+/* 先跳出來選「問到哪一天」，選好按確定才做 */
+function fxPickTo(t,dsc,ok,from,def,fn){fxConfirm(t,dsc,ok,function(){var v=$('fxto').value;if(!v||v<from){FX.msg='<b>沒有送出：</b>請選今天以後的日期。';drawFlex();return}fn(v)});$('cL').innerHTML='<label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;font-size:15px"><span style="white-space:nowrap">問到哪一天：</span><input type="date" id="fxto" min="'+from+'" value="'+def+'" style="font-size:16px;padding:6px 8px;width:170px;max-width:100%;box-sizing:border-box"></label><div class="muted" style="font-size:13px">從今天問到這一天（含這一天）</div>'}
 function fxConfirm(t,dsc,ok,fn){$('cT').textContent=t;$('cD').textContent=dsc;$('cL').innerHTML='';$('cOk').textContent=ok;$('cNo').textContent='取消';CONF_FN=function(){$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認';fn()};$('confirm').classList.remove('hide')}
 function fxH(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]+'('+['日','一','二','三','四','五','六'][new Date(q[0],q[1]-1,q[2]).getDay()]+')'}
 function fxImpShow(p,fname){
@@ -2323,7 +2327,7 @@ function fxImpShow(p,fname){
   var dsc=esc(fname)+'：'+fxH(p.start)+'～'+fxH(p.end)+(ok.length?'，可以加入 '+ok.length+' 件':'，沒有可以加入的');
   if(!ok.length){fxConfirm('匯入班表',dsc,'知道了',function(){});$('cNo').style.display='none';var r0=CONF_FN;CONF_FN=function(){$('cNo').style.display='';r0()};$('cL').innerHTML=t;return}
   fxConfirm('匯入班表',dsc,'加入彈休安排（'+ok.length+' 件）',function(){
-    call('adminSchedImport',APIN,ok.map(function(it){return{name:it.name,ds:it.ds,shift:it.shift,kind:it.kind}}),{file:fname,start:p.start,end:p.end}).then(function(r){
+    call('adminSchedImport',APIN,ok.map(function(it){return{name:it.name,ds:it.ds,shift:it.shift,kind:it.kind,nth:it.nth,mode:it.mode}}),{file:fname,start:p.start,end:p.end}).then(function(r){
       if(r.from)FX.ym=r.from.slice(0,4)+r.from.slice(5,7);
       FX.msg=r.added.length?'<b>已加入彈休安排：</b>'+r.added.map(esc).join('、')+'<br>週二、五早上會照固定日期用 LINE 提醒你詢問。':'都已經安排過了，沒有新增。';loadFlex()}).catch(function(e){FX.msg='<b>加入失敗：</b>'+esc(e.message);drawFlex()})});
   $('cL').innerHTML=t}
@@ -2337,7 +2341,7 @@ function drawFlex(){
      '<div class="fxr"><input type="file" id="fxfile" accept=".xlsx" style="display:none"><button class="p" id="fximp">選擇 Excel 班表</button></div></div>';
   var nx=d.next,mn=d.man||nx,fh=function(s){var q=s.split('-').map(Number);return q[1]+'/'+q[2]+'('+['日','一','二','三','四','五','六'][new Date(q[0],q[1]-1,q[2]).getDay()]+')'};
   /* 詢問：日期範圍一律自動（下一張班表＝最近的週二／週五要問的那 4 天），不用自己選 */
-  h+='<div class="fxask"><div><b>詢問員工</b>'+(d.auto?'<span class="fxon">每週二、五自動</span>':'<span class="fxoff">自動提醒關</span>')+'<div class="muted" style="margin-top:2px">'+(d.auto?'每週二、五早上 9 點，LINE 傳給你下一張班表安排了誰，你按「要詢問」才會發給員工；沒有安排就不傳。':'自動提醒關閉中：彈休填好後按「先傳 LINE 給我確認」，在 LINE 按「要詢問」才發給員工；或按「直接詢問員工」馬上發。')+(nx?'<br>下一張班表：<b>'+fh(nx.from)+'～'+fh(nx.to)+'</b>'+(d.auto?'（'+fh(nx.issue)+' 早上問你）':''):'')+(mn?'<br>手動按鈕會問：<b>今天～'+fh(mn.to)+'</b> 還沒詢問的全部':'')+'</div></div>'+
+  h+='<div class="fxask"><div><b>詢問員工</b>'+(d.auto?'<span class="fxon">每週二、五自動</span>':'<span class="fxoff">自動提醒關</span>')+'<div class="muted" style="margin-top:2px">'+(d.auto?'每週二、五早上 9 點，LINE 傳給你下一張班表安排了誰，你按「要詢問」才會發給員工；沒有安排就不傳。':'自動提醒關閉中：彈休填好後按「先傳 LINE 給我確認」，在 LINE 按「要詢問」才發給員工；或按「直接詢問員工」馬上發。')+(nx?'<br>下一張班表：<b>'+fh(nx.from)+'～'+fh(nx.to)+'</b>'+(d.auto?'（'+fh(nx.issue)+' 早上問你）':''):'')+(mn?'<br>手動按鈕：按下去先選要問到哪一天（預設 <b>'+fh(fxDefTo(d,mn))+'</b>），問今天～那天還沒詢問的全部':'')+'</div></div>'+
      '<div class="fxr"><button class="g" id="fxau">'+(d.auto?'關閉自動提醒':'開啟自動提醒')+'</button>'+(nx?'<button class="g" id="fxpn">先傳 LINE 給我確認</button><button class="p" id="fxa">直接詢問員工</button>':'')+'</div></div>';
   h+='<div class="fxlg">'+[['<span class="c off">休</span>','已休'],['<span class="c must">必休</span>','必休'],['<span class="fxm s1">彈休5</span>','安排、還沒問'],['<span class="fxm s2">彈休5</span>','已詢問'],['<span class="fxm s3">✓</span>','同意'],['<span class="fxm s4">✗不要</span>','不要／不行'],['<span class="fxm s1 sp">支23</span>','請他支援 23 班'],['<span class="fxm s1 sp fz">指12a</span>','問要不要指定 12a']].map(function(x){return'<span class="fxli"><span class="fxlc">'+x[0]+'</span>'+x[1]+'</span>'}).join('')+'</div><div class="muted fxlh">「彈休」後面的數字＝這個月第幾天休。點日期：安排彈休、請他支援、問指定班，或取消。</div>';
   if(FX.msg)h+='<div class="banner ok" style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1">'+FX.msg+'</div><button class="g" id="fxmsgx">知道了</button></div>';
@@ -2376,9 +2380,9 @@ function drawFlex(){
   var mv=function(n){var y=+FX.ym.slice(0,4),m=+FX.ym.slice(4)+n;if(m<1){m=12;y--}if(m>12){m=1;y++}FX.ym=y+p2(m);loadFlex()};
   $('fxp').onclick=function(){mv(-1)};$('fxn').onclick=function(){mv(1)};
   if($('fxa'))$('fxa').onclick=function(){
-    fxConfirm('直接詢問員工','要用 LINE 詢問今天～'+fh(mn.to)+' 還沒問的彈休／支援嗎？（不用經過你的 LINE 確認）','送出詢問',function(){
+    fxPickTo('直接詢問員工','要用 LINE 詢問今天～選的那天還沒問的彈休／支援嗎？（不用經過你的 LINE 確認）','送出詢問',mn.from,fxDefTo(d,mn),function(to){
       $('fxa').disabled=true;
-      call('adminFlexAsk',APIN,mn.from,mn.to).then(function(r){FX.msg=!r.sent.length&&!r.fail.length?'<b>今天～'+fh(mn.to)+'</b> 沒有「安排」的彈休或支援，先點表格安排。':'<b>已詢問：</b>'+(r.sent.map(esc).join('、')||'（無）')+(r.fail.length?'<br><b>LINE 沒送到（請他到網頁「我的假表」回覆）：</b>'+r.fail.map(esc).join('、'):'');loadFlex()}).catch(function(e){FX.msg='<b>詢問失敗：</b>'+esc(e.message);drawFlex()})})};
+      call('adminFlexAsk',APIN,mn.from,to).then(function(r){FX.msg=!r.sent.length&&!r.fail.length?'<b>今天～'+fh(to)+'</b> 沒有「安排」的彈休或支援，先點表格安排。':'<b>已詢問：</b>'+(r.sent.map(esc).join('、')||'（無）')+(r.fail.length?'<br><b>LINE 沒送到（請他到網頁「我的假表」回覆）：</b>'+r.fail.map(esc).join('、'):'');loadFlex()}).catch(function(e){FX.msg='<b>詢問失敗：</b>'+esc(e.message);drawFlex()})})};
   if($('fxmsgx'))$('fxmsgx').onclick=function(){FX.msg='';drawFlex()};
   $('fximp').onclick=function(){$('fxfile').value='';$('fxfile').click()};
   $('fxfile').onchange=function(){var fl=$('fxfile').files[0];if(!fl)return;if(!/\.xlsx$/i.test(fl.name))return toast('請選 Excel（.xlsx）檔；舊的 .xls 請先另存成 .xlsx');
@@ -2386,7 +2390,7 @@ function drawFlex(){
       call('adminSchedPreview',APIN,b64).then(function(p){$('fximp').disabled=false;$('fximp').textContent='選擇 Excel 班表';fxImpShow(p,fl.name)}).catch(function(e){$('fximp').disabled=false;$('fximp').textContent='選擇 Excel 班表';FX.msg='<b>讀班表失敗：</b>'+esc(e.message);drawFlex()})};
     rd.readAsDataURL(fl)};
   $('fxau').onclick=function(){var on=!d.auto;call('adminFlexAuto',APIN,on).then(function(){toast(on?'已開啟：每週二、五早上 LINE 會問你':'已關閉自動提醒');loadFlex()}).catch(function(e){toast(e.message)})};
-  if($('fxpn'))$('fxpn').onclick=function(){$('fxpn').disabled=true;call('adminFlexPromptNow',APIN).then(function(r){FX.msg=r.count?'<b>已傳到你的 LINE：</b>'+fh(r.from)+'～'+fh(r.to)+' 共 '+r.count+' 件（'+r.list.map(esc).join('、')+'），在 LINE 按「要詢問」就會發給員工。':'<b>'+fh(r.from)+'～'+fh(r.to)+'</b> 沒有「安排」的彈休或支援，所以沒有傳。';drawFlex()}).catch(function(e){FX.msg='<b>傳送失敗：</b>'+esc(e.message);drawFlex()})};
+  if($('fxpn'))$('fxpn').onclick=function(){fxPickTo('先傳 LINE 給我確認','把今天～選的那天還沒問的彈休／支援傳到你的 LINE，你在 LINE 按「要詢問」才會發給員工。','傳給我',mn.from,fxDefTo(d,mn),function(to){$('fxpn').disabled=true;call('adminFlexPromptNow',APIN,to).then(function(r){FX.msg=r.count?'<b>已傳到你的 LINE：</b>'+fh(r.from)+'～'+fh(r.to)+' 共 '+r.count+' 件（'+r.list.map(esc).join('、')+'），在 LINE 按「要詢問」就會發給員工。':'<b>'+fh(r.from)+'～'+fh(r.to)+'</b> 沒有「安排」的彈休或支援，所以沒有傳。';drawFlex()}).catch(function(e){FX.msg='<b>傳送失敗：</b>'+esc(e.message);drawFlex()})})};
   [].forEach.call($('a-flex').querySelectorAll('.fxd'),function(c){c.onclick=function(){
     var p=d.people[+c.dataset.p],k=+c.dataset.k,v=p.values[k-1]||'',f=p.flex.filter(function(x){return x.day===k&&(x.status==='安排'||x.status==='已詢問'||x.status==='同意')})[0];
     if(f&&f.status==='同意')return toast(p.name+' 已同意這天'+(f.kind==='指定'?'指定班':f.shift?'支援':'彈休')+'，要改請直接改假表');
