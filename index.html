@@ -93,7 +93,8 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 #testBn{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#f59e0b;color:#1f2937;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}#testBn.hide{display:none}#testBn button{padding:5px 12px;border-radius:8px;border:0;background:#1f2937;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}body.testing{padding-top:48px}
 /* 夜櫃：遲到自填時數、支援早餐、重疊說明 */
 .hnx{margin-top:8px;display:flex;flex-direction:column;gap:8px}.hnxb{display:flex;flex-wrap:wrap;gap:6px}.hnxb button{flex:1 1 200px;padding:9px 10px;border-radius:10px;border:1.5px dashed #94a3b8;background:#fff;color:#334155;font-weight:700;font-size:14px;cursor:pointer;text-align:left}.hnxb button.on{border-style:solid;border-color:#2f4fd0;background:#eef2ff;color:#1e3a8a}
-.hnlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff7e6;border:1px solid #fcd9a0;border-radius:10px;padding:8px 10px;font-size:14px;color:#92400e}.hnlt input{width:80px;padding:6px 8px;border:1px solid #f0c27b;border-radius:8px;font-size:16px;text-align:center}
+.hnlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff7e6;border:1px solid #fcd9a0;border-radius:10px;padding:8px 10px;font-size:14px;color:#92400e}.hnlt input.htm{width:78px;min-width:60px;flex:0 1 78px}.hnlt .hx{width:auto;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;color:#92400e;border:1px solid #f0c27b;background:#fff}
+.hnseg .hnt{flex:1;font-size:15px;color:#1e293b}.hnseg .hnt b{font-size:19px;letter-spacing:.5px}.hndf{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fde68a;color:#92400e;font-size:12px;font-weight:700;vertical-align:2px}
 .hnsu{background:#f0fdf4;border:1px solid #bbe5c8;border-radius:10px;padding:8px 10px}.hnsuh{font-weight:800;color:#166534;font-size:14px;margin-bottom:6px}.hnu{display:flex;align-items:center;gap:6px;font-size:14px;color:#166534;margin-bottom:6px}.hnu button{padding:5px 14px;border-radius:999px;border:1px solid #86c99c;background:#fff;color:#166534;font-weight:700;cursor:pointer}.hnu button.on{background:#16a34a;border-color:#16a34a;color:#fff}
 .hnsu .hseg{gap:5px}.hnsu .hseg input.htm{min-width:52px;max-width:78px;flex:1}.hnsu .hseg .hh{white-space:nowrap}
 .hnsum{font-size:14px;color:#1e293b;background:#f8fafc;border-radius:10px;padding:8px 10px;line-height:1.6}.hnsum:empty{display:none}.hnov{color:#b45309;font-size:13px}
@@ -1464,16 +1465,17 @@ function hDayMin(d){return hCalc(HR.data[d]).m}
 var HX={};   // 夜櫃：哪幾天打開了「遲到」「支援早餐」
 /* 夜櫃每天下面：兩個按鍵＋遲到自填時數＋支援早餐（單位、館別、起訖時間）＋計算說明 */
 function hNightH(d){var R=HR;if(!R.night)return'';var r=R.data[d]||{s:[]},X=HX[d]||{},dis=R.edit?'':' disabled';if(!r.s.length&&!r.su)return'';
-  var ltOn=X.lt||r.lt>0,suOn=X.su||!!r.su,U=R.night.units||['早接'],su=r.su||{u:U[0],a:'',b:'',h:''},HL=R.halls||['雙','企'],ot=hMin(su.a,su.b);
+  var s0=r.s[0]||['','',''],dif=!!(r.s[0]&&(s0[0]!==R.night.seg[0]||s0[1]!==R.night.seg[1])),ltOn=X.lt||dif||r.lt>0,suOn=X.su||!!r.su,U=R.night.units||['早接'],su=r.su||{u:U[0],a:'',b:'',h:''},HL=R.halls||['雙','企'],ot=hMin(su.a,su.b);
   var h='<div class="hnx">';
-  if(R.edit)h+='<div class="hnxb"><button'+(ltOn?' class="on"':'')+' data-hlt="'+d+'">⏰ 今天有遲到嗎？自行輸入時數請按這</button><button'+(suOn?' class="on"':'')+' data-hsu="'+d+'">🍳 有支援早餐？請按這裡輸入</button></div>';
-  if(ltOn)h+='<div class="hnlt">今天大夜班實際上班 <input class="hlti" inputmode="decimal" maxlength="5" data-hlt2="'+d+'" value="'+(r.lt||'')+'" placeholder="例 7.5"'+dis+'> 小時'+(R.edit?'<button class="hx" data-hltx="'+d+'" title="沒有遲到">✕</button>':'')+'</div>';
+  if(R.edit)h+='<div class="hnxb"><button'+(ltOn?' class="on"':'')+' data-hlt="'+d+'">⏰ 和預設時數不同？請按這裡輸入</button><button'+(suOn?' class="on"':'')+' data-hsu="'+d+'">🍳 有支援早餐？請按這裡輸入</button></div>';
+  if(ltOn&&r.s[0])h+='<div class="hnlt">今天實際上班 <input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s0[0])+'" data-d="'+d+'" data-i="0" data-k="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s0[1])+'" data-d="'+d+'" data-i="0" data-k="1"'+dis+'>'+(R.edit?'<button class="hx" data-hltx="'+d+'" title="改回預設 '+R.night.seg[0]+'～'+R.night.seg[1]+'">↺ 改回預設</button>':'')+'</div>';   // 填實際上下班時間（例 23:15 → 06:30）
   if(suOn)h+='<div class="hnsu"><div class="hnsuh">🍳 支援早餐</div>'+(U.length>1?'<div class="hnu">支援單位：'+U.map(function(u){return'<button data-hsuu="'+d+','+u+'"'+(su.u===u?' class="on"':'')+dis+'>'+u+'</button>'}).join('')+'</div>':'')+
     '<div class="hseg"><span class="hhl'+(ot&&!su.h?' need':'')+(su.h?' has':'')+'">'+(R.edit?HL.map(function(nm){return'<button data-hsuh="'+d+','+nm+'"'+(su.h===nm?' class="on"':'')+' title="在'+nm+'館支援">'+nm+'</button>'}).join(''):(su.h?'<span class="on">'+esc(su.h)+'</span>':''))+'</span>'+
     '<input class="htm hsut" inputmode="numeric" maxlength="5" placeholder="開始" value="'+esc(su.a)+'" data-sd="'+d+'" data-sk="a"'+dis+'><span class="har">→</span><input class="htm hsut" inputmode="numeric" maxlength="5" placeholder="結束" value="'+esc(su.b)+'" data-sd="'+d+'" data-sk="b"'+dis+'><span class="hh" id="hsuh'+d+'">'+(ot?hFmt(ot)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-hsux="'+d+'" title="沒有支援">✕</button>':'')+'</div></div>';
   return h+'<div class="hnsum" id="hns'+d+'">'+hNightSum(d)+'</div></div>'}
-function hNightSum(d){var r=HR.data[d]||{s:[]},C=hCalc(r),S=(r.s||[]).filter(function(s){return hMin(s[0],s[1])>0});if(!C.ot&&!(r.lt>0))return'';
-  var L='大夜班 <b>'+hFmt(C.reg)+'</b> 小時'+(r.lt>0?'（遲到，自填 '+r.lt+' 小時'+(C.ov?'，再扣重疊':'')+'）':'');
+function hNightTxt(d){var r=HR.data[d]||{s:[]},s=r.s[0]||['',''],N=HR.night.seg,df=s[0]===N[0]&&s[1]===N[1];return'大夜班 <b>'+esc(s[0]||'—')+' → '+esc(s[1]||'—')+'</b>'+(df?'':'<small class="hndf">和預設不同</small>')}
+function hNightSum(d){var r=HR.data[d]||{s:[]},C=hCalc(r),S=(r.s||[]).filter(function(s){return hMin(s[0],s[1])>0}),N=HR.night.seg,df=S.length&&(S[0][0]!==N[0]||S[0][1]!==N[1]);if(!C.ot&&!(r.lt>0)&&!df)return'';
+  var L='大夜班 <b>'+hFmt(C.reg)+'</b> 小時'+(r.lt>0?'（自填 '+r.lt+' 小時'+(C.ov?'，再扣重疊':'')+'）':df?'（實際 '+esc(S[0][0])+'～'+esc(S[0][1])+'，預設是 '+N[0]+'～'+N[1]+'）':'');
   if(C.ot)L+='　＋　支援'+esc(r.su.u)+' <b>'+hFmt(C.ot)+'</b> 小時';
   L+='　＝　合計 <b>'+hFmt(C.m)+'</b> 小時';
   if(C.ov&&S.length)L+='<br><span class="hnov">⚠️ '+esc(r.su.a)+' 就去支援'+esc(r.su.u)+'，跟大夜班（到 '+esc(S[0][1])+'）重疊 '+hFmt(C.ov)+' 小時，已從大夜班扣掉，不重複算</span>';
@@ -1537,7 +1539,7 @@ function hUpd(d){var row=$('hd'+d);if(!row){drawHours();return}
   var r=HR.data[d]||{s:[]},t=hDayMin(d),segs=row.querySelectorAll('.hseg');
   r.s.forEach(function(s,k){var x=hMin(s[0],s[1]),e=segs[k]&&segs[k].querySelector('.hh');if(HR.night&&r.lt>0&&k===0&&x)x=Math.round(r.lt*60);if(e)e.textContent=x?hFmt(x)+' 時':'—'});   // 夜櫃遲到：第一段顯示自填時數
   var tt=row.querySelector('.htot');tt.className='htot'+(t?'':' z');tt.textContent=t?hFmt(t)+' 小時':'0';
-  if($('hns'+d))$('hns'+d).innerHTML=hNightSum(d);if($('hsuh'+d)){var so=r.su?hMin(r.su.a,r.su.b):0;$('hsuh'+d).textContent=so?hFmt(so)+' 時':'—'}   // 夜櫃：計算說明、支援時數
+  if($('hnt'+d))$('hnt'+d).innerHTML=hNightTxt(d);if($('hns'+d))$('hns'+d).innerHTML=hNightSum(d);if($('hsuh'+d)){var so=r.su?hMin(r.su.a,r.su.b):0;$('hsuh'+d).textContent=so?hFmt(so)+' 時':'—'}   // 夜櫃：計算說明、支援時數
   row.className=hRc(d,t);
   var cb=document.querySelector('#hoursCard [data-hgo="'+d+'"]');if(cb){cb.className=hCc(d,hCt(d,t));cb.querySelector('.v').innerHTML=hCvX(d,t)}if($('hcf'))$('hcf').innerHTML=hCfH();
   var o=hTotals();$('hSum').innerHTML=hSumH(o);$('hFt').innerHTML=hFootH(o)}
@@ -1550,7 +1552,9 @@ function drawHours(){
     c+='<button data-hgo="'+d+'" class="'+hCc(d,hCt(d,t))+'" title="'+(B[d]?'特殊日：'+esc(B[d]):'')+'"><span class="n">'+d+'</span><span class="v">'+hCvX(d,t)+'</span></button>';
     if(HF==='has'&&!t)continue;
     h+='<div class="'+hRc(d,t)+'" id="hd'+d+'"><div class="hdh"><b>'+R.m+'/'+d+'</b><small'+(w%6===0?' class="we"':'')+'>（'+WKN[w]+'）</small>'+(off?'<span class="hoff">'+esc(off)+'</span>':'')+(B[d]?'<span class="hbon">★ '+esc(B[d])+'</span>':'')+'<span class="htot'+(t?'':' z')+'">'+(t?hFmt(t)+' 小時':'0')+'</span></div><div class="hsegs">';
-    r.s.forEach(function(s,k){var x=hMin(s[0],s[1]),HL=R.halls||['雙','企'];if(R.night&&r.lt>0&&k===0&&x)x=Math.round(r.lt*60);h+='<div class="hseg"><span class="hhl'+(x&&!s[2]?' need':'')+(s[2]?' has':'')+'">'+(R.edit?HL.map(function(nm){return'<button data-hh="'+d+','+k+','+nm+'"'+(s[2]===nm?' class="on"':'')+' title="在'+nm+'館上班">'+nm+'</button>'}).join(''):(s[2]?'<span class="on">'+esc(s[2])+'</span>':''))+'</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s[0])+'" data-d="'+d+'" data-i="'+k+'" data-k="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s[1])+'" data-d="'+d+'" data-i="'+k+'" data-k="1"'+dis+'><span class="hh">'+(x?hFmt(x)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-hdel="'+d+','+k+'" title="刪除這段">✕</button>':'')+'</div>'});
+    if(R.night&&R.edit&&r.s[0]&&!r.s[0][0]&&!r.s[0][1]){r.s[0][0]=R.night.seg[0];r.s[0][1]=R.night.seg[1]}   // 夜櫃：時間空白就帶預設大夜班
+    r.s.forEach(function(s,k){var x=hMin(s[0],s[1]),HL=R.halls||['雙','企'];if(R.night&&r.lt>0&&k===0&&x)x=Math.round(r.lt*60);if(R.night&&k===0){h+='<div class="hseg hnseg"><span class="hhl'+(x&&!s[2]?' need':'')+(s[2]?' has':'')+'">'+(R.edit?HL.map(function(nm){return'<button data-hh="'+d+','+k+','+nm+'"'+(s[2]===nm?' class="on"':'')+' title="在'+nm+'館上班">'+nm+'</button>'}).join(''):(s[2]?'<span class="on">'+esc(s[2])+'</span>':''))+'</span><span class="hnt" id="hnt'+d+'">'+hNightTxt(d)+'</span><span class="hh">'+(x?hFmt(x)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-hdel="'+d+','+k+'" title="今天沒上大夜班">✕</button>':'')+'</div>';return}   // 夜櫃第一段：直接顯示大夜班時間，不同時再按下面的按鍵改
+      h+='<div class="hseg"><span class="hhl'+(x&&!s[2]?' need':'')+(s[2]?' has':'')+'">'+(R.edit?HL.map(function(nm){return'<button data-hh="'+d+','+k+','+nm+'"'+(s[2]===nm?' class="on"':'')+' title="在'+nm+'館上班">'+nm+'</button>'}).join(''):(s[2]?'<span class="on">'+esc(s[2])+'</span>':''))+'</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s[0])+'" data-d="'+d+'" data-i="'+k+'" data-k="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s[1])+'" data-d="'+d+'" data-i="'+k+'" data-k="1"'+dis+'><span class="hh">'+(x?hFmt(x)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-hdel="'+d+','+k+'" title="刪除這段">✕</button>':'')+'</div>'});
     var nt=(r.s.length||r.n)?'<input class="hnote" placeholder="✎ 備註（選填）" maxlength="100" value="'+esc(r.n)+'" data-hn="'+d+'"'+dis+'>':'';
     if(R.edit||nt)h+='<div class="hrow2">'+(R.edit?'<button class="hadd" data-hadd="'+d+'">＋ 時段</button>':'')+nt+'</div>';
     if(R.split&&(r.s.length||r.p))h+='<label class="hsp'+(r.p?' on':'')+'"><input type="checkbox" data-hsp="'+d+'"'+(r.p?' checked':'')+dis+'>上兩頭班（津貼）</label>';   // 兩頭班津貼人員才有
@@ -1583,7 +1587,7 @@ function hGo(d){if(!$('hd'+d)){HF='all';drawHours()}
   var r=HR.data[d];if(HR.edit&&!HR.off[d]&&(!r||!r.s.length)){hDay(d).s.push(HR.night?[HR.night.seg[0],HR.night.seg[1],'']:['','','']);drawHours()}   // 夜櫃：預設大夜班 22:30～06:30，選館別就存
   var el=$('hd'+d);el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
   setTimeout(function(){var i=el.querySelector('input.htm');if(i&&!i.value)i.focus({preventScroll:true})},500)}
-function hSet(t,v){var d=t.dataset.d,i=+t.dataset.i,k=t.dataset.k;hDay(d).s[i][+k]=v;t.classList.remove('bad');
+function hSet(t,v){var d=t.dataset.d,i=+t.dataset.i,k=t.dataset.k;hDay(d).s[i][+k]=v;t.classList.remove('bad');if(HR.night&&i===0)delete hDay(d).lt;   // 夜櫃改了實際時間：舊的自填時數不用了
   if(k==='0'&&v){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}}
   hUpd(d);hSave(d)}
 function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&HR){var lv=t.value.trim(),ln=Number(lv),rr=hDay(t.dataset.hlt2);   // 夜櫃：遲到自填時數
@@ -1600,12 +1604,13 @@ function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&
     if(b.dataset.hf){HF=b.dataset.hf;drawHours();return}
     if(b.dataset.hcf){HCF=b.dataset.hcf;drawHours();return}
     if(b.dataset.hh){var q=b.dataset.hh.split(',');hDay(q[0]).s[+q[1]][2]=q[2];drawHours();hSave(q[0]);return}
-    if(b.dataset.hadd){var d=b.dataset.hadd;hDay(d).s.push(['','','']);drawHours();var L=$('hd'+d).querySelectorAll('input.htm');if(L.length)L[L.length-2].focus();return}
+    if(b.dataset.hadd){var d=b.dataset.hadd,rd=hDay(d);rd.s.push(HR.night&&!rd.s.length?[HR.night.seg[0],HR.night.seg[1],'']:['','','']);drawHours();var L=$('hd'+d).querySelectorAll('input.htm');if(L.length)L[L.length-2].focus();return}
     if(b.dataset.hdel){var p=b.dataset.hdel.split(',');hDay(p[0]).s.splice(+p[1],1);drawHours();hSave(p[0]);return}
     /* 夜櫃：遲到自填時數、支援早餐 */
     var nd=b.dataset.hlt||b.dataset.hltx||b.dataset.hsu||b.dataset.hsux;
-    if(b.dataset.hlt){var X=HX[nd]=HX[nd]||{},r1=hDay(nd);if(X.lt||r1.lt>0){X.lt=false;if(r1.lt>0){delete r1.lt;drawHours();hSave(nd);return}}else X.lt=true;drawHours();if(X.lt){var li=document.querySelector('[data-hlt2="'+nd+'"]');if(li)li.focus()}return}
-    if(b.dataset.hltx){(HX[nd]=HX[nd]||{}).lt=false;delete hDay(nd).lt;drawHours();hSave(nd);return}
+    var hRst=function(dd){var rr=hDay(dd),N=HR.night.seg,ch=!!rr.lt||(rr.s[0]&&(rr.s[0][0]!==N[0]||rr.s[0][1]!==N[1]));delete rr.lt;if(rr.s[0]){rr.s[0][0]=N[0];rr.s[0][1]=N[1]}return ch};   // 改回預設大夜班
+    if(b.dataset.hlt){var X=HX[nd]=HX[nd]||{};if(X.lt||b.classList.contains('on')){X.lt=false;var c1=hRst(nd);drawHours();if(c1)hSave(nd);return}X.lt=true;drawHours();var li=document.querySelector('.hnlt input.htm[data-d="'+nd+'"]');if(li)li.focus();return}
+    if(b.dataset.hltx){(HX[nd]=HX[nd]||{}).lt=false;var c2=hRst(nd);drawHours();if(c2)hSave(nd);return}
     if(b.dataset.hsu){var X2=HX[nd]=HX[nd]||{},r2=hDay(nd);if(X2.su||r2.su){X2.su=false;if(r2.su){delete r2.su;drawHours();hSave(nd);return}}else X2.su=true;drawHours();if(X2.su){var si=document.querySelector('input.hsut[data-sd="'+nd+'"]');if(si)si.focus()}return}
     if(b.dataset.hsux){(HX[nd]=HX[nd]||{}).su=false;delete hDay(nd).su;drawHours();hSave(nd);return}
     if(b.dataset.hsuu||b.dataset.hsuh){var q2=(b.dataset.hsuu||b.dataset.hsuh).split(','),r3=hDay(q2[0]);r3.su=r3.su||{u:HR.night.units[0],a:'',b:'',h:''};r3.su[b.dataset.hsuu?'u':'h']=q2[1];drawHours();hSave(q2[0])}});
