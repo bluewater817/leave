@@ -1619,7 +1619,10 @@ function hGo(d){if(!$('hd'+d)){HF='all';drawHours()}
   setTimeout(function(){var i=el.querySelector('input.htm');if(i&&!i.value)i.focus({preventScroll:true})},500)}
 function hSet(t,v){var d=t.dataset.d,i=+t.dataset.i,k=t.dataset.k;hDay(d).s[i][+k]=v;t.classList.remove('bad');if(HR.night&&i===0)delete hDay(d).lt;   // 夜櫃改了實際時間：舊的自填時數不用了
   if(k==='0'&&v){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}if(nx){hUpd(d);hSave(d);nx.focus({preventScroll:true});setTimeout(function(){nx.select()},0);return}}   // 打完上班時間一律跳到下班（下班已經有時間就選起來，直接打就蓋掉）
-  hUpd(d);hSave(d)}
+  hUpd(d);hSave(d);if(k==='1'&&t.closest&&t.closest('.hnlt'))t.blur()}   // 夜櫃：下班時間打完＝填完了，收起鍵盤（下面會自動收起框）
+/* 夜櫃「和預設時數不同？」：離開輸入框（打完下班、或按鍵盤的完成）就自動存好、收起框，只留最後的時間 */
+function hNtClose(d){var X=HX[d];if(!X||!X.lt)return;var s0=(HR.data[d]||{s:[]}).s[0];if(!s0||!hMin(s0[0],s0[1]))return;X.lt=false;drawHours();
+  var done=function(){toast('已儲存 '+HR.m+'/'+d+' 實際上班 '+s0[0]+'～'+s0[1]+'，'+hFmt(hDayMin(d))+' 小時')};if(hIsSaved(d))done();else{var p=hSave(d);if(p)p.then(function(ok){if(ok)done()})}}
 function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&HR){var lv=t.value.trim(),ln=Number(lv),rr=hDay(t.dataset.hlt2);   // 夜櫃：遲到自填時數
     if(lv&&!(ln>0&&ln<=24)){t.classList.add('bad');return}t.classList.remove('bad');if((rr.lt||0)!==(lv?ln:0)){if(lv)rr.lt=ln;else delete rr.lt;hUpd(t.dataset.hlt2);hSave(t.dataset.hlt2)}return}
   if(t&&t.classList&&t.classList.contains('hsut')&&t.isConnected&&HR){var sv=t.value,so=(hDay(t.dataset.sd).su||{})[t.dataset.sk]||'';   // 夜櫃：支援早餐時間
@@ -1658,6 +1661,8 @@ function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&
     if(t.dataset.d&&v.length<4){var bb=document.querySelector('[data-hdsv="'+t.dataset.d+'"]');if(bb){bb.textContent='儲存';bb.classList.remove('ok')}}   // 還沒打完：儲存鍵先變回藍色
     if(v.length===4){var p=hParse(v);if(p){t.value=p;if(t.classList.contains('hsut'))hSuSet(t,p);else hSet(t,p)}else t.classList.add('bad')}});
   C.addEventListener('focusout',hFix);
+  C.addEventListener('focusout',function(e){var t=e.target,box=t&&t.closest&&t.closest('.hnlt');if(!box||!HR||!HR.night)return;var d=t.dataset.d;   // 離開「實際上班時間」框：自動存、收起
+    setTimeout(function(){var a=document.activeElement;if(a&&box.contains(a))return;if(!box.isConnected)return;hNtClose(d)},250)});
   C.addEventListener('change',function(e){var t=e.target;if(t.dataset.hsp){var dd=t.dataset.hsp;hDay(dd).p=t.checked;t.parentNode.classList.toggle('on',t.checked);$('hSum').innerHTML=hSumH(hTotals());hSave(dd);return}if(t.dataset.hn){hDay(t.dataset.hn).n=t.value.trim();hSave(t.dataset.hn)}else hFix(e)});
 })();
 /* 複製給主管：只給總計（每天明細在管理頁看） */
