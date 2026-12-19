@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191335';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191359';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1266,6 +1266,17 @@ var STT=[['sched','我的假表'],['cny','過年假表'],['avail','可上班時�
 function staffTabsHtml(s){var C=s.staffTabs||{},D=(ADM&&ADM.depts)||[];
   return'<div class="gsec" style="--c:#0f766e;--c1:#f0fdfa"><div class="gsh"><div class="gic">👀</div><div><b>員工頁看得到哪些分頁</b><small>照部門勾選：打勾＝看得到，取消＝這個部門的人看不到。系統本來就不給看的分頁還是不會出現（例：過年假表只在開放期間、可上班時間只有工讀生、寒暑假只有學生）。每個部門至少留一個。</small></div></div><div class="gsb"><div class="stt"><table><tr><th>部門</th>'+STT.map(function(x){return'<th>'+x[1]+'</th>'}).join('')+'</tr>'+
     D.map(function(d){return'<tr><td>'+esc(d)+'</td>'+STT.map(function(x){return'<td><input type="checkbox" data-stt="'+esc(d)+'|'+x[0]+'"'+((C[d]||[]).indexOf(x[0])<0?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><div class="gbtnr"><button class="p gbtn" id="stt_save">儲存員工頁分頁</button></div></div></div>'}
+/* 設定 → 彈休：彈休回覆通知（員工回覆馬上通知、班表前一天提醒員工、班表前一天統整給我），開關＋時間自己調 */
+function fxNotiHtml(c){c=c||{now:true,noon:true,nh:12,eve:true,eh:18};var hs=function(id,v){var o='';for(var h=6;h<=23;h++)o+='<option value="'+h+'"'+(h===+v?' selected':'')+'>'+h+':00</option>';return '<select id="'+id+'" style="font-size:15px;padding:4px 6px">'+o+'</select>'};
+  var row=function(id,on,tt,dsc,sel){return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #eef1f8"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+' style="width:20px;height:20px;margin-top:2px;flex:none"><div style="flex:1"><b>'+tt+'</b>'+(sel?'　'+sel:'')+'<div class="muted" style="font-size:13px;margin-top:2px">'+dsc+'</div></div></div>'};
+  return '<div style="border:1px solid #dde3f3;border-radius:12px;padding:14px;margin-top:12px"><b>🔔 彈休回覆通知</b><div class="muted" style="font-size:13px;margin:2px 0 6px">「班表前一天」＝班表第一天的前一天：週二（班表週三～週六）、週五（班表週六～下週二）。</div>'+
+    row('fxn_now',c.now,'員工回覆馬上通知我','員工按「可以休／不要／好的」，不管同意或不同意，馬上 LINE 傳一則給你。','')+
+    row('fxn_noon',c.noon,'班表前一天提醒還沒回覆的員工','到了這個時間，還沒回覆的員工再收到一次卡片。',hs('fxn_nh',c.nh))+
+    row('fxn_eve',c.eve,'班表前一天傳統整給我','同意、不要、還沒回覆、還沒詢問的，整理成一則傳給你；沒有彈休就不傳。',hs('fxn_eh',c.eh))+
+    '<div style="text-align:right;margin-top:6px"><button class="p" id="fxn_save">儲存</button></div></div>'}
+function fxNotiBind(){if(!$('fxn_save'))return;$('fxn_save').onclick=function(){var b=this,o={now:$('fxn_now').checked,noon:$('fxn_noon').checked,nh:+$('fxn_nh').value,eve:$('fxn_eve').checked,eh:+$('fxn_eh').value};
+  if(o.noon&&o.eve&&o.nh>=o.eh){toast('提醒員工的時間要比統整給你的時間早');return}
+  b.disabled=true;call('adminSetFlexNoti',APIN,o).then(function(r){b.disabled=false;toast('已儲存：回覆馬上通知'+(r.now?'開':'關')+'；提醒員工 '+(r.noon?r.nh+':00':'關')+'；統整給你 '+(r.eve?r.eh+':00':'關'))}).catch(function(e){b.disabled=false;err(e)})}}
 function staffTabsBind(){if(!$('stt_save'))return;$('stt_save').onclick=function(){var m={};[].forEach.call(document.querySelectorAll('input[data-stt]'),function(c){if(c.checked)return;var p=c.getAttribute('data-stt').split('|');(m[p[0]]=m[p[0]]||[]).push(p[1])});busy(this);
   call('adminSetStaffTabs',APIN,m).then(function(r){var n=Object.keys(r).length;toast(n?'已儲存：'+n+' 個部門有關掉的分頁':'已儲存：每個部門都照系統預設')}).catch(err)}}
 /* 設定頁通用的人員勾選名單（依部門分組）：k＝代號 */
@@ -2312,8 +2323,8 @@ var FX={ym:null,d:null,from:'',to:''};
 function fxDs(dt){return dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate())}
 function fxRange(){ /* 預設詢問範圍：週二→週六～週二；週五→週三～週六；其他天→5～8 天後 */
   var t=(window.MT&&MT.today)?new Date(MT.today+'T00:00:00'):new Date(),w=t.getDay(),a=w===2?4:5,b=a+3;var s=new Date(t);s.setDate(t.getDate()+a);var e=new Date(t);e.setDate(t.getDate()+b);return[fxDs(s),fxDs(e)]}
-/* 手動詢問的預設結束日：最新匯入班表的最後一天（還沒過的話），不然用下一張班表的最後一天 */
-function fxDefTo(d,mn){var e=d.lastImport&&d.lastImport.end;return e&&/^\d{4}-\d{2}-\d{2}$/.test(e)&&e>=mn.from?e:mn.to}
+/* 手動詢問的預設結束日：最近一次週二／五該問的那張班表的最後一天（後台算好）；匯入更後面的不先問 */
+function fxDefTo(d,mn){return mn.to}
 /* 先跳出來選「問到哪一天」，選好按確定才做 */
 function fxPickTo(t,dsc,ok,from,def,fn){fxConfirm(t,dsc,ok,function(){var v=$('fxto').value;if(!v||v<from){FX.msg='<b>沒有送出：</b>請選今天以後的日期。';drawFlex();return}fn(v)});$('cL').innerHTML='<label style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;font-size:15px"><span style="white-space:nowrap">問到哪一天：</span><input type="date" id="fxto" min="'+from+'" value="'+def+'" style="font-size:16px;padding:6px 8px;width:170px;max-width:100%;box-sizing:border-box"></label><div class="muted" style="font-size:13px">從今天問到這一天（含這一天）</div>'}
 function fxConfirm(t,dsc,ok,fn){$('cT').textContent=t;$('cD').textContent=dsc;$('cL').innerHTML='';$('cOk').textContent=ok;$('cNo').textContent='取消';CONF_FN=function(){$('confirm').classList.add('hide');$('cNo').textContent='取消重改';$('cOk').textContent='確認';fn()};$('confirm').classList.remove('hide')}
@@ -2565,7 +2576,7 @@ function loadSettings(){
       '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">📣</div><div><b>工作時數 LINE 催繳</b><small>回報截止日（上面設的次月幾號）早上 9 點檢查上個月沒交的人，中午 12 點截止後鎖住。關＝手動：先把名單傳給你，你按「催促」才發給員工。開＝自動：直接催員工，再把結果傳給你。大家都交了也會通知你。</small></div></div><div class="gsb">'+
       '<label class="grow"><span class="gt"><b>工作時數：自動催促</b><small>'+(s.urge&&s.urge.hours==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）')+'</small></span><input type="checkbox" id="s_urgeH" class="gsw"'+(s.urge&&s.urge.hours==='自動'?' checked':'')+'></label></div></div>'+
       '</div>'+
-      '<div data-sp="flex" class="hide">'+box+'<div id="fxmsgset">'+LDH+'</div></div></div>'+
+      '<div data-sp="flex" class="hide">'+fxNotiHtml(s.flexNoti)+box+'<div id="fxmsgset">'+LDH+'</div></div></div>'+
       '<div data-sp="card" class="hide">'+box+'<div id="fxcardset">'+LDH+'</div></div></div>'+
       '<div data-sp="bonus" class="hide"><div id="bonusset">'+LDH+'</div></div>';
     var ex=function(){var f=+$('s_from').value||0,e=+$('s_to').value||0;$('s_ex').textContent=(f&&e)?'✅ 例如：每月 '+f+' 號到 '+e+' 號，員工可以填下個月的假表。':'請輸入起、迄日期。'};
@@ -2587,6 +2598,7 @@ function loadSettings(){
     mustBind(s.must);   // 必休通知人員
     splitBind();   // 兩頭班津貼人員
     staffTabsBind();   // 員工頁分頁
+    fxNotiBind();   // 彈休回覆通知
     pickBind('co','adminSetHoursCoList',function(r){return r.length?'已儲存：'+r.length+' 人以公司計算時數為主':'已儲存：大家都要自己回報時數'});   // 以公司計算時數為主
     [['night','夜櫃'],['chef','廚師']].forEach(function(g){var k=g[0],cb=$('xg_on_'+k);if(!cb)return;   // 夜櫃、廚師假表：匯出開關＋接收主管
       var names=function(){return[].slice.call(document.querySelectorAll('input[data-pkxg'+k+']')).filter(function(c){return c.checked}).map(function(c){return c.getAttribute('data-pkxg'+k)})};
