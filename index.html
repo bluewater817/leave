@@ -89,11 +89,14 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .hseg .har{color:#aab}.hhl{display:flex;gap:3px;flex:none}.hhl button{border:1.5px solid #d5dbea;background:#fff;color:#667;border-radius:10px;padding:7px 9px;margin:0;width:auto;font:inherit;font-size:15px;font-weight:800;line-height:1}.hhl button.on{background:#2f4fd0;border-color:#2f4fd0;color:#fff}.hhl.has button:not(.on){background:#eceef3;border-color:#e2e5ec;color:#b4bac7}.hhl.need button{border-color:#dc2626;background:#fef2f2;color:#b91c1c}.hhl span.on{background:#2f4fd0;color:#fff;border-radius:8px;padding:4px 7px;font-weight:800;font-size:13px}.hhl button:disabled{opacity:.6}.hseg .hh{margin-left:auto;font-size:12.5px;color:#556;font-weight:700;white-space:nowrap}
 .hseg .hx{border:0;background:none;color:#d14b4b;font-size:15px;padding:2px 4px;margin:0;width:auto}
 .hrow2{display:flex;gap:8px;align-items:center}
+/* 手機鍵盤打開時（body.kbd），藏起下面浮著的統計列和「回到最上面」，不要擋住輸入欄 */
+@media (hover:none){body.kbd .hfoot,body.kbd .htop{display:none!important}}
 /* 測試身分的提示條 */
-#testBn{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#f59e0b;color:#1f2937;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}#testBn.hide{display:none}#testBn button{padding:5px 12px;border-radius:8px;border:0;background:#1f2937;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}body.testing{padding-top:48px}
+#testBn{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#f59e0b;color:#1f2937;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}#testBn.hide{display:none}#testBn button{padding:5px 12px;border-radius:8px;border:0;background:#1f2937;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}body.testing{padding-top:48px}body.testing .hday,body.testing [id]{scroll-margin-top:60px}
 /* 夜櫃：遲到自填時數、支援早餐、重疊說明 */
 .hnx{margin-top:8px;display:flex;flex-direction:column;gap:8px}.hnxb{display:flex;flex-wrap:wrap;gap:6px}.hnxb button{flex:1 1 200px;padding:9px 10px;border-radius:10px;border:1.5px dashed #94a3b8;background:#fff;color:#334155;font-weight:700;font-size:14px;cursor:pointer;text-align:left}.hnxb button.on{border-style:solid;border-color:#2f4fd0;background:#eef2ff;color:#1e3a8a}
-.hnlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff7e6;border:1px solid #fcd9a0;border-radius:10px;padding:8px 10px;font-size:14px;color:#92400e}.hnlt input.htm{width:78px;min-width:60px;flex:0 1 78px}.hnlt .hx{width:auto;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;color:#92400e;border:1px solid #f0c27b;background:#fff}
+.hnlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff7e6;border:1px solid #fcd9a0;border-radius:10px;padding:8px 10px;font-size:14px;color:#92400e}.hnlt input.htm{width:78px;min-width:60px;flex:0 1 78px}.stt{overflow-x:auto}.stt table{border-collapse:collapse;width:100%;font-size:13px}.stt th,.stt td{border-bottom:1px solid #e5e7eb;padding:7px 3px;text-align:center}.stt th{font-size:12px;color:#475569;font-weight:700;line-height:1.25}.stt td:first-child,.stt th:first-child{text-align:left;white-space:nowrap;font-weight:700;color:#1e293b}.stt input{width:20px;height:20px;accent-color:#0f766e}
+.hnlt .hnlb{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}.hnlt .hns{padding:6px 16px;border-radius:8px;border:0;background:#2f4fd0;color:#fff;font-weight:800;font-size:14px;cursor:pointer}.hnlt .hx{width:auto;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;color:#92400e;border:1px solid #f0c27b;background:#fff}
 .hnseg .hnt{flex:1;font-size:15px;color:#1e293b}.hnseg .hnt b{font-size:19px;letter-spacing:.5px}.hndf{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fde68a;color:#92400e;font-size:12px;font-weight:700;vertical-align:2px}
 .hnsu{background:#f0fdf4;border:1px solid #bbe5c8;border-radius:10px;padding:8px 10px}.hnsuh{font-weight:800;color:#166534;font-size:14px;margin-bottom:6px}.hnu{display:flex;align-items:center;gap:6px;font-size:14px;color:#166534;margin-bottom:6px}.hnu button{padding:5px 14px;border-radius:999px;border:1px solid #86c99c;background:#fff;color:#166534;font-weight:700;cursor:pointer}.hnu button.on{background:#16a34a;border-color:#16a34a;color:#fff}
 .hnsu .hseg{gap:5px}.hnsu .hseg input.htm{min-width:52px;max-width:78px;flex:1}.hnsu .hseg .hh{white-space:nowrap}
@@ -632,6 +635,15 @@ if(TOKEN){
   enterStaff();
 }else{show('login');claimPending()}
 $('brefresh').onclick=function(){pfClear();enterStaff()};   /* 重新整理：不用預先讀好的，一定重讀 */
+/* ---- 打字時看得到輸入欄：任何輸入框一點下去，等手機鍵盤出來後，把它捲到鍵盤上面、也不要被下面浮著的統計列／儲存鍵或上面的測試提示條蓋住 ---- */
+function kbdFix(){var el=document.activeElement;if(!el||!/^(INPUT|TEXTAREA)$/.test(el.tagName)||/^(checkbox|radio|color|file|range|button|submit)$/.test(el.type))return;
+  var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,ot=vv?vv.offsetTop:0,r=el.getBoundingClientRect(),lim=vh-12,top=8;
+  [].forEach.call(document.querySelectorAll('.hfoot,.sticky.svb,#testBn'),function(f){if(f.contains(el))return;var q=f.getBoundingClientRect();if(!q.height||getComputedStyle(f).display==='none'||getComputedStyle(f).position!=='fixed')return;
+    if(f.id==='testBn'){top=Math.max(top,q.bottom-ot+8);return}var t2=q.top-ot;if(t2>vh*0.4&&t2<lim)lim=t2-8});   // 下面浮著的東西：輸入框要在它上面
+  var b=r.bottom-ot,tp=r.top-ot,d=0;if(b>lim)d=b-lim;else if(tp<top)d=tp-top;if(Math.abs(d)>2)window.scrollBy(0,d)}
+document.addEventListener('focusin',function(e){var t=e.target;if(!/^(INPUT|TEXTAREA)$/.test(t.tagName)||/^(checkbox|radio|color|file|range|button|submit)$/.test(t.type))return;document.body.classList.add('kbd');setTimeout(kbdFix,320);setTimeout(kbdFix,700)});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))document.body.classList.remove('kbd')},150)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){if(document.body.classList.contains('kbd'))kbdFix()});
 /* ---- 測試身分：管理員用名字有「測試」的人員身分看員工頁（請求帶 test:姓名|管理員憑證）；上面一條橘色提示，按「回管理頁」結束 ---- */
 var TESTRET=null;
 function startTest(nm,dept){if(!APIN)return;TESTRET={tk:TOKEN,sy:window.scrollY};TOKEN='test:'+nm+'|'+APIN;pfClear();VIEWYM=null;HR=null;HX={};
@@ -1237,6 +1249,13 @@ function splitSecHtml(s){var on={};(s.split||[]).forEach(function(n){on[n]=1});v
   return'<div class="grow gcol"><span class="gt"><b>兩頭班津貼人員</b><small>勾選的人在「時數小幫手」每天會多一個「上兩頭班（津貼）」可以打勾；管理頁和匯出的 Excel 會算出每個人上了幾天兩頭班</small></span>'+
     order.map(function(d){return'<div class="mustd"><b>'+esc(d)+'</b><span>'+g[d].map(function(x){return'<label class="mck'+(on[x.name]?' on':'')+'"><input type="checkbox" data-spl="'+esc(x.name)+'"'+(on[x.name]?' checked':'')+'>'+esc(x.name)+'</label>'}).join('')+'</span></div>'}).join('')+
     '<div class="gbtnr"><span class="muted" id="spln" style="margin-right:auto"></span><button class="p" id="spl_save" style="width:auto">儲存兩頭班津貼人員</button></div></div>'}
+/* 設定頁「員工頁看得到哪些分頁」：部門 × 分頁的勾選表（打勾＝看得到） */
+var STT=[['sched','我的假表'],['cny','過年假表'],['avail','可上班時間'],['term','寒暑假'],['itin','預計行程'],['hours','時數小幫手']];
+function staffTabsHtml(s){var C=s.staffTabs||{},D=(ADM&&ADM.depts)||[];
+  return'<div class="gsec" style="--c:#0f766e;--c1:#f0fdfa"><div class="gsh"><div class="gic">👀</div><div><b>員工頁看得到哪些分頁</b><small>照部門勾選：打勾＝看得到，取消＝這個部門的人看不到。系統本來就不給看的分頁還是不會出現（例：過年假表只在開放期間、可上班時間只有工讀生、寒暑假只有學生）。每個部門至少留一個。</small></div></div><div class="gsb"><div class="stt"><table><tr><th>部門</th>'+STT.map(function(x){return'<th>'+x[1]+'</th>'}).join('')+'</tr>'+
+    D.map(function(d){return'<tr><td>'+esc(d)+'</td>'+STT.map(function(x){return'<td><input type="checkbox" data-stt="'+esc(d)+'|'+x[0]+'"'+((C[d]||[]).indexOf(x[0])<0?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><div class="gbtnr"><button class="p gbtn" id="stt_save">儲存員工頁分頁</button></div></div></div>'}
+function staffTabsBind(){if(!$('stt_save'))return;$('stt_save').onclick=function(){var m={};[].forEach.call(document.querySelectorAll('input[data-stt]'),function(c){if(c.checked)return;var p=c.getAttribute('data-stt').split('|');(m[p[0]]=m[p[0]]||[]).push(p[1])});busy(this);
+  call('adminSetStaffTabs',APIN,m).then(function(r){var n=Object.keys(r).length;toast(n?'已儲存：'+n+' 個部門有關掉的分頁':'已儲存：每個部門都照系統預設')}).catch(err)}}
 /* 設定頁通用的人員勾選名單（依部門分組）：k＝代號 */
 function pickSecHtml(s,k,title,note,list,btn){var on={};(list||[]).forEach(function(n){on[n]=1});var g={},order=[];((s.must&&s.must.staff)||[]).forEach(function(x){if(!g[x.dept]){g[x.dept]=[];order.push(x.dept)}g[x.dept].push(x)});
   return'<div class="grow gcol"><span class="gt"><b>'+title+'</b><small>'+note+'</small></span>'+
@@ -1271,7 +1290,10 @@ function renderStaff(d){d.tip=d.tip1;
   OAW=false;if(d.oaFriend===true||d.oaFriend===false)OAF=d.oaFriend;oaBoxUpd();
   willBar(d);drawItinNews(d);
   $('toAdmin').classList.toggle('hide',!d.isAdmin);
-  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);window.showPwa&&showPwa();
+  $('stabs').classList.remove('hide');$('st-cny').classList.toggle('hide',!d.cny);$('st-avail').classList.toggle('hide',!d.canAvail||!!d.seasonal);$('st-term').classList.toggle('hide',!d.termTab);if(!d.termTab&&$('st-term').classList.contains('on'))showStaffTab('sched');$('st-itin').classList.toggle('hide',!d.canItin);$('st-sched').classList.remove('hide');$('st-hours').classList.remove('hide');
+  (d.tabsOff||[]).forEach(function(k){var b=$('st-'+k);if(b)b.classList.add('hide')});   // 設定頁照部門關掉的分頁
+  var cur=document.querySelector('#stabs button.on:not(.hide)');if(!cur||cur.classList.contains('hide')){var f1=document.querySelector('#stabs button[id^="st-"]:not(.hide)');if(f1&&f1.id!=='st-sched')showStaffTab(f1.id.slice(3))}   // 目前分頁被關掉：跳到第一個看得到的
+  window.showPwa&&showPwa();
   VIEWYM=d.ym||null;
   var head=nameChip(d.name,d.bg,d.fg)+'　'+(d.navPrev?'<span class="btn mnv" id="vprev" style="padding:2px 12px">‹ '+(+d.navPrev.slice(4))+'月</span> ':'')+d.year+'年'+d.month+'月 假表'+(d.navNext?' <span class="btn mnv" id="vnext" style="padding:2px 12px">'+(+d.navNext.slice(4))+'月 ›</span>'   /* navPrev／navNext 本身就是要去的月份，直接顯示 */:'');
   if(d.inactive){
@@ -1465,10 +1487,10 @@ function hDayMin(d){return hCalc(HR.data[d]).m}
 var HX={};   // 夜櫃：哪幾天打開了「遲到」「支援早餐」
 /* 夜櫃每天下面：兩個按鍵＋遲到自填時數＋支援早餐（單位、館別、起訖時間）＋計算說明 */
 function hNightH(d){var R=HR;if(!R.night)return'';var r=R.data[d]||{s:[]},X=HX[d]||{},dis=R.edit?'':' disabled';if(!r.s.length&&!r.su)return'';
-  var s0=r.s[0]||['','',''],dif=!!(r.s[0]&&(s0[0]!==R.night.seg[0]||s0[1]!==R.night.seg[1])),ltOn=X.lt||dif||r.lt>0,suOn=X.su||!!r.su,U=R.night.units||['早接'],su=r.su||{u:U[0],a:'',b:'',h:''},HL=R.halls||['雙','企'],ot=hMin(su.a,su.b);
+  var s0=r.s[0]||['','',''],dif=!!(r.s[0]&&(s0[0]!==R.night.seg[0]||s0[1]!==R.night.seg[1])),ltOn=!!X.lt,suOn=!!r.su,U=R.night.units||['早接'],su=r.su||{u:U[0],a:'',b:'',h:''},HL=R.halls||['雙','企'],ot=hMin(su.a,su.b);
   var h='<div class="hnx">';
-  if(R.edit)h+='<div class="hnxb"><button'+(ltOn?' class="on"':'')+' data-hlt="'+d+'">⏰ 和預設時數不同？請按這裡輸入</button><button'+(suOn?' class="on"':'')+' data-hsu="'+d+'">🍳 有支援早餐？請按這裡輸入</button></div>';
-  if(ltOn&&r.s[0])h+='<div class="hnlt">今天實際上班 <input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s0[0])+'" data-d="'+d+'" data-i="0" data-k="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s0[1])+'" data-d="'+d+'" data-i="0" data-k="1"'+dis+'>'+(R.edit?'<button class="hx" data-hltx="'+d+'" title="改回預設 '+R.night.seg[0]+'～'+R.night.seg[1]+'">↺ 改回預設</button>':'')+'</div>';   // 填實際上下班時間（例 23:15 → 06:30）
+  if(R.edit)h+='<div class="hnxb"><button'+(ltOn?' class="on"':'')+' data-hlt="'+d+'">⏰ 和預設時數不同？請按這裡輸入</button></div>';   // 支援早餐拿掉了：時數不同就按上面那顆填實際時間
+  if(ltOn&&r.s[0])h+='<div class="hnlt">今天實際上班 <input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s0[0])+'" data-d="'+d+'" data-i="0" data-k="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s0[1])+'" data-d="'+d+'" data-i="0" data-k="1"'+dis+'>'+(R.edit?'<div class="hnlb"><button class="hx" data-hltx="'+d+'" title="改回預設 '+R.night.seg[0]+'～'+R.night.seg[1]+'">↺ 改回預設</button><button class="hns" data-hlts="'+d+'">儲存</button></div>':'')+'</div>';   // 儲存在右下角   // 填實際上下班時間（例 23:15 → 06:30）
   if(suOn)h+='<div class="hnsu"><div class="hnsuh">🍳 支援早餐</div>'+(U.length>1?'<div class="hnu">支援單位：'+U.map(function(u){return'<button data-hsuu="'+d+','+u+'"'+(su.u===u?' class="on"':'')+dis+'>'+u+'</button>'}).join('')+'</div>':'')+
     '<div class="hseg"><span class="hhl'+(ot&&!su.h?' need':'')+(su.h?' has':'')+'">'+(R.edit?HL.map(function(nm){return'<button data-hsuh="'+d+','+nm+'"'+(su.h===nm?' class="on"':'')+' title="在'+nm+'館支援">'+nm+'</button>'}).join(''):(su.h?'<span class="on">'+esc(su.h)+'</span>':''))+'</span>'+
     '<input class="htm hsut" inputmode="numeric" maxlength="5" placeholder="開始" value="'+esc(su.a)+'" data-sd="'+d+'" data-sk="a"'+dis+'><span class="har">→</span><input class="htm hsut" inputmode="numeric" maxlength="5" placeholder="結束" value="'+esc(su.b)+'" data-sd="'+d+'" data-sk="b"'+dis+'><span class="hh" id="hsuh'+d+'">'+(ot?hFmt(ot)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-hsux="'+d+'" title="沒有支援">✕</button>':'')+'</div></div>';
@@ -1481,7 +1503,7 @@ function hNightSum(d){var r=HR.data[d]||{s:[]},C=hCalc(r),S=(r.s||[]).filter(fun
   if(C.ov&&S.length)L+='<br><span class="hnov">⚠️ '+esc(r.su.a)+' 就去支援'+esc(r.su.u)+'，跟大夜班（到 '+esc(S[0][1])+'）重疊 '+hFmt(C.ov)+' 小時，已從大夜班扣掉，不重複算</span>';
   return L}
 function hSuSet(t,v){var d=t.dataset.sd,r=hDay(d);r.su=r.su||{u:(HR.night&&HR.night.units[0])||'早接',a:'',b:'',h:''};r.su[t.dataset.sk]=v;t.classList.remove('bad');
-  if(t.dataset.sk==='a'&&v){var nx=t.parentNode.querySelectorAll('input.hsut')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}}
+  if(t.dataset.sk==='a'&&v){var nx=t.parentNode.querySelectorAll('input.hsut')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}if(nx){hUpd(d);hSave(d);nx.focus({preventScroll:true});setTimeout(function(){nx.select()},0);return}}
   hUpd(d);hSave(d)}
 function hParse(v){v=String(v).replace(/\D/g,'');if(v.length===3)v='0'+v;if(v.length!==4)return null;var h=+v.slice(0,2),m=+v.slice(2);if(h>23||m>59)return null;return v.slice(0,2)+':'+v.slice(2)}
 function hTopUpd(){$('hTop').classList.toggle('on',(!$('staff').classList.contains('hide')||!$('admin').classList.contains('hide'))&&window.scrollY>300)}   // 員工頁、管理頁往下捲就出現「回到最上面」
@@ -1588,7 +1610,7 @@ function hGo(d){if(!$('hd'+d)){HF='all';drawHours()}
   var el=$('hd'+d);el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
   setTimeout(function(){var i=el.querySelector('input.htm');if(i&&!i.value)i.focus({preventScroll:true})},500)}
 function hSet(t,v){var d=t.dataset.d,i=+t.dataset.i,k=t.dataset.k;hDay(d).s[i][+k]=v;t.classList.remove('bad');if(HR.night&&i===0)delete hDay(d).lt;   // 夜櫃改了實際時間：舊的自填時數不用了
-  if(k==='0'&&v){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}}
+  if(k==='0'&&v){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx&&!nx.value){nx.focus({preventScroll:true});return}if(nx){hUpd(d);hSave(d);nx.focus({preventScroll:true});setTimeout(function(){nx.select()},0);return}}   // 打完上班時間一律跳到下班（下班已經有時間就選起來，直接打就蓋掉）
   hUpd(d);hSave(d)}
 function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&HR){var lv=t.value.trim(),ln=Number(lv),rr=hDay(t.dataset.hlt2);   // 夜櫃：遲到自填時數
     if(lv&&!(ln>0&&ln<=24)){t.classList.add('bad');return}t.classList.remove('bad');if((rr.lt||0)!==(lv?ln:0)){if(lv)rr.lt=ln;else delete rr.lt;hUpd(t.dataset.hlt2);hSave(t.dataset.hlt2)}return}
@@ -1609,7 +1631,12 @@ function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&
     /* 夜櫃：遲到自填時數、支援早餐 */
     var nd=b.dataset.hlt||b.dataset.hltx||b.dataset.hsu||b.dataset.hsux;
     var hRst=function(dd){var rr=hDay(dd),N=HR.night.seg,ch=!!rr.lt||(rr.s[0]&&(rr.s[0][0]!==N[0]||rr.s[0][1]!==N[1]));delete rr.lt;if(rr.s[0]){rr.s[0][0]=N[0];rr.s[0][1]=N[1]}return ch};   // 改回預設大夜班
-    if(b.dataset.hlt){var X=HX[nd]=HX[nd]||{};if(X.lt||b.classList.contains('on')){X.lt=false;var c1=hRst(nd);drawHours();if(c1)hSave(nd);return}X.lt=true;drawHours();var li=document.querySelector('.hnlt input.htm[data-d="'+nd+'"]');if(li)li.focus();return}
+    if(b.dataset.hlt){var X=HX[nd]=HX[nd]||{};if(X.lt){X.lt=false;drawHours();return}X.lt=true;   // 再按一次＝收起來（時間不變；要恢復預設按「改回預設」）
+     drawHours();var li=document.querySelector('.hnlt input.htm[data-d="'+nd+'"]');if(li)li.focus();return}
+    if(b.dataset.hlts){var sd=b.dataset.hlts,ins=document.querySelectorAll('#hd'+sd+' .hnlt input.htm'),rs=hDay(sd),okk=true;   // 實際上班時間：按儲存→存起來、收起輸入欄
+      [].forEach.call(ins,function(i,k){var v=i.value.trim(),p=/^\d\d:\d\d$/.test(v)?v:hParse(v);if(!p){i.classList.add('bad');okk=false}else{i.value=p;rs.s[0][k]=p}});
+      if(!okk){toast('時間格式不對，請打 4 個數字，例 2300');return}if(rs.s[0][0]===rs.s[0][1]){toast('上班和下班時間一樣');return}
+      delete rs.lt;(HX[sd]=HX[sd]||{}).lt=false;drawHours();hSave(sd);toast('已儲存 '+HR.m+'/'+sd+' 實際上班 '+rs.s[0][0]+'～'+rs.s[0][1]);return}
     if(b.dataset.hltx){(HX[nd]=HX[nd]||{}).lt=false;var c2=hRst(nd);drawHours();if(c2)hSave(nd);return}
     if(b.dataset.hsu){var X2=HX[nd]=HX[nd]||{},r2=hDay(nd);if(X2.su||r2.su){X2.su=false;if(r2.su){delete r2.su;drawHours();hSave(nd);return}}else X2.su=true;drawHours();if(X2.su){var si=document.querySelector('input.hsut[data-sd="'+nd+'"]');if(si)si.focus()}return}
     if(b.dataset.hsux){(HX[nd]=HX[nd]||{}).su=false;delete hDay(nd).su;drawHours();hSave(nd);return}
@@ -2429,7 +2456,7 @@ function loadSettings(){
   Promise.all([call('adminGetSettings',APIN),call('adminGetCny',APIN)]).then(function(rs){
     var s=rs[0],cy=rs[1];
     var box='<div style="border:1px solid #dde3f3;border-radius:12px;padding:14px;margin-top:12px">';
-    $('a-settings').innerHTML='<h3 style="margin-top:0">設定</h3><div class="stabs"><span data-st="gen"><i>📅</i>每月<br>假表</span><span data-st="term"><i>🧧</i>過年<br>寒暑假</span><span data-st="hours"><i>⏱️</i>工作<br>時數</span><span data-st="bonus"><i>⭐</i>特殊日</span><span data-st="flex"><i>🗓️</i>彈休</span><span data-st="card"><i>💬</i>LINE<br>卡片</span><span data-st="xp"><i>📤</i>匯出</span><span data-st="misc"><i>🕘</i>班別<br>提示語</span></div><div data-sp="gen">'+
+    $('a-settings').innerHTML='<h3 style="margin-top:0">設定</h3><div class="stabs"><span data-st="gen"><i>📅</i>每月<br>假表</span><span data-st="term"><i>🧧</i>過年<br>寒暑假</span><span data-st="hours"><i>⏱️</i>工作<br>時數</span><span data-st="bonus"><i>⭐</i>特殊日</span><span data-st="flex"><i>🗓️</i>彈休</span><span data-st="card"><i>💬</i>LINE<br>卡片</span><span data-st="xp"><i>📤</i>匯出</span><span data-st="misc"><i>👀</i>員工頁<br>班別提示</span></div><div data-sp="gen">'+
       '<div class="gsec" style="--c:#2f4fd0;--c1:#eef2ff"><div class="gsh"><div class="gic">📅</div><div><b>每月填假日期</b><small>員工在這段日子填「下個月」的假，過了要改走申請</small></div></div><div class="gsb">'+
       '<div class="grange"><div class="gnum"><span>每月</span><input id="s_from" type="number" min="1" max="31" value="'+s.from+'"><span>號</span></div><span class="garr">→</span><div class="gnum"><input id="s_to" type="number" min="1" max="31" value="'+s.to+'"><span>號</span></div></div>'+
       '<div class="gtip" id="s_ex"></div><div class="gbtnr"><button class="p gbtn" id="s_save">儲存填假日期</button></div></div></div>'+
@@ -2467,7 +2494,7 @@ function loadSettings(){
             pickSecHtml(s,'xg'+g[0],g[1]+'假表傳給哪位主管','可以勾一位或多位；都不勾＝傳給你',c.to,'儲存接收主管')}).join('')+
       '</div></div>'+
       '<div id="xtplset">'+LDH+'</div>'+
-      '</div><div data-sp="misc" class="hide">'+
+      '</div><div data-sp="misc" class="hide">'+staffTabsHtml(s)+
       '<div class="gsec" style="--c:#0891b2;--c1:#ecfeff"><div class="gsh"><div class="gic">💬</div><div><b>提示語</b><small>員工畫面上的說明文字。假表：員工第一次打開某個月時最上面看到的話，寫 {截止日} 會換成截止日期。預設的字已經填好，可以直接改幾個字；整格清空＝恢復系統預設</small></div></div><div class="gsb">'+
       '<div class="grow gcol"><span class="gt"><b>每月假表</b></span><textarea id="s_tip1" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tip1:'')+'">'+esc(s.tips&&s.tips.tip1||(s.tipDef&&s.tipDef.tip1)||'')+'</textarea></div>'+
       '<div class="grow gcol"><span class="gt"><b>過年假表</b></span><textarea id="s_tipc" class="ginp" rows="3" placeholder="'+esc(s.tipDef?s.tipDef.tipCny:'')+'">'+esc(s.tips&&s.tips.tipCny||(s.tipDef&&s.tipDef.tipCny)||'')+'</textarea></div>'+
@@ -2513,6 +2540,7 @@ function loadSettings(){
     $('v_save').onclick=function(){busy(this);call('adminSaveVac',APIN,{wf:$('v_wf').value,wt:$('v_wt').value,sf:$('v_sf').value,st:$('v_st').value,term:1,pd:$('v_pd').value,qd:$('v_qd').value}).then(function(r){$('vacst').innerHTML=vacStTxt(r);toast('已儲存寒暑假詢問和新學期可上班時間期限')}).catch(err)};
     mustBind(s.must);   // 必休通知人員
     splitBind();   // 兩頭班津貼人員
+    staffTabsBind();   // 員工頁分頁
     pickBind('co','adminSetHoursCoList',function(r){return r.length?'已儲存：'+r.length+' 人以公司計算時數為主':'已儲存：大家都要自己回報時數'});   // 以公司計算時數為主
     [['night','夜櫃'],['chef','廚師']].forEach(function(g){var k=g[0],cb=$('xg_on_'+k);if(!cb)return;   // 夜櫃、廚師假表：匯出開關＋接收主管
       var names=function(){return[].slice.call(document.querySelectorAll('input[data-pkxg'+k+']')).filter(function(c){return c.checked}).map(function(c){return c.getAttribute('data-pkxg'+k)})};
