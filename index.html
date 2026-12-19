@@ -19,6 +19,12 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
+<script>var BUILD='202612191100';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
+fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
+if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
+if(document.getElementById('vnewBn'))return;var b=document.createElement('div');b.id='vnewBn';b.innerHTML='有新版本 <button>點這裡更新</button>';b.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10000;background:#1d2433;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:15px;display:flex;gap:10px;align-items:center;white-space:nowrap';var bt=b.querySelector('button');bt.style.cssText='border:0;border-radius:8px;padding:7px 12px;background:#2f4fd0;color:#fff;font-weight:700;font-size:15px';bt.onclick=function(){sessionStorage.setItem('vtoast','1');go(m[1])};document.body.appendChild(b)}).catch(function(){})}
+chk(true);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk(false)})})();</script>
 <style>
 *{box-sizing:border-box}
 body{font-family:-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0;background:#f3f5fa;color:#1d2433;font-size:14px}
@@ -2588,6 +2594,6 @@ function loadSettings(){
   window.showPwa=function(){if(box.dataset.ready&&!localStorage.getItem('pwaX'))box.classList.remove('hide')};
 })();
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
 </body>
 </html>
