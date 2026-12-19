@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612192342';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612192348';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -664,8 +664,10 @@ if(TOKEN){
 }else{show('login');claimPending()}
 $('brefresh').onclick=function(){pfClear();enterStaff()};   /* 重新整理：不用預先讀好的，一定重讀 */
 /* ---- 打字時看得到輸入欄：任何輸入框一點下去，等手機鍵盤出來後，把它捲到鍵盤上面、也不要被下面浮著的統計列／儲存鍵或上面的測試提示條蓋住 ---- */
+/* 時數小幫手放大（CSS zoom）時：iPhone Safari（和舊版 Chrome）回報的位置是「沒放大」的數字，要乘回放大倍數才是畫面上真正的位置；新版 Chrome 已經是真正位置（倍數算出來＝1） */
+function zRect(el){var r=el.getBoundingClientRect(),z=el.closest&&el.closest('.hzm');if(!z)return r;var w=z.getBoundingClientRect().width,cw=z.parentElement?z.parentElement.clientWidth:0,f=w>0&&cw>0?cw/w:1;if(Math.abs(f-1)<0.03)return r;return{top:r.top*f,bottom:r.bottom*f,left:r.left*f,right:r.right*f,height:r.height*f,width:r.width*f}}
 function kbdFix(){var el=document.activeElement;if(!el||!/^(INPUT|TEXTAREA)$/.test(el.tagName)||/^(checkbox|radio|color|file|range|button|submit)$/.test(el.type))return;
-  var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,ot=vv?vv.offsetTop:0,bx=el.closest('.hnlt,.hnsu')||el,r=el.getBoundingClientRect(),rb=bx.getBoundingClientRect(),lim=vh-12,top=8;   // 在「實際上班時間」框裡：整個框（含儲存鍵）都要露出來
+  var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,ot=vv?vv.offsetTop:0,bx=el.closest('.hnlt,.hnsu')||el,r=zRect(el),rb=zRect(bx),lim=vh-12,top=8;   // 在「實際上班時間」框裡：整個框（含儲存鍵）都要露出來
   [].forEach.call(document.querySelectorAll('.hfoot,.sticky.svb,#testBn'),function(f){if(f.contains(el))return;var q=f.getBoundingClientRect();if(!q.height||getComputedStyle(f).display==='none'||getComputedStyle(f).position!=='fixed')return;
     if(f.id==='testBn'){top=Math.max(top,q.bottom-ot+8);return}var t2=q.top-ot;if(t2>vh*0.4&&t2<lim)lim=t2-8});   // 下面浮著的東西：輸入框要在它上面
   var b=Math.max(r.bottom,rb.bottom)-ot,tp=r.top-ot,d=0;if(b>lim)d=Math.min(b-lim,tp-top);else if(tp<top)d=tp-top;if(Math.abs(d)>2)window.scrollBy(0,d)}
@@ -1610,7 +1612,7 @@ function hSvH(d){return hIsSaved(d)?'':'<button class="p" data-hdsv="'+d+'">儲�
 /* 畫面正中央大大的「✓ 已儲存」，1.6 秒後淡掉 */
 function ctoast(t1,t2,warn){var e=$('ctoast');if(!e){e=document.createElement('div');e.id='ctoast';document.body.appendChild(e)}e.innerHTML='<b>'+(warn?'⚠️ ':'✓ ')+esc(t1)+'</b>'+(t2?'<small>'+esc(t2)+'</small>':'');e.classList.toggle('warn',!!warn);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},warn?2200:1600)}   // 提醒（橘色）多停一下
 /* 那天捲到畫面最上面（測試提示條下面） */
-function hTop(d){var el=$('hd'+d);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-(document.body.classList.contains('testing')?58:8);if(Math.abs(window.scrollY-y)>4)window.scrollTo({top:y,behavior:'auto'})}
+function hTop(d){var el=$('hd'+d);if(!el)return;var y=zRect(el).top+window.scrollY-(document.body.classList.contains('testing')?58:8);if(Math.abs(window.scrollY-y)>4)window.scrollTo({top:y,behavior:'auto'})}
 /* 時數小幫手還有幾天改了沒存；離開前提醒（換月份、切分頁、回管理頁、登出、關網頁） */
 function hUnsaved(){if(!HR||!HR.edit||!$('hoursCard')||$('hoursCard').classList.contains('hide')&&!$('st-hours').classList.contains('on'))return 0;var n=0;for(var d=1;d<=HR.days;d++)if(!hIsSaved(d))n++;return n}
 function hLeaveOk(){var n=hUnsaved();return!n||confirm('還有 '+n+' 天的時數改了沒按「儲存」，離開就不會存。\n確定要離開嗎？（按「取消」留下來存）')}
@@ -1669,7 +1671,7 @@ function hSave(d,force){var r=HR.data[d]||{s:[],n:''};if(!force){hBtn(d);return}
   return call('saveMyHours',TOKEN,HR.ym,+d,segs,r.n||'',!!r.p,ex).then(function(){var s=$('hSt');if(s)s.textContent='✓ 已儲存';(HX[d]=HX[d]||{}).saved=hSnap(d);hBtn(d);return true}).catch(function(e){var s=$('hSt');if(s)s.textContent='';alert('沒有存到：'+e.message)})}
 function hGo(d){if(!$('hd'+d)){HF='all';drawHours()}
   var r=HR.data[d];if(HR.edit&&!HR.off[d]&&(!r||!r.s.length)){hDay(d).s.push(HR.night?[HR.night.seg[0],HR.night.seg[1],'']:['','','']);drawHours()}   // 夜櫃：預設大夜班 22:30～06:30，選館別就存
-  var el=$('hd'+d);window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-(document.body.classList.contains('testing')?58:8),behavior:'auto'});   // 點日期：那天捲到畫面最上面（測試提示條下面）
+  var el=$('hd'+d);window.scrollTo({top:zRect(el).top+window.scrollY-(document.body.classList.contains('testing')?58:8),behavior:'auto'});   // 點日期：那天捲到畫面最上面（測試提示條下面）
   el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
   setTimeout(function(){var i=el.querySelector('input.htm');if(i&&!i.value)i.focus({preventScroll:true})},500)}
 function hSet(t,v){var d=t.dataset.d,i=+t.dataset.i,k=t.dataset.k;hDay(d).s[i][+k]=v;t.classList.remove('bad');if(HR.night&&i===0)delete hDay(d).lt;   // 夜櫃改了實際時間：舊的自填時數不用了
@@ -1698,7 +1700,7 @@ function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&
     var nd=b.dataset.hlt||b.dataset.hltx||b.dataset.hsu||b.dataset.hsux;
     var hRst=function(dd){var rr=hDay(dd),N=HR.night.seg,ch=!!rr.lt||(rr.s[0]&&(rr.s[0][0]!==N[0]||rr.s[0][1]!==N[1]));delete rr.lt;if(rr.s[0]){rr.s[0][0]=N[0];rr.s[0][1]=N[1]}return ch};   // 改回預設大夜班
     if(b.dataset.hlt){var X=HX[nd]=HX[nd]||{};if(X.lt){X.lt=false;drawHours();return}X.lt=true;   // 再按一次＝收起來（時間不變；要恢復預設按「改回預設」）
-     drawHours();var rw=$('hd'+nd);if(rw)window.scrollTo(0,rw.getBoundingClientRect().top+window.scrollY-(document.body.classList.contains('testing')?58:8));   // 那天捲到畫面最上面，鍵盤出來才不會擋住
+     drawHours();var rw=$('hd'+nd);if(rw)window.scrollTo(0,zRect(rw).top+window.scrollY-(document.body.classList.contains('testing')?58:8));   // 那天捲到畫面最上面，鍵盤出來才不會擋住
      var li=document.querySelector('.hnlt input.htm[data-d="'+nd+'"]');if(li)li.focus({preventScroll:true});return}
     if(b.dataset.hdsv){var vd=b.dataset.hdsv,rv=hDay(vd),s0=rv.s[0],ins=document.querySelectorAll('#hd'+vd+' .hnlt input.htm'),okk=true;   // 每天唯一的儲存鍵（夜櫃「和預設時數不同？」打開時，連裡面填的時間一起存、收起來）
       [].forEach.call(ins,function(i,k){var v=i.value.trim(),p=/^\d\d:\d\d$/.test(v)?v:hParse(v);if(!p){i.classList.add('bad');okk=false}else{i.value=p;if(s0){s0[k]=p;delete rv.lt}}});
