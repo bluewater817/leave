@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612191119';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612191154';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -105,7 +105,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .hnx{margin-top:8px;display:flex;flex-direction:column;gap:8px}.hnxb{display:flex;flex-wrap:wrap;gap:6px}.hnxb button{flex:1 1 200px;padding:9px 10px;border-radius:10px;border:1.5px dashed #94a3b8;background:#fff;color:#334155;font-weight:700;font-size:14px;cursor:pointer;text-align:left}.hnxb button.on{border-style:solid;border-color:#2f4fd0;background:#eef2ff;color:#1e3a8a}
 .hnlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff7e6;border:1px solid #fcd9a0;border-radius:10px;padding:8px 10px;font-size:14px;color:#92400e}.hnlt input.htm{width:78px;min-width:60px;flex:0 1 78px}.stt{overflow-x:auto}.stt table{border-collapse:collapse;width:100%;font-size:13px}.stt th,.stt td{border-bottom:1px solid #e5e7eb;padding:7px 3px;text-align:center}.stt th{font-size:12px;color:#475569;font-weight:700;line-height:1.25}.stt td:first-child,.stt th:first-child{text-align:left;white-space:nowrap;font-weight:700;color:#1e293b}.stt input{width:20px;height:20px;accent-color:#0f766e}
 .hdsv{display:flex;justify-content:flex-end;margin-top:10px}.hdsv button{min-width:110px;padding:9px 22px;border-radius:10px;font-size:15px;font-weight:800}.hdsv:empty{display:none}
-#ctoast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) scale(.9);z-index:10001;background:rgba(22,163,74,.96);color:#fff;border-radius:18px;padding:18px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:80vw}#ctoast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#ctoast b{display:block;font-size:24px}#ctoast small{display:block;font-size:14px;margin-top:6px;opacity:.95}
+#ctoast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) scale(.9);z-index:10001;background:rgba(22,163,74,.96);color:#fff;border-radius:18px;padding:18px 26px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:80vw}#ctoast.warn{background:rgba(234,88,12,.97)}#ctoast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#ctoast{min-width:260px;box-sizing:border-box}#ctoast b{display:block;font-size:24px;white-space:nowrap}#ctoast small{display:block;font-size:14px;margin-top:6px;opacity:.95}
 .hnlt .hntip{flex-basis:100%;font-size:13px;color:#92400e;opacity:.85}
 .hnlt .hnlb{flex-basis:100%;display:flex;justify-content:flex-start;align-items:center;margin-top:4px}.hnlt .hns{padding:6px 16px;border-radius:8px;border:0;background:#2f4fd0;color:#fff;font-weight:800;font-size:14px;cursor:pointer}.hnlt .hx{width:auto;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;color:#92400e;border:1px solid #f0c27b;background:#fff}
 .hnseg .hnt{flex:1;font-size:15px;color:#1e293b}.hnseg .hnt b{font-size:19px;letter-spacing:.5px}.hndf{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fde68a;color:#92400e;font-size:12px;font-weight:700;vertical-align:2px}
@@ -1575,7 +1575,7 @@ var HSNAP0='[[],0,null,"",false]';
 function hIsSaved(d){var s=hSnap(d),v=HX[d]&&HX[d].saved;return v?v===s:s===HSNAP0}   // 從來沒存過、也沒有內容＝不用存
 function hSvH(d){return hIsSaved(d)?'':'<button class="p" data-hdsv="'+d+'">儲存</button>'}   // 存好＝按鈕消失；還沒存或改過＝儲存鍵
 /* 畫面正中央大大的「✓ 已儲存」，1.6 秒後淡掉 */
-function ctoast(t1,t2){var e=$('ctoast');if(!e){e=document.createElement('div');e.id='ctoast';document.body.appendChild(e)}e.innerHTML='<b>✓ '+esc(t1)+'</b>'+(t2?'<small>'+esc(t2)+'</small>':'');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1600)}
+function ctoast(t1,t2,warn){var e=$('ctoast');if(!e){e=document.createElement('div');e.id='ctoast';document.body.appendChild(e)}e.innerHTML='<b>'+(warn?'⚠️ ':'✓ ')+esc(t1)+'</b>'+(t2?'<small>'+esc(t2)+'</small>':'');e.classList.toggle('warn',!!warn);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},warn?2200:1600)}   // 提醒（橘色）多停一下
 /* 那天捲到畫面最上面（測試提示條下面） */
 function hTop(d){var el=$('hd'+d);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-(document.body.classList.contains('testing')?58:8);if(Math.abs(window.scrollY-y)>4)window.scrollTo({top:y,behavior:'auto'})}
 function hBtn(d){var c=$('hdsv'+d);if(!c)return;var b=c.querySelector('button');if(b&&b.disabled)return;c.innerHTML=hSvH(d)}
@@ -1664,9 +1664,9 @@ function hFix(e){var t=e.target;if(t&&t.dataset&&t.dataset.hlt2&&t.isConnected&&
      var li=document.querySelector('.hnlt input.htm[data-d="'+nd+'"]');if(li)li.focus({preventScroll:true});return}
     if(b.dataset.hdsv){var vd=b.dataset.hdsv,rv=hDay(vd),s0=rv.s[0],ins=document.querySelectorAll('#hd'+vd+' .hnlt input.htm'),okk=true;   // 夜櫃每天唯一的儲存鍵（「和預設時數不同？」打開時，連裡面填的時間一起存，然後收起來）
       [].forEach.call(ins,function(i,k){var v=i.value.trim(),p=/^\d\d:\d\d$/.test(v)?v:hParse(v);if(!p){i.classList.add('bad');okk=false}else{i.value=p;if(s0){s0[k]=p;delete rv.lt}}});
-      if(!okk){toast('時間格式不對，請打 4 個數字，例 2300');return}
-      if(s0&&s0[0]===s0[1]){toast('上班和下班時間一樣');return}
-      if(s0&&hMin(s0[0],s0[1])>0&&!s0[2]){toast('請先選在哪一館（雙／企）');var hl=b.closest('.hday').querySelector('.hhl');if(hl)hl.classList.add('need');return}
+      if(!okk){ctoast('時間格式不對','請打 4 個數字，例 2300',1);return}
+      if(s0&&s0[0]===s0[1]){ctoast('上班和下班時間一樣','請再確認時間',1);return}
+      if(s0&&hMin(s0[0],s0[1])>0&&!s0[2]){ctoast('請先選館別','點「雙」或「企」再按儲存',1);var hl=b.closest('.hday').querySelector('.hhl');if(hl)hl.classList.add('need');return}
       if(ins.length){(HX[vd]=HX[vd]||{}).lt=false;drawHours()}
       var pv=hSave(vd,true);if(!pv)return;var b1=document.querySelector('[data-hdsv="'+vd+'"]')||b;b1.disabled=true;b1.textContent='儲存中…';
       pv.then(function(ok){var b2=document.querySelector('[data-hdsv="'+vd+'"]')||b1;b2.disabled=false;if(!ok){b2.textContent='儲存';return}hBtn(vd);ctoast('已儲存',HR.m+'/'+vd+(s0?' 大夜班 '+s0[0]+'～'+s0[1]:'')+'，'+hFmt(hDayMin(vd))+' 小時')});return}
