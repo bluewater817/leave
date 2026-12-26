@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612270017';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612270036';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -106,7 +106,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .dun{margin-top:8px;border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.5}.dun small{display:block;color:#667;font-size:12px}.dun button{margin:6px 0 0;width:auto;padding:6px 12px;font-size:13px}
 .dun.bad{background:#fff4e5;border:1px solid #f5c27a;color:#8a4b00}.dun.ask{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3}.dun.ok{background:#ecfdf3;border:1px solid #a7e3c0;color:#166534}
 .duht{display:flex;gap:8px;margin:0 0 10px}.duht button{flex:1;margin:0;padding:12px 0;border-radius:14px;border:2px solid #d5dbea;background:#fff;color:#667;font-size:18px;font-weight:800}.duht button.on{background:#2f4fd0;border-color:#2f4fd0;color:#fff}
-.duhl{flex:none;background:#2f4fd0;color:#fff;border-radius:10px;padding:7px 10px;font-weight:800}.duoth{margin-top:6px;font-size:12.5px;color:#99a}
+.dupre{margin-top:6px;font-size:12.5px;color:#b45309;background:#fff7ed;border-radius:8px;padding:4px 8px}.dusum #duAll{float:right;width:auto;margin:-4px 0 0;padding:6px 12px;font-size:13px}.duhl{flex:none;background:#2f4fd0;color:#fff;border-radius:10px;padding:7px 10px;font-weight:800}.duoth{margin-top:6px;font-size:12.5px;color:#99a}
 .dusum{margin:10px 2px;font-size:13.5px;color:#556}.duRow .dun0{border-radius:8px;padding:2px 10px;font-weight:800}.duRow .hdh small{color:#889;margin-left:4px}
 .duaddp select{width:100%;margin:6px 0 0;padding:10px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;color:#2f4fd0;font-weight:700}
 .dutw{overflow-x:auto;margin-top:6px}.dutb{width:100%;border-collapse:collapse;font-size:13px}.dutb th,.dutb td{border-bottom:1px solid #eef0f5;padding:6px 5px;text-align:center;white-space:nowrap}.dutb th{background:#f5f7fd;color:#556}.dutb tr.sub td{background:#eef2ff;font-weight:800}.dutb tr.all td{background:#fef3c7;font-weight:800}.dutb td.l{text-align:left}
@@ -1679,7 +1679,7 @@ function drawHours(){
 function duEm(d,h){return Math.max(0,hCalc(HR.data[d]).hall[h]||0)}   // 員工自己記的那館時數（畫面上現在的，還沒存也算）
 function duNoteH(d){var X=HR.duty&&HR.duty[d];if(!X)return'';var tol=HR.dutyTol||0;
   return Object.keys(X).sort().map(function(h){var x=X[h],em=duEm(d,h),df=Math.abs(em-x.sup);
-    if(x.dec)return'<div class="dun ok">✓ '+esc(h)+'館：周副確認以'+(x.dec==='員工'?'你記的':'主管記的 <b>'+hFmt(x.sup)+'</b> 小時')+'為準</div>';
+    if(x.dec)return'<div class="dun ok">✓ '+esc(h)+'館：'+esc(x.decBy||'周副')+' 確認以'+(x.dec==='員工'?'你記的':'主管記的 <b>'+hFmt(x.sup)+'</b> 小時')+'為準</div>';
     if(x.ask)return'<div class="dun ask">⏳ '+esc(h)+'館：已請周副確認（主管記 <b>'+hFmt(x.sup)+'</b> 小時，你記 <b>'+hFmt(x.emp)+'</b> 小時）'+(x.why?'<small>你的說明：'+esc(x.why)+'</small>':'')+'</div>';
     if(df<=tol)return'<div class="dun ok">✓ '+esc(h)+'館：已經和主管記的一樣了</div>';
     return'<div class="dun bad">⚠️ '+esc(h)+'館：主管記 <b>'+hFmt(x.sup)+'</b> 小時，你記 <b>'+hFmt(em)+'</b> 小時（差 '+Math.round(df)+' 分鐘）<small>記錯就直接改下面的時間（館別也要選對）、按儲存；覺得自己沒記錯再按 →</small>'+(HR.edit?'<button class="g" data-duask="'+d+'|'+esc(h)+'">請周副確認</button>':'')+'</div>'}).join('')}
@@ -1690,17 +1690,18 @@ function duAskBind(){[].forEach.call(document.querySelectorAll('#hoursCard [data
 /* ---- 時數表（周副 12/26；12/27 分雙／企兩個分頁）：當班主管幫那天在這一館上班的人記上下班時間；看不到員工自己記的，系統會自己核對 ----
  * DU＝後台給的那一天那一館；DUX[姓名]＝畫面上正在改的時段 [[上,下]]；DUH＝現在看哪一館（記在這支手機） */
 var DU=null,DUX={},DUH='';try{DUH=localStorage.getItem('duh')||''}catch(e){}
-function loadDuty(ds,hl){ld('dutyCard');if(hl)DUH=hl;call('getDutyDay',TOKEN,ds||(DU&&DU.ds)||'',DUH||'').then(function(r){DU=r;DUH=r.hall;try{localStorage.setItem('duh',DUH)}catch(e){}DUX={};r.list.forEach(function(p){DUX[p.name]=(p.s||[]).map(function(s){return s.slice()})});drawDuty()}).catch(function(e){$('dutyCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
+function loadDuty(ds,hl){ld('dutyCard');if(hl)DUH=hl;call('getDutyDay',TOKEN,ds||(DU&&DU.ds)||'',DUH||'').then(function(r){DU=r;DUH=r.hall;try{localStorage.setItem('duh',DUH)}catch(e){}DUX={};r.list.forEach(function(p){DUX[p.name]=((p.s&&p.s.length?p.s:p.pre)||[]).map(function(s){return s.slice()})});drawDuty()}).catch(function(e){$('dutyCard').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function duP(nm){return(DU.list||[]).filter(function(p){return p.name===nm})[0]}
 function duClean(S){return(S||[]).filter(function(s){return s[0]||s[1]}).map(function(s){return[s[0]||'',s[1]||'']})}
 function duSaved(p){return JSON.stringify(duClean(DUX[p.name]))===JSON.stringify(duClean(p.s))}
 function duMin(S){var t=0;(S||[]).forEach(function(s){t+=hMin(s[0],s[1])});return t}
-function duUnsaved(){if(!DU||!DU.edit)return 0;return DU.list.filter(function(p){return!duSaved(p)}).length}
+function duPreOnly(p){return!(p.s&&p.s.length)&&p.pre&&p.pre.length&&JSON.stringify(duClean(DUX[p.name]))===JSON.stringify(duClean(p.pre))}   // 只是先帶班表的時間、沒動過
+function duUnsaved(){if(!DU||!DU.edit)return 0;return DU.list.filter(function(p){return!duSaved(p)&&!duPreOnly(p)}).length}
 function duLeaveOk(){var n=duUnsaved();return!n||confirm('還有 '+n+' 個人的時數改了沒按「儲存」，離開就不會存。\n確定要離開嗎？')}
 window.addEventListener('beforeunload',function(e){if(duUnsaved()&&!$('dutyCard').classList.contains('hide')){e.preventDefault();e.returnValue=''}});
 function duOthH(p){var o=p.oth||{},ks=Object.keys(o);return ks.length?'<div class="duoth">'+ks.map(function(h){return esc(h)+' 已記 '+hFmt(o[h].m)+' 小時'+(o[h].by?'（'+esc(o[h].by)+'）':'')}).join('、')+'</div>':''}
 function duRowH(p){var R=DU,S=DUX[p.name]||[],t=duMin(S),dis=R.edit?'':' disabled',nm=esc(p.name),h='';
-  h+='<div class="hday duRow'+(p.s&&p.s.length?' w':'')+'" data-dur="'+nm+'"><div class="hdh"><span class="c dun0" style="background:'+esc(p.bg||'#eef2ff')+';color:'+esc(p.fg||'#000')+'">'+nm+'</span><small>'+esc(p.dept)+(p.cell?'｜假表 '+esc(p.cell):'')+'</small><span class="htot'+(t?'':' z')+'">'+(t?hFmt(t)+' 小時':'0')+'</span></div>'+duOthH(p)+'<div class="hsegs">';
+  h+='<div class="hday duRow'+(p.s&&p.s.length?' w':'')+'" data-dur="'+nm+'"><div class="hdh"><span class="c dun0" style="background:'+esc(p.bg||'#eef2ff')+';color:'+esc(p.fg||'#000')+'">'+nm+'</span><small>'+esc(p.dept)+(p.cell?'｜假表 '+esc(p.cell):'')+'</small><span class="htot'+(t?'':' z')+'">'+(t?hFmt(t)+' 小時':'0')+'</span></div>'+duOthH(p)+(R.edit&&!(p.s&&p.s.length)&&p.pre&&p.pre.length?'<div class="dupre">先帶班表的時間，'+(duPreOnly(p)?'對的話按「儲存」；有提早走或加班就先改':'改過了，按「儲存」')+'（沒按儲存不算數）</div>':'')+'<div class="hsegs">';
   S.forEach(function(s,k){var x=hMin(s[0],s[1]);
     h+='<div class="hseg"><span class="duhl">'+esc(R.hall)+'</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s[0])+'" data-dun="'+nm+'" data-dui="'+k+'" data-duk="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s[1])+'" data-dun="'+nm+'" data-dui="'+k+'" data-duk="1"'+dis+'><span class="hh">'+(x?hFmt(x)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-dudel="'+k+'" data-dun="'+nm+'" title="刪除這段">✕</button>':'')+'</div>'});
   h+='</div>';
@@ -1712,7 +1713,8 @@ function drawDuty(){var R=DU,h='',done=R.list.filter(function(p){return p.s&&p.s
   h+='<div class="hmh"><button class="g mnv" id="duPrev"'+(R.prev?'':' disabled')+'>‹ 前一天</button><h3>'+esc(R.label)+'</h3><button class="g mnv" id="duNext"'+(R.next?'':' disabled')+'>後一天 ›</button></div>';
   h+='<div class="htip" style="margin-top:4px">'+(R.edit?'這裡是<b>'+esc(R.hall)+'</b>的時數表：只記在'+esc(R.hall)+'上班的時間，直接打 4 個數字（例 0630），記完按那個人右下角的「<b>儲存</b>」。同一個人兩館都上，另一館的主管會在另一個分頁記。這一天<b>當天和隔天</b>都可以記；你看不到員工自己記的，系統會自己核對。':'這一天已經過了可以記的時間（當天和隔天），只能看；要改請找周副。')+'</div>';
   if(!R.rh)h+='<div class="banner warn" style="margin-top:8px">這天的班表還沒核對過，不知道誰在'+esc(R.hall)+'，先列出假表上有排班的人；不是在這館上班的不用填。</div>';
-  h+='<div class="dusum">'+esc(R.hall)+'　已記 <b>'+done+'</b> / '+R.list.length+' 人</div>';
+  var nsv=R.edit?R.list.filter(function(p){return!duSaved(p)}).length:0;
+  h+='<div class="dusum">'+esc(R.hall)+'　已記 <b>'+done+'</b> / '+R.list.length+' 人'+(nsv?'<button class="p" id="duAll">全部儲存（'+nsv+' 人）</button>':'')+'</div>';
   h+=R.list.length?R.list.map(duRowH).join(''):'<div class="muted" style="padding:14px 4px">班表這天沒有人排在'+esc(R.hall)+'。</div>';
   if(R.edit&&R.others.length)h+='<div class="duaddp"><select id="duAddSel"><option value="">＋ 加人（班表沒排在'+esc(R.hall)+'、臨時來支援的）</option>'+R.others.map(function(o){return'<option value="'+esc(o.name)+'">'+esc(o.dept+'　'+o.name+(o.cell?'（假表 '+o.cell+'）':''))+'</option>'}).join('')+'</select></div>';
   $('dutyCard').innerHTML=h;duBind()}
@@ -1735,6 +1737,9 @@ function duBind(){var R=DU,C=$('dutyCard');
   [].forEach.call(C.querySelectorAll('[data-duadd]'),function(b){b.onclick=function(){var nm=b.dataset.duadd,p=duP(nm),N=R.night||{},S=DUX[nm]=DUX[nm]||[],ng=p&&p.dept===N.dept&&!S.length;S.push(ng?[N.seg[0],N.seg[1]]:['','']);drawDuty();
     var el=document.querySelector('#dutyCard [data-dur="'+nm+'"]'),ins=el&&el.querySelectorAll('input.htm');if(ins&&ins.length&&!ng)ins[ins.length-2].focus()}});   // 夜櫃：第一段先帶大夜班 22:30～06:30
   duSvBind(C);
+  if($('duAll'))$('duAll').onclick=function(){var b=this,L=R.list.filter(function(p){return!duSaved(p)}),bad=L.filter(function(p){return duClean(DUX[p.name]).some(function(s){return!hParse(s[0])||!hParse(s[1])})});if(bad.length)return alert(bad.map(function(p){return p.name}).join('、')+' 的時間沒填完整（要像 06:30），先改好再全部儲存');
+    if(!confirm('把這 '+L.length+' 個人的'+R.hall+'時數一起儲存？\n'+L.map(function(p){var S=duClean(DUX[p.name]);return p.name+'　'+(S.length?S.map(function(s){return s[0]+'～'+s[1]}).join('、'):'（清掉）')}).join('\n')))return;b.disabled=true;b.textContent='儲存中…';
+    var i=0,next=function(){if(i>=L.length){drawDuty();ctoast('已儲存',L.length+' 人');return}var p=L[i++],S=duClean(DUX[p.name]);call('saveDutyDay',TOKEN,R.ds,p.name,S,R.hall).then(function(r){p.s=S.map(function(s){return s.slice()});p.by=S.length?r.by:'';p.at=S.length?r.at:'';p.m=r.m;next()}).catch(function(e){drawDuty();alert(p.name+'：'+e.message)})};next()};   // 一個一個存，存完再重畫
   if($('duAddSel'))$('duAddSel').onchange=function(){var nm=this.value;if(!nm)return;var i=-1;R.others.forEach(function(o,j){if(o.name===nm)i=j});var o=R.others.splice(i,1)[0];
     R.list.push({name:o.name,dept:o.dept,bg:'',fg:'',cell:o.cell,s:[],m:0,by:'',at:'',oth:{}});DUX[o.name]=[['','']];drawDuty();var el=document.querySelector('#dutyCard [data-dur="'+o.name+'"]');if(el){el.scrollIntoView({block:'center'});var x=el.querySelector('input.htm');if(x)x.focus()}}}
 function hSave(d,force){var r=HR.data[d]||{s:[],n:''};if(!force){hBtn(d);return}   // 改了先不存，按那天的「儲存」才存
@@ -1871,7 +1876,7 @@ function loadHoursAdmin(ym){ld('a-hours');call('adminHours',APIN,ym||(AH&&AH.ym)
 var AD=null,ADO={};
 function loadDutyAdmin(ym){if(!$('ahDuty'))return;$('ahDuty').innerHTML='<div class="muted" style="margin:6px 0">時數表核對讀取中…</div>';call('adminDuty',APIN,ym).then(function(r){AD=r;drawDutyAdmin()}).catch(function(e){$('ahDuty').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function drawDutyAdmin(){var R=AD,el=$('ahDuty');if(!el||!R)return;var ask=R.list.filter(function(x){return x.ask&&!x.dec}),bad=R.list.filter(function(x){return x.bad&&!x.ask&&!x.dec}),dec=R.list.filter(function(x){return x.dec}),P=R.report,HL=P.halls||['雙','企'];
-  var it=function(x,btn){return'<div class="duas"><b>'+esc(x.name)+'</b><span>'+esc(fmtRS(x.ds,x.ds))+'　'+esc(x.h||'')+'館</span><span>主管（'+esc(x.by)+'）<b>'+hFmt(x.sup)+'</b>　員工 <b>'+hFmt(x.emp)+'</b>　差 '+Math.round(x.diff)+' 分</span>'+(btn?'<span style="flex:1"></span><button class="g" data-add="'+esc(x.name)+'|'+x.ds+'|主管|'+esc(x.h||'')+'">用主管的</button><button class="g" data-add="'+esc(x.name)+'|'+x.ds+'|員工|'+esc(x.h||'')+'">用員工的</button>':x.dec?'<span class="muted">→ 用'+esc(x.dec)+'的</span>':x.told?'<span class="muted">已通知員工</span>':'<span class="muted">今晚 21 點通知</span>')+(x.why?'<small>員工說明：'+esc(x.why)+'</small>':'')+'</div>'};
+  var it=function(x,btn){return'<div class="duas"><b>'+esc(x.name)+'</b><span>'+esc(fmtRS(x.ds,x.ds))+'　'+esc(x.h||'')+'館</span><span>主管（'+esc(x.by)+'）<b>'+hFmt(x.sup)+'</b>　員工 <b>'+hFmt(x.emp)+'</b>　差 '+Math.round(x.diff)+' 分</span>'+(btn?'<span style="flex:1"></span><button class="g" data-add="'+esc(x.name)+'|'+x.ds+'|主管|'+esc(x.h||'')+'">用主管的</button><button class="g" data-add="'+esc(x.name)+'|'+x.ds+'|員工|'+esc(x.h||'')+'">用員工的</button>':x.dec?'<span class="muted">→ 用'+esc(x.dec)+'的（'+esc(x.decBy||'周副')+' 確認）</span>':x.told?'<span class="muted">已通知員工</span>':'<span class="muted">今晚 21 點通知</span>')+(x.why?'<small>員工說明：'+esc(x.why)+'</small>':'')+'</div>'};
   var h='<div class="gsec" style="--c:#7c3aed;--c1:#f5f3ff;margin:0 0 12px"><div class="gsh"><div class="gic">🧾</div><div><b>時數表核對</b><small>時數表（當班主管記的）和員工自己記的，同一天同一館差超過 '+R.tol+' 分鐘就列在這裡（設定 → 工作時數 可以改）。這個月主管記了 '+R.recs+' 筆。</small></div></div><div class="gsb">';
   h+='<div class="grow gcol"><span class="gt"><b>請周副確認（'+ask.length+'）</b><small>員工覺得自己沒記錯，請你決定用誰的；決定後會用 LINE 告訴員工</small></span>'+(ask.length?ask.map(function(x){return it(x,1)}).join(''):'<div class="muted">沒有</div>')+'</div>';
   h+='<div class="grow gcol"><span class="gt"><b>還沒對上（'+bad.length+'）</b><small>已用 LINE 請員工自己看；員工改到一樣就會自動消失</small></span>'+(bad.length?(ADO.bad?bad:bad.slice(0,5)).map(function(x){return it(x,0)}).join('')+(bad.length>5?'<button class="g" id="adMore" style="width:auto">'+(ADO.bad?'收起來':'全部 '+bad.length+' 筆')+'</button>':''):'<div class="muted">沒有</div>')+'</div>';
@@ -1884,7 +1889,7 @@ function drawDutyAdmin(){var R=AD,el=$('ahDuty');if(!el||!R)return;var ask=R.lis
   else h+='<div class="muted">這個月還沒有時數。</div>';
   el.innerHTML=h+'</div></div></div>';
   [].forEach.call(el.querySelectorAll('[data-add]'),function(b){b.onclick=function(){var p=b.dataset.add.split('|');if(!confirm(p[0]+' '+p[1].slice(5).replace('-','/')+' '+p[3]+'館的時數用「'+p[2]+'」記的？\n會用 LINE 告訴'+p[0]+'。'))return;b.disabled=true;
-    call('adminDutyDecide',APIN,p[0],p[1],p[3],p[2]).then(function(r){R.list.forEach(function(x){if(x.name===p[0]&&x.ds===p[1]&&x.h===p[3]){x.dec=r.dec}});drawDutyAdmin();toast('已決定：'+p[0]+' 用'+p[2]+'的')}).catch(function(e){b.disabled=false;err(e)})}});
+    call('adminDutyDecide',APIN,p[0],p[1],p[3],p[2]).then(function(r){R.list.forEach(function(x){if(x.name===p[0]&&x.ds===p[1]&&x.h===p[3]){x.dec=r.dec;x.decBy=r.decBy}});drawDutyAdmin();toast('已決定：'+p[0]+' 用'+p[2]+'的')}).catch(function(e){b.disabled=false;err(e)})}});
   [].forEach.call(el.querySelectorAll('[data-adg]'),function(t){t.onclick=function(){var k='g'+t.dataset.adg;ADO[k]=!ADO[k];drawDutyAdmin()}});
   if($('adMore'))$('adMore').onclick=function(){ADO.bad=!ADO.bad;drawDutyAdmin()};if($('adDec'))$('adDec').onclick=function(){ADO.dec=1;drawDutyAdmin()};
   if($('adX'))$('adX').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportDuty',APIN,R.ym).then(function(r){b.disabled=false;b.textContent='匯出部門月報 Excel';if(r.b64)dlB64(r.name,r.b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
