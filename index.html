@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612270049';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612270059';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1701,7 +1701,7 @@ function duLeaveOk(){var n=duUnsaved();return!n||confirm('還有 '+n+' 個人的
 window.addEventListener('beforeunload',function(e){if(duUnsaved()&&!$('dutyCard').classList.contains('hide')){e.preventDefault();e.returnValue=''}});
 function duOthH(p){var o=p.oth||{},ks=Object.keys(o);return ks.length?'<div class="duoth">'+ks.map(function(h){return esc(h)+' 已記 '+hFmt(o[h].m)+' 小時'+(o[h].by?'（'+esc(o[h].by)+'）':'')}).join('、')+'</div>':''}
 function duRowH(p){var R=DU,S=DUX[p.name]||[],t=duMin(S),dis=R.edit?'':' disabled',nm=esc(p.name),h='';
-  h+='<div class="hday duRow'+(p.s&&p.s.length?' w':'')+'" data-dur="'+nm+'"><div class="hdh"><span class="c dun0" style="background:'+esc(p.bg||'#eef2ff')+';color:'+esc(p.fg||'#000')+'">'+nm+'</span><small>'+esc(p.dept)+(p.cell?'｜假表 '+esc(p.cell):'')+(p.co?'｜<b style="color:#7c3aed">公司計</b>':'')+'</small><span class="htot'+(t?'':' z')+'">'+(t?hFmt(t)+' 小時':'0')+'</span></div>'+duOthH(p)+(R.edit&&!(p.s&&p.s.length)&&p.pre&&p.pre.length?'<div class="dupre">先帶班表的時間，'+(duPreOnly(p)?'對的話按「儲存」；有提早走或加班就先改':'改過了，按「儲存」')+'（沒按儲存不算數）</div>':'')+'<div class="hsegs">';
+  h+='<div class="hday duRow'+(p.s&&p.s.length?' w':'')+'" data-dur="'+nm+'"><div class="hdh"><span class="c dun0" style="background:'+esc(p.bg||'#eef2ff')+';color:'+esc(p.fg||'#000')+'">'+nm+'</span><small>'+esc(p.dept)+(p.cell?'｜假表 '+esc(p.cell):'')+(p.co?'｜<b style="color:#7c3aed">公司計</b>':'')+'</small><span class="htot'+(t?'':' z')+'">'+(t?hFmt(t)+' 小時':'0')+'</span></div>'+duOthH(p)+'<div class="hsegs">';
   S.forEach(function(s,k){var x=hMin(s[0],s[1]);
     h+='<div class="hseg"><span class="duhl">'+esc(R.hall)+'</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="上班" value="'+esc(s[0])+'" data-dun="'+nm+'" data-dui="'+k+'" data-duk="0"'+dis+'><span class="har">→</span><input class="htm" inputmode="numeric" maxlength="5" placeholder="下班" value="'+esc(s[1])+'" data-dun="'+nm+'" data-dui="'+k+'" data-duk="1"'+dis+'><span class="hh">'+(x?hFmt(x)+' 時':'—')+'</span>'+(R.edit?'<button class="hx" data-dudel="'+k+'" data-dun="'+nm+'" title="刪除這段">✕</button>':'')+'</div>'});
   h+='</div>';
@@ -1711,7 +1711,8 @@ function duRowH(p){var R=DU,S=DUX[p.name]||[],t=duMin(S),dis=R.edit?'':' disable
 function drawDuty(){var R=DU,h='',done=R.list.filter(function(p){return p.s&&p.s.length}).length,HL=R.halls||['雙','企'];
   h+='<div class="duht">'+HL.map(function(k){return'<button data-duht="'+k+'"'+(R.hall===k?' class="on"':'')+'>'+esc(k)+'</button>'}).join('')+'</div>';
   h+='<div class="hmh"><button class="g mnv" id="duPrev"'+(R.prev?'':' disabled')+'>‹ 前一天</button><h3>'+esc(R.label)+'</h3><button class="g mnv" id="duNext"'+(R.next?'':' disabled')+'>後一天 ›</button></div>';
-  h+='<div class="htip" style="margin-top:4px">'+(R.edit?'這裡是<b>'+esc(R.hall)+'</b>的時數表：只記在'+esc(R.hall)+'上班的時間，直接打 4 個數字（例 0630），記完按那個人右下角的「<b>儲存</b>」。同一個人兩館都上，另一館的主管會在另一個分頁記。這一天<b>當天和隔天</b>都可以記；你看不到員工自己記的，系統會自己核對。':'這一天已經過了可以記的時間（當天和隔天），只能看；要改請找周副。')+'</div>';
+  if(!R.edit)h+='<div class="htip" style="margin-top:4px">這一天已經過了可以記的時間（當天和隔天），只能看；要改請找周副。</div>';
+  else if(R.list.some(function(p){return!(p.s&&p.s.length)&&p.pre&&p.pre.length}))h+='<div class="dupre" style="margin-top:8px">先帶班表的時間，對的話按「儲存」；有提早走或加班就先改（沒按儲存不算數）</div>';
   if(R.a1)h+='<div class="dupre" style="margin-top:8px">上班時間已照 1A 通知群組帶入；沒有下班時間的，請主管自己填。</div>';
   if(R.a1unk&&R.a1unk.length)h+='<div class="banner warn" style="margin-top:8px">1A 通知有「'+R.a1unk.map(esc).join('」「')+'」，人員表找不到這個人；到人員管理加好就會自動帶進來。</div>';
   if(!R.rh)h+='<div class="banner warn" style="margin-top:8px">這天的班表還沒核對過，不知道誰在'+esc(R.hall)+'，先列出假表上有排班的人；不是在這館上班的不用填。</div>';
