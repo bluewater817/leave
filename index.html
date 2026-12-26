@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612250714';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612262227';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1413,10 +1413,11 @@ function drawYN(){
   var cs=SHT.c?SHT.c.split('+'):[];
   [].forEach.call($('sheetS').querySelectorAll('.sb'),function(b){var c=b.dataset.c,on=cs.indexOf(c)>=0;b.classList.toggle('on',on);b.classList.remove('ovl');b.disabled=false});
   if($('sheetMulti'))$('sheetMulti').classList.toggle('hide',!(SD&&SD.multi));
+  if($('sbOffW'))$('sbOffW').classList.toggle('hide',SHT.j!=='/');
   if($('sheetAO')){
     $('sheetAO').innerHTML='<button class="yb'+(SHT.j==='+'?' on':'')+'" data-j="+">和<small style="display:block;font-weight:400;font-size:12px">如為複選代表這兩個時段都可以上</small></button><button class="yb'+(SHT.j==='/'?' on':'')+'" data-j="/">或<small style="display:block;font-weight:400;font-size:12px">擇一，由周副安排</small></button>';
-    $('sheetAOn').innerHTML=SHT.j==='+'?'例：1a 和 3＝這天 1a、3 這兩個時段都可以上。「和」最多選 1 個早班＋1 個晚班，時間不能重疊；點同一邊的別的班，會直接換掉。':'例：2b3 或 3＝這天擇一，由周副安排。「或」最多選 2 個（早晚班都可以），時間可以重疊；選第 3 個時，會換掉最早選的。';
-    [].forEach.call($('sheetAO').querySelectorAll('.yb'),function(b){b.onclick=function(){SHT.j=b.dataset.j;var cur=SHT.c?SHT.c.split('+'):[];if(SHT.j==='+'){var keep=[];cur.forEach(function(x){if(!ovSel(x,keep)&&!keep.some(function(y){return grpOf(y)&&grpOf(y)===grpOf(x)}))keep.push(x)});SHT.c=keep.join('+')}else if(cur.length>2)SHT.c=cur.slice(cur.length-2).join('+');drawYN()}});
+    $('sheetAOn').innerHTML=SHT.j==='+'?'例：1a 和 3＝這天 1a、3 這兩個時段都可以上。「和」最多選 1 個早班＋1 個晚班，時間不能重疊；點同一邊的別的班，會直接換掉。':'例：2b3 或 3＝這天擇一，由周副安排；2b3 或 休＝上 2b3 或休假都可以。「或」最多選 2 個（早晚班都可以），時間可以重疊；選第 3 個時，會換掉最早選的。';
+    [].forEach.call($('sheetAO').querySelectorAll('.yb'),function(b){b.onclick=function(){SHT.j=b.dataset.j;var cur=SHT.c?SHT.c.split('+'):[];if(SHT.j==='+'){var keep=[];cur.forEach(function(x){if(x!=='休'&&!ovSel(x,keep)&&!keep.some(function(y){return grpOf(y)&&grpOf(y)===grpOf(x)}))keep.push(x)});SHT.c=keep.join('+')}else if(cur.length>2)SHT.c=cur.slice(cur.length-2).join('+');drawYN()}});
   }
 }
 /* 「和」＝兩段都要上，時間有重疊（含首尾相接）的班不能一起選；「或」不限制 */
@@ -1436,6 +1437,7 @@ function drawShifts(list){
     });
     h+='</div>';hs+='</div>';
   });
+  if(SD&&SD.multi)hs+='<div id="sbOffW" class="hide"><div class="rg">休假</div><div class="rb"><button class="sb" data-c="休"><span class="c off">休</span><span class="tm">這天也可以休</span></button></div></div>';   /* 周副 12/26：「或」可以選休，例 2b3 或 休 */
   shiftref.innerHTML=h+'</div>';sheetS.innerHTML=hs.replace(/<div class="rg">[^<]*<\/div><div class="rb"><\/div>/g,'');
   [].forEach.call(sheetS.querySelectorAll('.sb'),function(b){b.onclick=function(){
     var c=b.dataset.c;
@@ -1463,7 +1465,7 @@ function applySel(v){
   toast('已把 '+l.map(function(i){return SD.month+'/'+(i+1)}).join('、')+' 改成'+(v?'「'+v+'」':'不休（送出後恢復成每週可上班時間或空白）')+'，尚未送出');
   closeSheet();
 }
-$('sOk').onclick=function(){if(!SHT.m)return toast('請先選一個選項');if(SHT.m==='pick'&&!SHT.c)return toast(SD&&SD.multi?'請至少選一個班別':'請選一個班別');applySel(SHT.m==='off'?'休':SHT.m==='must'?'必休':SHT.m==='on'?'':SHT.c.split('+').join(SHT.j||'+'))};
+$('sOk').onclick=function(){if(!SHT.m)return toast('請先選一個選項');if(SHT.m==='pick'&&!SHT.c)return toast(SD&&SD.multi?'請至少選一個班別':'請選一個班別');if(SHT.m==='pick'&&SHT.c.split('+').every(function(x){return x==='休'}))return toast('只要休假請按上面的「休」；「或 休」要再選一個班別');applySel(SHT.m==='off'?'休':SHT.m==='must'?'必休':SHT.m==='on'?'':SHT.c.split('+').sort(function(a,b){return(a==='休')-(b==='休')}).join(SHT.j||'+'))};   /* 休 一律放最後：2b3/休 */
 $('sCancel').onclick=closeSheet;
 $('sheetR').onkeydown=function(e){if(e.key==='Enter')$('sOk').click()};
 $('saveX').onclick=function(){EDITING=false;SEL={};REASON={};closeSheet();gms().then(renderStaff).catch(function(e){alert(e.message)})};
