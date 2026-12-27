@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612271954';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612272009';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -115,7 +115,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .durl{flex:none;font-size:18px;font-weight:800;min-width:34px;padding:0 5px;box-sizing:border-box;height:34px;line-height:34px;text-align:center;border-radius:10px;background:#eef2ff;color:#3346b8}.durl.rm{background:#fef3c7;color:#92400e}.durl.rc{background:#e0e7ff;color:#3730a3}.durl.re{background:#ffedd5;color:#9a3412}.durl.rd{background:#fce7f3;color:#9d174d}.durl.rn{background:#ede9fe;color:#5b21b6}.durl.rw{background:#cffafe;color:#155e75}.durl.rg{background:#f1f5f9;color:#334155}.durl.rx{background:#f3f4f6;color:#6b7280}.durl.ry{background:#1e293b;color:#e2e8f0}.durl.rz{background:#334155;color:#fde68a;font-size:15px}.durl.rk{background:#fef9c3;color:#854d0e}.durl.rh{background:#ffe4e6;color:#9f1239;font-size:15px}
 .dued{width:auto!important;margin:0!important;padding:6px 14px!important;font-size:14px!important;font-weight:800}.duhl{flex:none;background:#2f4fd0;color:#fff;border-radius:10px;padding:7px 10px;font-weight:800}.duoth{margin-top:6px;font-size:12.5px;color:#99a}
 .dusum{margin:10px 2px;font-size:13.5px;color:#556}.duRow .dun0{border-radius:12px;padding:8px 16px;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:1px}.duRow .hdh{align-items:center}.duRow .hdh small{color:#889;margin-left:6px;font-size:14px}
-.duaddp select{width:100%;margin:6px 0 0;padding:10px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;color:#2f4fd0;font-weight:700}
+.duaddr{display:flex;gap:8px;margin-top:6px}.duaddr input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;font-size:16px;font-weight:700;color:#2f4fd0}.duaddr button{width:auto;margin:0;padding:0 18px;min-height:46px;border-radius:12px;font-size:16px}.duaddp select{width:100%;margin:6px 0 0;padding:10px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;color:#2f4fd0;font-weight:700}
 .dutw{overflow-x:auto;margin-top:6px}.dutb{width:100%;border-collapse:collapse;font-size:13px}.dutb th,.dutb td{border-bottom:1px solid #eef0f5;padding:6px 5px;text-align:center;white-space:nowrap}.dutb th{background:#f5f7fd;color:#556}.dutb tr.sub td{background:#eef2ff;font-weight:800}.dutb tr.all td{background:#fef3c7;font-weight:800}.dutb td.l{text-align:left}
 .duas{background:#fff;border:1px solid #e3e7f3;border-radius:12px;padding:8px 10px;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.duas b{min-width:56px}.duas small{color:#778;flex-basis:100%}.duas button{width:auto;margin:0;padding:6px 10px;font-size:13px}
 /* 手機鍵盤打開時（body.kbd），藏起下面浮著的統計列和「回到最上面」，不要擋住輸入欄 */
@@ -1743,7 +1743,7 @@ function drawDuty(){var R=DU,h='',done=R.list.filter(duHas).length,HL=R.halls||[
   var LN=R.list.filter(function(p){return!duHas(p)}),LY=R.list.filter(duHas);if(!DUT)DUT=LN.length?'n':'y';var L=DUT==='y'?LY:LN;
   h+='<div class="duht">'+HL.map(function(k){return'<button data-duht="'+k+'" class="dh'+(k==='企'?'q':'s')+(R.hall===k?' on':'')+'">'+esc(k)+'</button>'}).join('')+'</div>';   /* 周副 12/27：雙酒紅、企深藍，主管一眼分得出來 */
   h+='<div class="hmh"><button class="g mnv" id="duPrev"'+(R.prev?'':' disabled')+'>‹ 前一天</button><h3>'+esc(R.label)+'</h3><button class="g mnv" id="duNext"'+(R.next?'':' disabled')+'>後一天 ›</button></div>';
-  if(!R.edit)h+='<div class="htip" style="margin-top:4px">這一天已經過了可以記的時間（當天和隔天），只能看；要改請找周副。</div>';
+  if(!R.edit)h+=R.future?'<div class="htip" style="margin-top:4px">明天的還不能記，只能先看：班表和 1A 群組帶進來的人、上班時間對不對。</div>':'<div class="htip" style="margin-top:4px">這一天已經過了可以記的時間（當天和隔天），只能看；要改請找周副。</div>';
   else if(R.list.some(function(p){return!(p.s&&p.s.length)&&p.pre&&p.pre.length}))h+='<div class="dupre" style="margin-top:8px">先帶班表的時間，對的話打勾，再按上面「儲存勾選的」；有提早走或加班就先改（沒存不算數）</div>';
   if(R.a1)h+='<div class="dupre" style="margin-top:8px">上班時間已照 1A 通知群組帶入；沒有下班時間的，請主管自己填。</div>';
   if(R.a1unk&&R.a1unk.length)h+='<div class="banner warn" style="margin-top:8px">1A 通知有「'+R.a1unk.map(esc).join('」「')+'」，人員表找不到這個人；到人員管理加好就會自動帶進來。</div>';
@@ -1753,7 +1753,7 @@ function drawDuty(){var R=DU,h='',done=R.list.filter(duHas).length,HL=R.halls||[
   h+='<div class="dutb"><button data-dutb="n"'+(DUT==='n'?' class="on"':'')+'>未核對（'+LN.length+'）</button><button data-dutb="y"'+(DUT==='y'?' class="on"':'')+'>已核對（'+LY.length+'）</button></div>';   /* 分頁：晚班主管不用滑過早班已核對的 */
   h+='<div class="dusum">'+esc(R.hall)+'　已記 <b>'+done+'</b> / '+R.list.length+' 人'+(nsv||nck||L.some(function(p){return DUE[p.name]})?'<span class="dusa"><button class="g" id="duCkAll">'+(nsv&&L.every(function(p){return duSaved(p)||DUC[p.name]})?'全不選':'全選')+'</button><button class="p" id="duAll"'+(nck?'':' disabled')+'>儲存勾選的（'+nck+' 人）</button></span>':'')+'</div>';
   h+=L.length?L.map(duRowH).join(''):!R.list.length?'<div class="muted" style="padding:14px 4px">班表這天沒有人排在'+esc(R.hall)+'。</div>':DUT==='n'?'<div class="duok">✓ '+esc(R.hall)+'這天都核對完了</div>':'<div class="muted" style="padding:14px 4px">還沒有人核對。</div>';
-  if(R.edit&&R.others.length&&DUT==='n')h+='<div class="duaddp"><select id="duAddSel"><option value="">＋ 加人（班表沒排在'+esc(R.hall)+'、臨時來支援的）</option>'+R.others.map(function(o){return'<option value="'+esc(o.name)+'">'+esc(o.dept+'　'+o.name+(o.cell?'（假表 '+o.cell+'）':''))+'</option>'}).join('')+'</select></div>';
+  if(R.edit&&R.others.length&&DUT==='n')h+='<div class="duaddp"><div class="duaddr"><input id="duAddSel" maxlength="10" placeholder="＋ 加人：打名字" autocomplete="off"><button class="p" id="duAddGo">加入</button></div></div>';   /* 周副 12/27：不用選單，自己打名字 */
   $('dutyCard').innerHTML=h;$('dutyCard').className='card dut'+(R.hall==='企'?'q':'s');duBind()}
 function duRowUpd(nm){var p=duP(nm),el=document.querySelector('#dutyCard [data-dur="'+nm.replace(/"/g,'\\"')+'"]');if(!p||!el)return;
   var S=DUA[nm]?[]:DUX[nm]||[],t=DUA[nm]?0:duMin(S),tt=el.querySelector('.htot');tt.className='htot'+(t?'':' z');tt.textContent=t?hFmt(t)+' 小時':'0';DUL[nm]=duLtOf(nm);var lv=el.querySelector('[data-dultv]');if(lv)lv.innerHTML=duLtTxt(nm);
@@ -1818,8 +1818,9 @@ function duBind(){var R=DU,C=$('dutyCard');
   if($('duAll'))$('duAll').onclick=function(){var b=this,L=R.list.filter(function(p){return DUC[p.name]&&!duSaved(p)}),ck=L.map(function(p){return duChk(p.name)}).filter(String);if(ck.length)return alert(ck.join('\n'));var bad=L.filter(function(p){return!DUA[p.name]&&duClean(DUX[p.name]).some(function(s){return!hParse(s[0])||!hParse(s[1])})});if(bad.length)return alert(bad.map(function(p){return p.name}).join('、')+' 的時間沒填完整（要像 06:30），先改好再全部儲存');
     duBatchAsk(L,function(){b.disabled=true;b.textContent='儲存中…';
     var i=0,next=function(){if(i>=L.length){L.forEach(function(p){delete DUC[p.name]});drawDuty();ctoast('已儲存',L.length+' 人');return}var p=L[i++],ab=DUA[p.name]||'',S=ab?[]:duClean(DUX[p.name]),nt=DUN[p.name]||'';call('saveDutyDay',TOKEN,R.ds,p.name,S,R.hall,S.length?duLtOf(p.name):0,nt,ab,S.length&&!ab?DUS[p.name]||'':'').then(function(r){p.lt=S.length?r.lt||0:0;DUL[p.name]=p.lt;p.sc=S.length?r.sc||'':'';if(S.length)p.sc0=DUS[p.name]=p.sc;p.note=(S.length||ab)?nt:'';DUN[p.name]=p.note;p.abs=ab;delete DUE[p.name];delete DUNo[p.name];p.s=S.map(function(s){return s.slice()});p.by=(S.length||ab)?r.by:'';p.at=(S.length||ab)?r.at:'';p.eb=(S.length||ab)?r.eb||'':'';p.ea=(S.length||ab)?r.ea||'':'';p.m=r.m;next()}).catch(function(e){drawDuty();alert(p.name+'：'+e.message)})};next()})};   // 一個一個存，存完再重畫
-  if($('duAddSel'))$('duAddSel').onchange=function(){var nm=this.value;if(!nm)return;var i=-1;R.others.forEach(function(o,j){if(o.name===nm)i=j});var o=R.others.splice(i,1)[0];
-    R.list.push({name:o.name,dept:o.dept,bg:'',fg:'',cell:o.cell,s:[],m:0,by:'',at:'',oth:{}});DUX[o.name]=[['','']];drawDuty();var el=document.querySelector('#dutyCard [data-dur="'+o.name+'"]');if(el){el.scrollIntoView({block:'center'});var x=el.querySelector('input.htm');if(x)x.focus()}}}
+  var duAddGo=function(){var x=$('duAddSel'),nm=(x.value||'').replace(/\s/g,'');if(!nm){x.focus();return}if(R.list.some(function(p){return p.name===nm})){alert(nm+' 已經在這館的名單裡了');return}var i=-1;R.others.forEach(function(o,j){if(o.name===nm)i=j});if(i<0){alert('找不到「'+nm+'」，名字要跟人員表一樣');return}var o=R.others.splice(i,1)[0];
+    R.list.push({name:o.name,dept:o.dept,bg:'',fg:'',cell:o.cell,s:[],m:0,by:'',at:'',oth:{}});DUX[o.name]=[['','']];drawDuty();var el=document.querySelector('#dutyCard [data-dur="'+o.name+'"]');if(el){el.scrollIntoView({block:'center'});var x=el.querySelector('input.htm');if(x)x.focus()}};
+  if($('duAddGo')){$('duAddGo').onclick=duAddGo;$('duAddSel').onkeydown=function(e){if(e.key==='Enter')duAddGo()}}}
 function hSave(d,force){var r=HR.data[d]||{s:[],n:''};if(!force){hBtn(d);return}   // 改了先不存，按那天的「儲存」才存
   var segs=r.s.filter(function(s){return hMin(s[0],s[1])>0});
   if(segs.some(function(s){return !s[2]})){var w=$('hSt');if(w)w.textContent='⚠️ '+HR.m+'/'+d+' 還沒選館別（雙／企），選了才會存';var rw=$('hd'+d);if(rw)r.s.forEach(function(s,k){var e=rw.querySelectorAll('.hhl')[k];if(e)e.classList.toggle('need',hMin(s[0],s[1])>0&&!s[2])});return}   // 每一段都要選館別
@@ -2976,6 +2977,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="127",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="128",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
