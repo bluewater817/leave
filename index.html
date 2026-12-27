@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612271354';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612271417';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1770,6 +1770,7 @@ function duBatchAsk(L,go){var R=DU,old=$('duBatch');if(old)old.remove();   /* �
   var d=document.createElement('div');d.id='duBatch';d.className='dubm';d.innerHTML='<div class="dubb"><h3>確認一起儲存（'+esc(R.hall)+'　'+esc(R.label)+'）</h3><div class="dubs">'+rows+'</div><div class="dubf"><button class="g" id="duBNo">返回修改</button><button class="p" id="duBOk">確認送出（'+L.length+' 人）</button></div></div>';
   document.body.appendChild(d);document.body.style.overflow='hidden';var close=function(){d.remove();document.body.style.overflow=''};
   $('duBNo').onclick=close;d.onclick=function(e){if(e.target===d)close()};$('duBOk').onclick=function(){close();go()}}
+function duShowSv(nm){setTimeout(function(){var a=document.activeElement,el=document.querySelector('#dutyCard [data-dur="'+nm.replace(/"/g,'\\"')+'"]');if(!el||(a&&a.tagName==='INPUT'&&el.contains(a)))return;var b=el.querySelector('.dusv')||el;var r=b.getBoundingClientRect();if(r.bottom>window.innerHeight-20||r.top<0)b.scrollIntoView({block:'center',behavior:'smooth'})},350)}   // 鍵盤收起來後，儲存鍵不在畫面上就捲過去
 function duSvBind(root){[].forEach.call(root.querySelectorAll('[data-dusv]'),function(b){b.onclick=function(){duSave(b.dataset.dusv,b)}});[].forEach.call(root.querySelectorAll('[data-durs]'),function(b){b.onclick=function(){duReset(b.dataset.durs)}})}
 function duChk(nm){var ab=DUA[nm]||'';if(ab==='?')return nm+'：按了「未到」，請選原因';if(/^其他[:：]?$/.test(ab))return nm+'：未到選了「其他」，請寫原因';return''}
 function duSave(nm,b){var p=duP(nm),ab=DUA[nm]||'',S=ab?[]:duClean(DUX[nm]),nt=DUN[nm]||'',ck=duChk(nm);if(ck)return alert(ck);
@@ -1781,11 +1782,12 @@ function duBind(){var R=DU,C=$('dutyCard');
   [].forEach.call(C.querySelectorAll('[data-duht]'),function(b){b.onclick=function(){var k=b.dataset.duht;if(k===R.hall||!duLeaveOk())return;loadDuty(R.ds,k)}});
   $('duPrev').onclick=function(){if(R.prev&&duLeaveOk())loadDuty(R.prev)};$('duNext').onclick=function(){if(R.next&&duLeaveOk())loadDuty(R.next)};
   [].forEach.call(C.querySelectorAll('input[data-duk]'),function(t){var nm=t.dataset.dun,k=+t.dataset.dui,j=+t.dataset.duk;
-    t.oninput=function(){var v=t.value.replace(/\D/g,''),pv=v.length===4?hParse(v):null;DUX[nm][k][j]=pv||t.value;if(pv){t.value=pv;t.classList.remove('bad');duRowUpd(nm);if(j===0){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx){nx.focus();nx.select()}}}else duRowUpd(nm)};   // 打滿 4 個數字：變成 06:30，跳到下班
+    t.oninput=function(){var v=t.value.replace(/\D/g,''),pv=v.length===4?hParse(v):null;DUX[nm][k][j]=pv||t.value;if(pv){t.value=pv;t.classList.remove('bad');duRowUpd(nm);if(j===0){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx){nx.focus();nx.select()}}else{t.blur();duShowSv(nm)}}else duRowUpd(nm)};   /* 下班填好：收鍵盤、把儲存捲到眼前（周副 12/27） */
+    if(j===1)t.onblur=function(){duShowSv(nm)};   // 打滿 4 個數字：變成 06:30，跳到下班
     t.onchange=function(){var v=t.value.trim(),pv=v?hParse(v):'';if(v&&!pv){t.classList.add('bad');return}t.classList.remove('bad');t.value=pv||'';DUX[nm][k][j]=t.value;duRowUpd(nm)}});
   [].forEach.call(C.querySelectorAll('[data-dudel]'),function(b){b.onclick=function(){var nm=b.dataset.dun,k=+b.dataset.dudel;DUU[nm]={k:k,s:DUX[nm].splice(k,1)[0]};drawDuty()}});   // 刪時段：先記下來，可以復原
   [].forEach.call(C.querySelectorAll('[data-duundo]'),function(b){b.onclick=function(){var nm=b.dataset.duundo,u=DUU[nm];if(u){DUX[nm]=DUX[nm]||[];DUX[nm].splice(Math.min(u.k,DUX[nm].length),0,u.s)}delete DUU[nm];drawDuty()}});
-  [].forEach.call(C.querySelectorAll('[data-duadd]'),function(b){b.onclick=function(){var nm=b.dataset.duadd,p=duP(nm),N=R.night||{},S=DUX[nm]=DUX[nm]||[],ng=p&&p.dept===N.dept&&!S.length;S.push(ng?[N.seg[0],N.seg[1],(p&&p.defRole)||'夜櫃']:['','',(p&&p.defRole)||'']);   /* 新加的時段先用這個人在這館的職務（例 士銘在企＝廚） */drawDuty();
+  [].forEach.call(C.querySelectorAll('[data-duadd]'),function(b){b.onclick=function(){var nm=b.dataset.duadd,p=duP(nm),N=R.night||{},S=DUX[nm]=DUX[nm]||[],ng=p&&p.dept===N.dept&&!S.length;S.push(ng?[N.seg[0],N.seg[1],(p&&p.defRole)||'夜櫃']:['','',(p&&p.defRole)||(S.length&&S[S.length-1][2])||'']);   /* 新加的時段先用這個人在這館的職務（例 士銘在企＝廚） */drawDuty();
     var el=document.querySelector('#dutyCard [data-dur="'+nm+'"]'),ins=el&&el.querySelectorAll('input.htm');if(ins&&ins.length&&!ng)ins[ins.length-2].focus()}});   // 夜櫃：第一段先帶大夜班 22:30～06:30
   [].forEach.call(C.querySelectorAll('[data-dulate]'),function(b){b.onclick=function(){var k=b.dataset.dulate;DUB[k+'|l']=+DUL[k]||0;DUO[k]=1;drawDuty();var x=document.querySelector('#dutyCard [data-dult="'+k+'"]');if(x)x.focus()}});   // 遲到：打開欄位填分鐘
   [].forEach.call(C.querySelectorAll('[data-dultok]'),function(b){b.onclick=function(){DUO[b.dataset.dultok]=0;drawDuty()}});   // 遲到：確定
