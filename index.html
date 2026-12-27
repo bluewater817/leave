@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612271417';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612271727';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1783,7 +1783,8 @@ function duBind(){var R=DU,C=$('dutyCard');
   $('duPrev').onclick=function(){if(R.prev&&duLeaveOk())loadDuty(R.prev)};$('duNext').onclick=function(){if(R.next&&duLeaveOk())loadDuty(R.next)};
   [].forEach.call(C.querySelectorAll('input[data-duk]'),function(t){var nm=t.dataset.dun,k=+t.dataset.dui,j=+t.dataset.duk;
     t.oninput=function(){var v=t.value.replace(/\D/g,''),pv=v.length===4?hParse(v):null;DUX[nm][k][j]=pv||t.value;if(pv){t.value=pv;t.classList.remove('bad');duRowUpd(nm);if(j===0){var nx=t.parentNode.querySelectorAll('input.htm')[1];if(nx){nx.focus();nx.select()}}else{t.blur();duShowSv(nm)}}else duRowUpd(nm)};   /* 下班填好：收鍵盤、把儲存捲到眼前（周副 12/27） */
-    if(j===1)t.onblur=function(){duShowSv(nm)};   // 打滿 4 個數字：變成 06:30，跳到下班
+    t.onfocus=function(){t.dataset.old=t.value;if(t.value){t.placeholder=t.value;t.value=''}};   /* 點進去就清空讓你重打，原本的時間淡淡顯示（周副 12/27） */
+    t.onblur=function(){if(!t.value&&t.dataset.old){t.value=t.dataset.old;DUX[nm][k][j]=t.value;t.classList.remove('bad');duRowUpd(nm)}t.placeholder=j?'下班':'上班';if(j===1)duShowSv(nm)};   // 沒打就放回原本的   // 打滿 4 個數字：變成 06:30，跳到下班
     t.onchange=function(){var v=t.value.trim(),pv=v?hParse(v):'';if(v&&!pv){t.classList.add('bad');return}t.classList.remove('bad');t.value=pv||'';DUX[nm][k][j]=t.value;duRowUpd(nm)}});
   [].forEach.call(C.querySelectorAll('[data-dudel]'),function(b){b.onclick=function(){var nm=b.dataset.dun,k=+b.dataset.dudel;DUU[nm]={k:k,s:DUX[nm].splice(k,1)[0]};drawDuty()}});   // 刪時段：先記下來，可以復原
   [].forEach.call(C.querySelectorAll('[data-duundo]'),function(b){b.onclick=function(){var nm=b.dataset.duundo,u=DUU[nm];if(u){DUX[nm]=DUX[nm]||[];DUX[nm].splice(Math.min(u.k,DUX[nm].length),0,u.s)}delete DUU[nm];drawDuty()}});
