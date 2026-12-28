@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612281048';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612281101';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1708,7 +1708,7 @@ function duTm(s){var m=/^(\d\d):(\d\d)$/.exec(s||'');return m&&+m[1]<24&&+m[2]<6
 function duLtOf(nm){if(DUA[nm])return 0;var S=DUX[nm]||[],x=duTm(DUS[nm]),y=duTm(S[0]&&S[0][0]);if(x<0||y<0)return 0;var d=(y-x+1440)%1440;return d>0&&d<=600?d:0}   // 遲到分鐘：實際上班比應上班晚幾分鐘
 function duLtTxt(nm){var l=duLtOf(nm);return l?'遲到 <b>'+l+'</b> 分鐘<small>應上班 '+esc(DUS[nm]||'')+'，實際 '+esc((DUX[nm][0]||[])[0]||'')+' 上班（時數照實際算）</small>':''}
 function duP(nm){return(DU.list||[]).filter(function(p){return p.name===nm})[0]}
-function duRlT(s){var r=s[2]||'';if(r!=='外場')return(DURL[r]||[r.charAt(0)])[0];var a=duTm(s[0]),b=duTm(s[1]);if(a<0||b<0)return'外';if(b<=a)b+=1440;var t='';if(a<720)t+='早';if(a<1080&&b>720)t+='中';if(b>1080)t+='晚';return t||'外'}   /* 周副 12/28：外場一列，照時間寫早／中／晚（例 14:00～22:30＝中晚） */
+function duRlT(s){var r=s[2]||'';if(/外場$/.test(r))return'外';return(DURL[r]||[r.charAt(0)])[0]}   /* 周副 12/28：外場只寫「外」；早／中／晚只在月報算 */
 function duClean(S){return(S||[]).filter(function(s){return s[0]||s[1]}).map(function(s){return[s[0]||'',s[1]||'',s[2]||'']})}   // 第 3 個＝主管／櫃台（照班表自動判斷）
 function duSaved(p){if(p.grp==='ln'&&!p.by)return false;return JSON.stringify(DUA[p.name]?[]:duClean(DUX[p.name]))===JSON.stringify(duClean(p.s))&&duLtOf(p.name)===(+p.lt||0)&&(DUA[p.name]||!duClean(DUX[p.name]).length||(DUS[p.name]||'')===(p.sc||''))&&(DUN[p.name]||'')===(p.note||'')&&(DUA[p.name]||'')===(p.abs||'')}
 function duHas(p){return p.part==='n'?!!p.by:!!((p.s&&p.s.length)||p.abs)}   /* 大夜班：早班主管核對了才算（晚班只記上班時間不算） */
@@ -2983,6 +2983,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="130",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="131",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
