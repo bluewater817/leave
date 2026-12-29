@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612291629';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612291732';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -139,6 +139,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .hadd{border:1px dashed #b7c3ef!important;background:#fff!important;color:#2f4fd0!important;border-radius:10px;padding:5px 10px!important;margin:0!important;font-size:12.5px!important;width:auto!important;white-space:nowrap;flex:none}
 input.hnote{flex:1;border:0;border-bottom:1px solid #e6e9f2;border-radius:0;padding:5px 2px;margin:0;font:inherit;font-size:13px;background:transparent;min-width:0}input.hnote:focus{outline:0;border-bottom-color:#2f4fd0}
 .hfoot{position:fixed;left:50%;transform:translateX(-50%);width:min(616px,calc(100% - 24px));box-sizing:border-box;bottom:10px;background:#1d2433;color:#fff;border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 4px 14px #0003;z-index:5}.hfoot b{font-size:20px}.hfoot small{opacity:.7;font-size:11.5px}
+.hfoot{flex-wrap:wrap}.hfoot #hFin,.hfoot .hfin{flex:1 1 100%;font-size:16px;padding:11px 14px}.hfoot .hfin{flex-direction:row;justify-content:center;gap:8px}.hfin{display:flex;flex-direction:column;align-items:center;background:#16a34a;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap;flex:none}.hfin small{opacity:.9!important;font-size:11px!important;font-weight:500}.hfoot button:disabled{opacity:.45}
 .hfoot button{background:#fff;color:#1d2433;border:0;border-radius:10px;padding:9px 14px;margin:0;font-weight:700;width:auto;white-space:nowrap;flex:none}
 @media(max-width:600px){.hseg input.htm{width:auto;flex:1;min-width:62px;max-width:110px;font-size:16px}.hseg{gap:5px}.hhl{flex-direction:column;gap:4px}.hhl button{padding:5px 11px;font-size:16px;border-radius:9px}.hlg .g{margin-left:0}.hsa .big b{font-size:30px}}
 .hsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.hsum div{background:#f5f7ff;border-radius:10px;padding:10px;text-align:center}.hsum b{display:block;font-size:21px;color:#2f4fd0}.hsum small{color:#667;font-size:12px}
@@ -1608,6 +1609,10 @@ function hSumH(o){var R=HR,B=R.bonus||{},ks=Object.keys(B).map(Number).sort(func
   sm+='<div>上班天數<b>'+o.D+' 天</b></div>';
   if(R.split)sm+='<div class="spl">兩頭班<b>'+hSpN()+' 天</b></div>';
   return'<div class="hsa"><div class="big"><small>'+R.m+' 月總時數</small><b>'+hFmt(o.T)+'<span>小時</span></b></div><div class="sm">'+sm+'</div></div>'}
+/* 周副 12/29：每天記的人「全部記好了，進行回報」＝最終確認；回報後又改了時數要再按一次；整月回報的人不用按 */
+function hFinH(){var R=HR;if(!R||!R.edit||R.rep||R.co)return'';var has=Object.keys(R.data||{}).some(function(d){return(R.data[d].s||[]).length});if(R.fin)return'<span class="hfin">✓ 已回報<small>'+esc(String(R.fin).slice(5).replace('-','/'))+'</small></span>';return'<button id="hFin"'+(has?'':' disabled')+'>全部記好了，進行回報</button>'}
+function hFinBind(){var b=$('hFin');if(!b)return;b.onclick=function(){if(!confirm(HR.m+' 月的時數都記好了嗎？\n按「確定」就回報給主管（最終確認）。\n回報後如果又改了時數，要再按一次回報。'))return;b.disabled=true;b.textContent='回報中…';call('confirmMyHours',TOKEN,HR.ym).then(function(r){HR.fin=r.at;hFinUpd();toast('已回報給主管（最終確認）')}).catch(function(e){b.disabled=false;b.textContent='全部記好了，進行回報';alert(e.message)})}}
+function hFinUpd(){var f=document.querySelector('.hfoot'),o=f&&(f.querySelector('#hFin')||f.querySelector('.hfin'));if(!f)return;var w=document.createElement('div');w.innerHTML=hFinH();var nw=w.firstChild;if(o&&nw)o.replaceWith(nw);else if(o)o.remove();else if(nw)f.appendChild(nw);hFinBind()}
 function hFootH(o){var R=HR,B=R.bonus||{},ks=Object.keys(B).map(Number).sort(function(a,b){return a-b});
   return'<small>'+R.m+' 月統計'+(ks.length?'　一般 '+hFmt(o.T-o.TB)+'｜'+ks.map(function(k){return R.m+'/'+k}).join('、')+' '+hFmt(o.TB):'')+'</small><br><b>'+hFmt(o.T)+' 小時</b>'}
 /* 月曆格子：熱度（4 小時內淺、4～8 中、8 以上深）；休假粉紅；特殊日金框★ */
@@ -1676,10 +1681,11 @@ function drawHours(){
     '<div class="hcalw">'+(HCM==='tab'?'<div class="hcf" id="hcf">'+hCfH()+'</div>':'')+'<div class="hcal'+(HCM==='cell'?' hcm':'')+'">'+c+'</div><div class="hlg"><span><i style="background:#dbe4ff"></i>4 小時內</span><span><i style="background:#8fa6f5"></i>4～8</span><span><i style="background:#2f4fd0"></i>8 以上</span><span><i style="background:#fdeeee"></i>休假</span>'+(hasB?'<span><i style="box-shadow:inset 0 0 0 2px #f59e0b"></i>特殊日</span>':'')+'<span class="g">點日期會跳到那一天</span></div></div>'+
     (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。每一段都要點選在<b>雙</b>或<b>企</b>上班。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。<b>改完按那天右下角的「儲存」才會存</b>，存好按鈕會消失。<br><b>每天記好、存好，就會自動交給主管</b>，不用另外回報或傳 LINE。</div>':'<div class="banner warn" style="margin-top:10px">上個月的時數已經在 1 號中午 12 點截止，只能看、不能改（以公司記的為準）。</div>')+
     '<div style="margin-top:12px">'+(h||'<div class="muted" style="padding:14px 4px">這個月還沒有記任何時數。</div>')+'</div>'+
-    '</div><div class="hfoot z'+HFZ+'"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+(R.copy&&!R.co?'<button id="hCopy">複製給主管</button>':'')+'</div>';
+    '</div><div class="hfoot z'+HFZ+'"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+(R.copy&&!R.co?'<button id="hCopy">複製給主管</button>':'')+hFinH()+'</div>';
   hFzBind();
   $('hPrev').onclick=function(){if(R.prev&&hLeaveOk())loadHours(R.prev)};$('hNext').onclick=function(){if(R.next&&hLeaveOk())loadHours(R.next)};   // 換月份前：還有沒存的先提醒
   if($('hCopy'))$('hCopy').onclick=hCopy;
+  hFinBind();
   hMonthBind();duAskBind();
   window.scrollTo(0,sy);
 }
@@ -1838,7 +1844,7 @@ function hSave(d,force){var r=HR.data[d]||{s:[],n:''};if(!force){hBtn(d);return}
     if(su&&!su.h){var w2=$('hSt');if(w2)w2.textContent='⚠️ '+HR.m+'/'+d+' 支援早餐還沒選館別（雙／企），選了才會存';return}
     ex={lt:r.lt>0?r.lt:'',su:su}}
   var st=$('hSt');if(st)st.textContent='儲存中…';
-  return call('saveMyHours',TOKEN,HR.ym,+d,segs,r.n||'',!!r.p,ex).then(function(){var s=$('hSt');if(s)s.textContent='✓ 已儲存';(HX[d]=HX[d]||{}).saved=hSnap(d);hBtn(d);return true}).catch(function(e){var s=$('hSt');if(s)s.textContent='';alert('沒有存到：'+e.message)})}
+  return call('saveMyHours',TOKEN,HR.ym,+d,segs,r.n||'',!!r.p,ex).then(function(rr){var s=$('hSt');if(s)s.textContent='✓ 已儲存';if(rr&&rr.unfin){HR.fin='';toast('時數改過了，記好後請再按一次「全部記好了，進行回報」')}hFinUpd();(HX[d]=HX[d]||{}).saved=hSnap(d);hBtn(d);return true}).catch(function(e){var s=$('hSt');if(s)s.textContent='';alert('沒有存到：'+e.message)})}
 function hGo(d){if(!$('hd'+d)){HF='all';drawHours()}
   var r=HR.data[d];if(HR.edit&&!HR.off[d]&&(!r||!r.s.length)){hDay(d).s.push(HR.night?[HR.night.seg[0],HR.night.seg[1],'']:['','','']);drawHours()}   // 夜櫃：預設大夜班 22:30～06:30，選館別就存
   var el=$('hd'+d);window.scrollTo({top:zRect(el).top+window.scrollY-(document.body.classList.contains('testing')?58:8),behavior:'auto'});   // 點日期：那天捲到畫面最上面（測試提示條下面）
@@ -2985,6 +2991,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="141",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="142",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
