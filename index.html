@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612282052';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612291546';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1674,7 +1674,7 @@ function drawHours(){
     '<div class="hfilt"><button data-hf="all"'+(HF==='all'?' class="on"':'')+'>全部日期</button><button data-hf="has"'+(HF==='has'?' class="on"':'')+'>只看有上班</button></div></div>'+
     '<div id="hSum">'+hSumH(o)+'</div>'+hCoH()+duTopH()+hMonthH()+
     '<div class="hcalw">'+(HCM==='tab'?'<div class="hcf" id="hcf">'+hCfH()+'</div>':'')+'<div class="hcal'+(HCM==='cell'?' hcm':'')+'">'+c+'</div><div class="hlg"><span><i style="background:#dbe4ff"></i>4 小時內</span><span><i style="background:#8fa6f5"></i>4～8</span><span><i style="background:#2f4fd0"></i>8 以上</span><span><i style="background:#fdeeee"></i>休假</span>'+(hasB?'<span><i style="box-shadow:inset 0 0 0 2px #f59e0b"></i>特殊日</span>':'')+'<span class="g">點日期會跳到那一天</span></div></div>'+
-    (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。每一段都要點選在<b>雙</b>或<b>企</b>上班。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。<b>改完按那天右下角的「儲存」才會存</b>，存好按鈕會消失。</div>':'<div class="banner warn" style="margin-top:10px">上個月的時數已經在 1 號中午 12 點截止，只能看、不能改（以公司記的為準）。</div>')+
+    (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。每一段都要點選在<b>雙</b>或<b>企</b>上班。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。<b>改完按那天右下角的「儲存」才會存</b>，存好按鈕會消失。<br><b>每天記好、存好，就會自動交給主管</b>，不用另外回報或傳 LINE。</div>':'<div class="banner warn" style="margin-top:10px">上個月的時數已經在 1 號中午 12 點截止，只能看、不能改（以公司記的為準）。</div>')+
     '<div style="margin-top:12px">'+(h||'<div class="muted" style="padding:14px 4px">這個月還沒有記任何時數。</div>')+'</div>'+
     '</div><div class="hfoot z'+HFZ+'"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+(R.copy&&!R.co?'<button id="hCopy">複製給主管</button>':'')+'</div>';
   hFzBind();
@@ -1762,7 +1762,7 @@ function drawDuty(){var R=DU,h='',RG=R.list.filter(function(p){return p.grp!=='t
   h+=LB.length||LA.length?LB.map(duRowH).join(''):!RG.length&&!TN.length?'<div class="muted" style="padding:14px 4px">班表這天沒有人排在'+esc(R.hall)+'。</div>':DUT==='n'?'<div class="duok">✓ '+esc(R.hall)+'這天都核對完了</div>':'<div class="muted" style="padding:14px 4px">還沒有人核對。</div>';
   if(LC.length)h+='<div class="dusec n">🌙 今晚大夜班：人到了先改上班時間、勾選存（只記上班，明早早班主管再核對）</div>'+LC.map(duRowH).join('');
   if(R.edit&&R.others.length&&DUT==='n')h+='<div class="duaddp"><div class="duaddr"><input id="duAddSel" maxlength="10" placeholder="＋ 加人：打名字" autocomplete="off"><button class="p" id="duAddGo">加入</button></div></div>';   /* 周副 12/27：不用選單，自己打名字 */
-  $('dutyCard').innerHTML=h;$('dutyCard').className='card dut'+(R.hall==='企'?'q':'s');duBind()}
+  $('dutyCard').innerHTML=h;$('dutyCard').className='card dut'+(R.hall==='企'?'q':'s')+($('st-duty').classList.contains('on')?'':' hide');   /* 周副 12/29：資料晚回來時，不在時數表分頁就保持隱藏（不然會冒在時數小幫手下面） */duBind()}
 function duRowUpd(nm){var p=duP(nm),el=document.querySelector('#dutyCard [data-dur="'+nm.replace(/"/g,'\\"')+'"]');if(!p||!el)return;
   var S=DUA[nm]?[]:DUX[nm]||[],t=DUA[nm]?0:duMin(S),tt=el.querySelector('.htot');tt.className='htot'+(t?'':' z');tt.textContent=t?hFmt(t)+' 小時':'0';DUL[nm]=duLtOf(nm);var lv=el.querySelector('[data-dultv]');if(lv)lv.innerHTML=duLtTxt(nm);
   [].forEach.call(el.querySelectorAll('.hseg'),function(sg,k){var s=S[k];if(!s)return;var x=hMin(s[0],s[1]);sg.querySelector('.hh').textContent=x?hFmt(x)+' 時':'—'});
@@ -2985,6 +2985,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="139",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="140",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
