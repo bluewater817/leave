@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310411';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310416';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -301,7 +301,8 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plckwin .plckp{margin:0}
 .plchkwin{left:16px;right:auto;width:460px}.plchkwin pre{white-space:pre-wrap;margin:4px 0 0;font-family:inherit;font-size:13px}
 @media(max-width:640px){.plchkwin{left:8px;right:8px;width:auto;top:auto;bottom:8px}}.plckwin .plbh{position:sticky;top:0;background:#fff;padding:6px 0;z-index:1;cursor:move;user-select:none}
-@media(max-width:640px){.plckwin{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:60vh}}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
+@media(max-width:640px){.plckwin{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:60vh}}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}
+.plckb{color:#1d4ed8;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
 .plroles{margin-top:6px}.plroles summary{cursor:pointer;padding:6px 0}
 .plpop{position:fixed;z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:10px;max-height:80vh;overflow:auto;font-size:14px}
 .plpop.plsheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto!important;max-height:70vh}
@@ -837,7 +838,7 @@ function plTimeIssues(k){var ds=PL.days[k],A0=PL.avail[ds]||{},out=[];plDayMins(
     if(bad.length)out.push(n+'：'+(A.v?'假表「'+A.v+'」':'可上班 '+(A.av||''))+' 可上 '+A.w.map(function(w){return plHm(w[0])+'～'+plHm(w[1])}).join('、')+'，排了 '+bad.map(function(b){return plHm(b[0])+'～'+plHm(b[1])}).join('、'))});
   return out}
 function plCkHtml(){if(!PLCK)return'';var at=PLCKAT?plPad(PLCKAT.getHours())+':'+plPad(PLCKAT.getMinutes()):'',any=false;
-  var body=PLCK.map(function(d){var L=[];d.bad.forEach(function(x){L.push(['r','✗ '+x])});d.warn.forEach(function(x){L.push(['o','⚠ '+x])});d.dup.forEach(function(x){L.push(['r','重複排班　'+x])});d.pos.forEach(function(x){L.push(['o','位置：'+x])});if(d.unk.length)L.push(['o','認不出：'+d.unk.join('、')]);(d.tm||[]).forEach(function(x){L.push(['o','⏰ '+x])});
+  var body=PLCK.map(function(d){var L=[];d.bad.forEach(function(x){L.push(['r','✗ '+x])});d.warn.forEach(function(x){L.push(['o','⚠ '+x])});d.dup.forEach(function(x){L.push(['r','重複排班　'+x])});d.pos.forEach(function(x){L.push(['o','位置：'+x])});if(d.unk.length)L.push(['o','認不出：'+d.unk.join('、')]);(d.tm||[]).forEach(function(x){L.push(['o','⏰ '+x])});(d.staff||[]).forEach(function(x){L.push(['b',(x.dir==='少'?'⬇ 少　':'⬆ 多　')+x.sec+'：'+x.m])});   /* 周副 12/31：人力建議（照規則算，依實際情況調整） */
     var miss=d.miss.length?'<div class="plckm"><b>沒排到</b>'+d.miss.map(function(n){return plChip(n)}).join(' ')+'</div>':'';if(L.length||miss)any=true;
     var dd=new Date(d.ds+'T00:00:00'),lb=(dd.getMonth()+1)+'/'+dd.getDate()+'('+'日一二三四五六'[dd.getDay()]+')';
     return'<div class="plckd"><div class="plckh">'+lb+(L.length||miss?'':' <span style="color:#16a34a">✓ 沒有問題</span>')+'</div>'+miss+L.map(function(x){return'<div class="plck'+x[0]+'">'+esc(x[1])+'</div>'}).join('')+'</div>'}).join('');
@@ -3315,6 +3316,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="168",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="169",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
