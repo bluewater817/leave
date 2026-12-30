@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310302';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310326';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -914,7 +914,7 @@ function drawPlan(){
 
   $('plclr').onclick=function(){if(!confirm(plDayLb(PLD)+' 這天排的全部清掉？'))return;var L2=PL.lay[PLD];Object.keys(PLV).forEach(function(k){var m=/^([A-Z]+)(\d+)$/.exec(k),c=0;for(var i=0;i<m[1].length;i++)c=c*26+m[1].charCodeAt(i)-64;if((c>=20)===(L2.dc>0)&&((+m[2]>=33)===(L2.dr>0)))delete PLV[k]});plSave();drawPlan()};
   $('plx').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';clearTimeout(PLSV);call('adminPlanSave',APIN,PL.start,PLV).then(function(){return call('adminPlanExport',APIN,PL.start)}).then(function(r){b.disabled=false;b.textContent='匯出班表 Excel';
-    var f=r.fill||{};fxConfirm('已匯出班表',r.file+' 存在雲端「'+r.folder+'」（範本 '+r.tpl+'）。'+(f.done?'間數、團、夜櫃也自動填好了。':f.err?'自動填間數沒成功：'+f.err:''),r.url?'開啟檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出班表 Excel';err(e)})};
+    var f=r.fill||{};fxConfirm('已匯出班表',r.file+' 存在雲端「'+r.folder+'」（範本 '+r.tpl+'）。'+(f.done?'間數、團、夜櫃也自動填好了。':f.err?'自動填間數沒成功：'+f.err:'')+(r.flex&&r.flex.length?'彈休已填入：'+r.flex.join('、')+'。':''),r.url?'開啟檔案':'好',function(){if(r.url)window.open(r.url,'_blank')});if(r.flex&&r.flex.length)loadPlan(PL.start)   /* 周副 12/31：匯出時填了彈休，畫面也更新 */}).catch(function(e){b.disabled=false;b.textContent='匯出班表 Excel';err(e)})};
   [].forEach.call(document.querySelectorAll('#a-plan .plc'),function(td){td.onclick=function(ev){ev.stopPropagation();plPop(td)}});
   [].forEach.call(document.querySelectorAll('.plauto'),function(b){b.onclick=function(){plAuto(L.boxes[+b.dataset.b])}});
   /* 周副 12/31：切換主管櫃台／PT 只換本月累計那一塊，不重畫整頁（畫面不跳） */
@@ -3311,6 +3311,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="164",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="165",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
