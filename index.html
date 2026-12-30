@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310209';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310222';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -287,7 +287,10 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plmini{align-self:flex-start}.plmini td,.plmini th{padding:2px 7px;font-size:13px}.plmini td{font-weight:bold;text-align:center;min-width:34px}.plmini th{white-space:nowrap}
 .plstat{margin:6px 0 12px}.plstat select{width:auto;padding:2px 6px;margin-left:auto}.plstat .plt td,.plstat .plt th{padding:2px 6px;font-size:13px}.plstat .plt td:nth-child(2){text-align:right;font-weight:bold}
 .plmf{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:14px}.plmf label{display:flex;gap:6px;align-items:center}.plmf select{width:auto;padding:2px 4px}.plmf input{width:auto}.plmf button{width:100%}
-.plright{display:flex;flex-direction:column;gap:6px;min-width:260px;max-width:360px}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
+.plright{display:flex;flex-direction:column;gap:6px;min-width:260px;max-width:360px}
+.plright:not(.plckcol){min-width:0;width:auto;max-width:240px}   /* 周副 12/31：核對移走，累計欄縮窄 */
+.plright:not(.plckcol) .plt{width:auto}
+.plright.plckcol{flex:1;min-width:240px;max-width:380px}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
 .plroles{margin-top:6px}.plroles summary{cursor:pointer;padding:6px 0}
 .plpop{position:fixed;z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:10px;max-height:80vh;overflow:auto;font-size:14px}
 .plpop.plsheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto!important;max-height:70vh}
@@ -888,7 +891,7 @@ function drawPlan(){
     bs.forEach(function(b){for(var c4=b.c;c4<=b.c+1;c4++)for(var r4=b.r0;r4+1<=b.r1;r4+=2)rows+='<tr>'+cell(c4,r4,'plsupn')+cell(c4,r4+1)+'</tr>'});
     return rows?'<div class="plbox" style="grid-area:b"><div class="plbh"><b>可支援</b><span class="muted" style="font-size:12px">名字｜班別或休X</span></div><table class="plt">'+rows+'</table></div>':''};
   var seen0={};   /* 指定班｜可支援／上班上課｜可支援、訓練／休假｜待排 */
-  h+='</div><div class="plboxes plgrid">'+supHtml()+L.boxes.map(function(b,i){if(b.label==='連續假日'||b.label==='可支援'||b.label==='報到'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div><div class="plright">'+plCkHtml()+plStatHtml()+'</div></div>';
+  h+='</div><div class="plboxes plgrid">'+supHtml()+L.boxes.map(function(b,i){if(b.label==='連續假日'||b.label==='可支援'||b.label==='報到'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div><div class="plright">'+plStatHtml()+'</div>'+(plCkHtml()?'<div class="plright plckcol">'+plCkHtml()+'</div>':'')+'</div>';   /* 周副 12/31：核對放最右邊一欄，不擠下本月累計 */
   /* 職務設定 */
   h+='<details class="plroles"'+(PLRS?' open':'')+'><summary><b>職務設定</b>（誰可以排哪個位置'+(R.seeded?'；先照你說過的規則和最近的班表勾好了，請檢查':'')+'）</summary><div style="overflow:auto"><table class="plt"><tr><th>人員</th>'+R.roleList.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+
     R.staff.map(function(s){return'<tr><td>'+plChip(s.name)+'</td>'+R.roleList.map(function(x){var on=(PLR[s.name]||[]).indexOf(x)>=0;return'<td><input type="checkbox" class="plrk" data-n="'+esc(s.name)+'" data-x="'+esc(x)+'"'+(on?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><button class="p" id="plrsave" style="width:auto;margin-top:8px">儲存職務</button></details>';
@@ -912,7 +915,8 @@ function drawPlan(){
 }
 /* 這一格要看哪個時段、哪個職務 */
 function plSlot(c,r){var L=PL.lay[PLD];
-  if(PL_ROWS.indexOf(r)>=0){var sg=L.rows[r][0],w=plSegW(sg),C=PL_COLS[c];return{seg:sg,w:w,role:C[2],title:(C[0]==='雙'?'雙星':'企業家')+' '+sg+' '+C[1],time:true}}
+  var bx0=L.boxes.filter(function(x){return c>=x.c&&c<=x.c+1&&r>=x.r0&&r<=x.r1})[0];if(bx0&&!PL_COLS[c])return{seg:'',w:null,role:'',title:bx0.label,box:bx0.label};   /* 周副 12/31：下面的框（休假、待排…）和時段同一列時，以前會當成時段而出錯、選單打不開 */
+  if(PL_ROWS.indexOf(r)>=0&&PL_COLS[c]){var sg=L.rows[r][0],w=plSegW(sg),C=PL_COLS[c];return{seg:sg,w:w,role:C[2],title:(C[0]==='雙'?'雙星':'企業家')+' '+sg+' '+C[1],time:true}}
   if(r===10||r===11)return{seg:'1a',w:[390,570],role:'1A',title:(c<=6?'雙星':'企業家')+' 1A'};
   if(r===7&&c>=9)return{seg:'',w:[390,720],role:'網訂',title:'企業家 早班網訂'};
   if(r===7)return{seg:'',w:[390,570],role:'',title:'雙星 1F電'};
@@ -3281,6 +3285,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="159",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="160",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
