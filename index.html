@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310222';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310233';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -280,7 +280,8 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plseg{background:#f8fafc;font-weight:bold;white-space:nowrap}.plseg small{display:block;font-weight:normal;color:#64748b;font-size:11px}
 .plc{min-width:66px;height:26px;cursor:pointer}.plc:hover{background:#eff6ff}.plc.plsel{outline:3px solid #f59e0b;outline-offset:-3px;background:#fffbeb}.plc.plneed{box-shadow:inset 0 0 0 2px #fca5a5}
 .plnm{display:inline-block;padding:1px 5px;border-radius:4px;white-space:nowrap;font-weight:bold;border:1px solid #64748b}.pltx{font-weight:bold;white-space:nowrap}
-.plrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c b' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
+.plrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.plctr{width:fit-content;max-width:100%;margin:0 auto}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c b' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
 .plnew2{display:inline-flex;gap:8px;align-items:center;margin-left:8px;padding:4px 6px 4px 10px;border:1px solid #93c5fd;background:#eff6ff;border-radius:8px;font-size:14px}.plnew2 button{width:auto;padding:5px 12px}
 .plchk{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;background:#fff7ed;border:1px solid #fdba74}.plchk pre{white-space:pre-wrap;margin:6px 0 0;font-family:inherit;font-size:13px;max-height:260px;overflow:auto}.plchk button{width:auto;padding:4px 10px}
 .plclip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}.plclip button{width:auto;padding:5px 10px;font-size:13px}
@@ -848,7 +849,7 @@ function plAuto3(){var before=JSON.stringify(PLV);
     set(R(11,11),x==='庭'?'翊庭X':x==='晴'?'小晴X':'',/^(翊庭|小晴)X$/);
     /* 上班上課框（周副 12/31）：休假的人太多時會問上班上課的人能不能來，時間軸有排他，就從上班上課框刪掉 */
     var on2={};PL_ROWS.forEach(function(r2){[4,5,6,7,9,10,11,12].forEach(function(c2){var t2=plTok(PLV[R(c2,r2)]);if(t2&&t2.name&&!t2.pai)on2[t2.name]=1})});
-    L.boxes.filter(function(b){return b.label==='上班上課'}).forEach(function(b){var refs=[],vals=[];for(var c3=b.c;c3<=b.c+1;c3++)for(var r3=b.r0;r3<=b.r1;r3++)refs.push(R(c3,r3));
+    L.boxes.filter(function(b){return b.label==='上班上課'||b.label==='待排'}).forEach(function(b){var refs=[],vals=[];   /* 周副 12/31：待排的人排到班了也自動消失 */for(var c3=b.c;c3<=b.c+1;c3++)for(var r3=b.r0;r3<=b.r1;r3++)refs.push(R(c3,r3));
       var kept=refs.map(function(k3){return PLV[k3]||''}).filter(function(v3){if(!v3)return false;var t3=plTok(v3);return!(t3&&t3.name&&on2[t3.name])});
       if(kept.length===refs.filter(function(k3){return PLV[k3]}).length)return;refs.forEach(function(k3,i3){if(kept[i3])PLV[k3]=kept[i3];else delete PLV[k3]})});
     /* 多幾人（周副 12/31，照歷史班表）：1b 雙外場有寫全名（上到 12:00）＝F15 多1，只寫一個字＝T1；
@@ -868,7 +869,7 @@ function drawPlan(){
   var sn=R.san[ds]||{};
   var cell=function(c,r,cls){var k=plRef(c,r),v=PLV[k]||'';return'<td class="plc'+(cls?' '+cls:'')+(v?'':' ple')+'" data-r="'+k+'" data-c="'+c+'" data-rw="'+r+'">'+(v?plChip(v):'')+'</td>'};
   /* 上方：1F電、網訂、1A */
-  h+='<div class="plwrap"><table class="plt"><tr><th></th><th colspan="2" class="plh1">雙星</th></tr>'+
+  h+='<div class="plctr"><div class="plwrap"><table class="plt"><tr><th></th><th colspan="2" class="plh1">雙星</th></tr>'+   /* 周副 12/31：整個排班畫面置中 */
     '<tr><td class="plseg">1F電</td>'+cell(5,7)+cell(6,7)+'</tr>'+[10,11].map(function(r){return'<tr><td class="plseg">1A</td>'+cell(5,r)+cell(6,r)+'</tr>'}).join('')+'</table>'+
     '<table class="plt"><tr><th></th><th colspan="4" class="plh2">企業家</th></tr>'+
     '<tr><td class="plseg">早班<small>網訂</small></td>'+cell(9,7)+cell(10,7)+cell(11,7)+cell(12,7)+'</tr>'+[10,11].map(function(r){return'<tr><td class="plseg">1A</td><td></td>'+cell(10,r)+cell(11,r)+'<td></td></tr>'}).join('')+'</table>'+plMiniHtml()+'</div>';
@@ -895,7 +896,7 @@ function drawPlan(){
   /* 職務設定 */
   h+='<details class="plroles"'+(PLRS?' open':'')+'><summary><b>職務設定</b>（誰可以排哪個位置'+(R.seeded?'；先照你說過的規則和最近的班表勾好了，請檢查':'')+'）</summary><div style="overflow:auto"><table class="plt"><tr><th>人員</th>'+R.roleList.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+
     R.staff.map(function(s){return'<tr><td>'+plChip(s.name)+'</td>'+R.roleList.map(function(x){var on=(PLR[s.name]||[]).indexOf(x)>=0;return'<td><input type="checkbox" class="plrk" data-n="'+esc(s.name)+'" data-x="'+esc(x)+'"'+(on?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><button class="p" id="plrsave" style="width:auto;margin-top:8px">儲存職務</button></details>';
-  $('a-plan').innerHTML=h;
+  h+='</div>';$('a-plan').innerHTML=h;
   [].forEach.call(document.querySelectorAll('.pldt'),function(b){b.onclick=function(){PLD=+b.dataset.k;plPopClose();drawPlan()}});
   $('plgo').onclick=function(){var v=$('plst0').value;if(v)loadPlan(v)};
   if($('plchkx'))$('plchkx').onclick=function(){PLCHK='';drawPlan()};
@@ -924,9 +925,10 @@ function plSlot(c,r){var L=PL.lay[PLD];
   if(r===32)return{seg:'',w:null,role:'',title:'最後下班'};
   var b=L.boxes.filter(function(x){return c>=x.c&&c<=x.c+1&&r>=x.r0&&r<=x.r1})[0];return{seg:'',w:null,role:'',title:b?b.label:'',box:b?b.label:''}}
 /* 一個人能不能排這格：{ok:2 可以／1 部分／0 不行, why} */
-function plCan(n,S,used,ref){var A=(PL.avail[PL.days[PLD]]||{})[n]||{w:null},why=A.v?'假表「'+A.v+'」':A.blank==='av'?(A.av?'可上班 '+A.av:'可上班時間這天沒勾'):A.blank==='ft'?'假表空白（正職）':'假表空白';
+/* 周副 12/31：同一段已排在別格的人不再列「不行」→ 照時間判斷，註明「在 X，排入會搬過來」 */
+function plCan(n,S,used,ref){var o=S.time&&used[n]?used[n].filter(function(u){return u.seg===S.seg&&u.ref!==ref})[0]:null,q=plCan0(n,S,used,ref);if(o&&q.ok>0)q.why=(q.why?q.why+'；':'')+'在 '+o.where+'，排入會搬過來';return q}
+function plCan0(n,S,used,ref){var A=(PL.avail[PL.days[PLD]]||{})[n]||{w:null},why=A.v?'假表「'+A.v+'」':A.blank==='av'?(A.av?'可上班 '+A.av:'可上班時間這天沒勾'):A.blank==='ft'?'假表空白（正職）':'假表空白';
   if(A.off)return{ok:0,why:why};
-  if(S.time&&used[n]){var o=used[n].filter(function(u){return u.seg===S.seg&&u.ref!==ref})[0];if(o)return{ok:0,why:'已排在 '+o.where}}
   if(!S.w)return{ok:2,why:why};
   var s=S.w[0],e=S.w[1],full=(A.w||[]).some(function(x){return x[0]<=s&&x[1]>=e}),part=(A.w||[]).filter(function(x){return x[0]<e&&x[1]>s})[0];
   if(full)return{ok:2,why:why+(A.ask?'（待問）':''),warn:A.blank==='pt'||A.ask};
@@ -938,21 +940,25 @@ function plPop(td){plPopClose();td.classList.add('plsel');
   var rank=(PL.rank[S.role]||{}),near=function(n){return(used[n]||[]).some(function(u){var m=/^([A-Z]+)/.exec(u.ref)[1];return m===/^([A-Z]+)/.exec(k)[1]})};
   var list=PL.staff.map(function(s){var q=plCan(s.name,S,used,k);q.s=s;q.role=!S.role||(PLR[s.name]||[]).indexOf(S.role)>=0;q.near=near(s.name);return q});
   if(S.box==='休假')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=A.off&&/休|出行|假/.test(A.v)?2:1;q.role=true});
+  if(S.box==='待排')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=/PT/.test(q.s.dept)&&!A.off&&A.v&&!used[q.s.name]?2:1;q.role=true});   /* 周副 12/31：待排＝假表有寫、這天還沒排到的 PT */
   if(S.box==='上班上課')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=/^(上班|上課)$/.test(A.v)?2:1;q.role=true});
   var ord=function(a,b){return(b.near-a.near)||((rank[a.s.name]!=null?rank[a.s.name]:99)-(rank[b.s.name]!=null?rank[b.s.name]:99))||PL.staff.indexOf(a.s)-PL.staff.indexOf(b.s)};
   var good=list.filter(function(q){return q.ok===2&&q.role}).sort(ord),part=list.filter(function(q){return q.ok===1&&q.role}).sort(ord),other=list.filter(function(q){return q.ok>0&&!q.role}).sort(ord),no=list.filter(function(q){return q.ok===0&&q.role});
   var sw=function(q){var t=String(q.why||'').replace(/^假表空白（正職）|^假表空白/,'').replace(/^假表「([^」]*)」/,'$1').replace(/^[；，]/,'').replace(/（待問）/,' 待問');if(q.near)t=t?t+'；接著上':'接著上';return t};
   var row=function(q,cls){var t=sw(q);return'<div class="plcd'+(cls?' '+cls:'')+'" data-n="'+esc(q.s.name)+'"'+(q.from!=null?' data-f="'+q.from+'" data-t="'+q.to+'"':'')+'>'+plChip(q.s.name)+(t?'<span class="plwhy">'+esc(t)+'</span>':'')+'</div>'};
   var h='<div class="plph"><b>'+esc(plDayLb(PLD)+' '+S.title)+'</b>'+(S.w&&S.time?'<span class="muted">'+plHm(S.w[0])+'～'+plHm(S.w[1])+'</span>':'')+'<span style="flex:1"></span><button class="g" id="plpc">✕</button></div>'+((PLCLIP&&PLCLIP!==cur)||cur||(S.seg==='3a'&&c>=9)||S.role==='1A'?'<div class="plclip">'+(S.seg==='3a'&&c>=9&&cur!=='雙支X'?'<button class="g" id="plsz" style="background:#000;color:#fff">雙支X</button>':'')+(S.role==='1A'?(cur!=='夜支X'?'<button class="g plqk" data-v="夜支X" style="background:#00CCFF;color:#000">夜支X</button>':'')+(cur!=='房X'?'<button class="g plqk" data-v="房X" style="background:#FF6600;color:#000">房X</button>':''):'')+(PLCLIP&&PLCLIP!==cur?'<button class="p" id="plpaste">貼上「'+esc(PLCLIP)+'」</button>':'')+(cur?'<button class="g" id="plcopy">複製這格（'+esc(cur)+'）</button>':'')+(PLCLIP&&PLCLIP!==cur?'<span class="muted" style="font-size:12px">Ctrl+V 也可以貼</span>':'')+'</div>':'')+'<div class="plcols"><div class="plL">'+
-    '<div class="plgl" style="color:#16a34a">可以上（'+good.length+'）</div>'+(good.map(function(q){return row(q,q.warn?'plw':'')}).join('')||'<div class="muted" style="font-size:13px">沒有</div>')+
-    (part.length?'<div class="plgl" style="color:#b45309">只有一部分時間（'+part.length+'）</div>'+part.map(function(q){return row(q,'plw')}).join(''):'')+
+    '<div class="plgl" style="color:#16a34a">'+(S.box==='休假'?'假表是休':S.box==='上班上課'?'假表是上班、上課':S.box==='待排'?'還沒排到的 PT':'可以上')+'（'+good.length+'）</div>'+(good.map(function(q){return row(q,q.warn?'plw':'')}).join('')||'<div class="muted" style="font-size:13px">沒有</div>')+
+    (part.length?'<div class="plgl" style="color:#b45309">'+(S.box==='休假'||S.box==='上班上課'||S.box==='待排'?'其他人':'只有一部分時間')+'（'+part.length+'）</div>'+part.map(function(q){return row(q,'plw')}).join(''):'')+
     (other.length?'<div class="plgl" style="color:#64748b;cursor:default">職務沒勾的人（'+other.length+'）</div>'+other.map(function(q){return row(q,'plo')}).join(''):'')+
     (no.length?'<details><summary class="plgl" style="color:#94a3b8">不行（'+no.length+'）</summary>'+no.map(function(q){return'<div class="plcd plno">'+plChip(q.s.name)+'<span class="plwhy">'+esc(sw(q))+'</span></div>'}).join('')+'</details>':'')+
     '</div><div class="plR"><div id="plsel"><div class="muted" style="font-size:13px">先點左邊的名字</div></div>'+
     '<div class="plfoot"><div class="muted" style="font-size:12px">或自己打</div><div class="plpi"><input id="plin" value="'+esc(cur)+'" placeholder="例 5冠傑、N11、休2"><button class="p" id="plok">確定</button></div>'+(cur?'<button class="g" id="plrm" style="width:100%;margin-top:6px">清空這格（'+esc(cur)+'）</button>':'')+'</div></div></div>';
   var p=document.createElement('div');p.className='plpop plpop2';p.innerHTML=h;document.body.appendChild(p);PLPOP=p;
   var rc=td.getBoundingClientRect(),W=Math.min(370,window.innerWidth-16);p.style.width=W+'px';
-  if(window.innerWidth<640){p.classList.add('plsheet')}else{var x=Math.min(rc.right+6,window.innerWidth-W-8);if(x<rc.right&&rc.left-W-6>8)x=rc.left-W-6;p.style.left=Math.max(8,x)+'px';p.style.top=Math.max(8,Math.min(rc.top,window.innerHeight-Math.min(p.offsetHeight,window.innerHeight*0.8)-8))+'px'}
+  if(window.innerWidth<640){p.classList.add('plsheet')}else{var x=Math.min(rc.right+6,window.innerWidth-W-8);if(x<rc.right&&rc.left-W-6>8)x=rc.left-W-6;p.style.left=Math.max(8,x)+'px';
+    /* 周副 12/31：點了名字後視窗變高會超出畫面下面 → 每次高度變了就重新擺，整個視窗一定在畫面裡 */
+    var plPlace=function(){if(!p.isConnected)return;var hh=Math.min(p.offsetHeight,window.innerHeight-16);p.style.top=Math.max(8,Math.min(rc.top,window.innerHeight-hh-8))+'px'};plPlace();p.style.maxHeight=(window.innerHeight-16)+'px';
+    if(window.ResizeObserver)new ResizeObserver(plPlace).observe(p);else setTimeout(plPlace,50)}
   p.onclick=function(e){e.stopPropagation()};
   var put=function(v){v=String(v||'').trim();if(v){PLV[k]=v;var tk=plTok(v);if(tk&&tk.name&&!tk.pai)PLCLIP=v}else delete PLV[k];plSave();plPopClose();drawPlan()};
   PLPOP.plPut=put;PLPOP.plCur=cur;if($('plsz'))$('plsz').onclick=function(){put('雙支X')};[].forEach.call(p.querySelectorAll('.plqk'),function(b){b.onclick=function(){put(b.dataset.v)}});   /* 周副 12/31：1A 可以直接選夜支X、房X */   /* 周副 12/31：企業家 3A 可以選雙支X */
@@ -968,15 +974,19 @@ function plPop(td){plPopClose();td.classList.add('plsel');
         '<div id="plpart" class="plpart'+(f0||t0?'':' hide')+'"><label>幾點上 <select id="plfr">'+o(f0)+'</select></label><label>幾點下 <select id="plto">'+o(t0)+'</select></label></div></div>'}
     var SEGS=['1a','1b','2a','2b','3a','3b'],si=SEGS.indexOf(S.seg);if(S.time&&si>=0&&si<5)r+='<label class="plopt">一路排到 <select id="plthru"><option value="">只有這段</option>'+SEGS.slice(si+1).map(function(x){return'<option value="'+x+'">'+x+'</option>'}).join('')+'</select></label>';
     if(S.time&&n!=='施總')r+='<label class="plopt"><input type="checkbox" id="pl1c"> 只寫一個字（'+esc(n.charAt(n.length-1))+'，主管判斷要不要留）</label>';
+    /* 周副 12/31：同一段他已經排在別格 → 「搬過來」預設勾，排入時原本那格清掉，不用先去取消 */
+    var CRM={'1a':[13,14],'1b':[16,17],'2a':[19,20],'2b':[22,23],'3a':[25,26,27],'3b':[29,30,31]},elsewhere=function(sg){var out=[];if(!CRM[sg])return out;Object.keys(PL_COLS).forEach(function(cc){CRM[sg].forEach(function(rr){var rf=plRef(+cc,rr);if(rf===k)return;var tk=plTok(PLV[rf]);if(tk&&tk.name===n&&!tk.pai){var C2=PL_COLS[cc];out.push({ref:rf,lb:(C2[0]==='雙'?'雙星':'企業家')+' '+sg+' '+C2[1]})}})});return out};
+    var mv=S.time?elsewhere(S.seg):[];PLPOP.plMvSegs=elsewhere;
+    if(mv.length)r+='<label class="plopt" style="color:#1d4ed8"><input type="checkbox" id="plmv" checked> 從 '+esc(mv.map(function(x){return x.lb}).join('、'))+' 搬過來（原本那格清掉）</label>';
     r+='<label class="plopt"><input type="checkbox" id="plx1"> 預備班（X）</label><div class="plprev">寫成：<b id="plpv"></b></div><button class="p" id="plgo2" style="width:100%">排入</button>';
     $('plsel').innerHTML='<div style="margin-bottom:8px">'+plChip(n)+'</div>'+r;
     var val=function(){var part=p.querySelector('input[name=plwh]:checked'),np=!part||part.value==='1',fr=!np&&$('plfr')?$('plfr').value:'',to=!np&&$('plto')?$('plto').value:'';return(fr?code(+fr):'')+($('pl1c')&&$('pl1c').checked?n.charAt(n.length-1):core)+(to?code(+to):'')+($('plx1').checked?'X':'')};
     var upd=function(){var part=p.querySelector('input[name=plwh]:checked');if($('plpart'))$('plpart').classList.toggle('hide',!part||part.value==='1');$('plpv').textContent=val()};
     [].forEach.call($('plsel').querySelectorAll('input,select'),function(x){x.onchange=upd});upd();
-    $('plgo2').onclick=function(){var v=val(),th=$('plthru')?$('plthru').value:'';if(!th){put(v);return}
+    $('plgo2').onclick=function(){var v=val(),th=$('plthru')?$('plthru').value:'',mvOn=$('plmv')&&$('plmv').checked,clr=function(sg){if(mvOn)elsewhere(sg).forEach(function(x){delete PLV[x.ref]})};clr(S.seg);if(!th){put(v);return}
       /* 一路排到（周副 12/31）：同一欄後面幾段也排這個人（整段、不加時間），每段放在跟這格同樣位置，有人了就放那段另一格 */
       var CR={'1a':[13,14],'1b':[17,16],'2a':[19,20],'2b':[23,22],'3a':[25,26,27],'3b':[31,30,29]},pos=(CR[S.seg]||[]).indexOf(+td.dataset.rw),miss=[];
-      PLV[k]=v;SEGS.slice(si+1,SEGS.indexOf(th)+1).forEach(function(sg){var rows=CR[sg],tr=rows[Math.max(0,Math.min(pos,rows.length-1))],cand=[tr].concat(rows.filter(function(x){return x!==tr})),hit=cand.filter(function(x){return!PLV[plRef(c,x)]})[0];
+      PLV[k]=v;SEGS.slice(si+1,SEGS.indexOf(th)+1).forEach(function(sg){clr(sg);var rows=CR[sg],tr=rows[Math.max(0,Math.min(pos,rows.length-1))],cand=[tr].concat(rows.filter(function(x){return x!==tr})),hit=cand.filter(function(x){return!PLV[plRef(c,x)]})[0];
         if(hit)PLV[plRef(c,hit)]=($('pl1c')&&$('pl1c').checked?n.charAt(n.length-1):core);else miss.push(sg)});
       if(miss.length)toast(miss.join('、')+' 這欄滿了，沒排');put(PLV[k])}};
   [].forEach.call(p.querySelectorAll('.plcd:not(.plno)'),function(d){d.onclick=function(){pick(d)};d.ondblclick=function(){pick(d);put($('plpv').textContent)}});
@@ -3285,6 +3295,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="160",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="161",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
