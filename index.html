@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310403';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310411';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -770,7 +770,7 @@ $('toAdmin').onclick=function(){
 var PL=null,PLV={},PLD=0,PLR={},PLSV=0,PLPOP=null,PLRS=false,PLCHK='',PLCLIP='',PLSTF='',PLCK=null,PLCKAT=null;
 var PL_ROWS=[13,14,16,17,19,20,22,23,25,26,27,29,30,31],PL_COLS={4:['雙','主管','雙主管'],5:['雙','男外場','男外場'],6:['雙','女外場','女外場'],7:['雙','櫃台','櫃台'],9:['企','主管','企主管'],10:['企','男外場','男外場'],11:['企','女外場','女外場'],12:['企','櫃台','櫃台']};
 var PL_OFFL=['施總','呂副','周副','盈潔','于靖','心妤','育蘋','雅涵','冠傑','品若','詠芯'];
-var PL_LBL=/^(1F電|2F電|2F菜|2F帶|2F飲|1F補|343|5395|9503|181|網訂|房|房X|X|男|女|櫃台|主管|雙星|企|國旅|廚師|企廚|夜支X|雙支X|T\d|E\d|多[\d.]+|[一二三四五六日]|\d+(\.\d+)?|休\d*[?？]?|不休[?？]?|\d+[?？])$/;
+var PL_LBL=/^(1F電|2F電|2F菜|2F帶|2F飲|1F補|343|5395|9503|181|網訂|房|房X|X|男|女|櫃台|主管|雙星|企|國旅|廚師|企廚|夜支X|雙支X|T\d|E\d|多[\d.]+|續\d*|[一二三四五六日]|\d+(\.\d+)?|休\d*[?？]?|不休[?？]?|\d+[?？])$/;
 function plCol(n){var s='';while(n>0){var r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
 function plRef(c,r){var L=PL.lay[PLD];return plCol(c+L.dc)+(r+L.dr)}
 function plHm(m){return plPad(Math.floor(m/60))+':'+plPad(m%60)}
@@ -3315,6 +3315,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="167",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="168",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
