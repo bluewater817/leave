@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310416';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310421';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -809,7 +809,7 @@ function plDayMins(k){var L=PL.lay[k],ds=PL.days[k],R=function(c,r){return plCol
   var yj=PL.yj&&PL.yj[ds];[9,10,11,12].forEach(function(c){var t=plTok(PLV[R(c,7)]);if(!t||!t.name||t.pai)return;if(t.name==='盈潔')add(t.name,510,1080);else add(t.name,390,yj?720:900)});   /* 早班網訂 */
   [4,9].forEach(function(c){var t=plTok(PLV[R(c,32)]);if(t&&t.name&&t.to!=null){LA[t.name]=1;add(t.name,1350,plConv(t.to,[1350,1440]))}});   /* 最後：做到 23:00 */
   var st=PL.stats||{},hm=function(s){var m=/^(\d{1,2}):(\d{2})$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:-1};
-  [['x',1350],['a1',570]].forEach(function(q){var o=(st[q[0]]||{})[ds]||{};['雙','企'].forEach(function(hh){Object.keys(o[hh]||{}).forEach(function(n){var a=hm(o[hh][n]);if(q[0]==='x')LA[n]=1;else EA[n]=1;if(a>=0)add(n,a,q[1])})})});   /* 預備班被叫、早餐單 */
+  [['x',1350],['a1',570]].forEach(function(q){var o=(st[q[0]]||{})[ds]||{};['雙','企'].forEach(function(hh){Object.keys(o[hh]||{}).forEach(function(n){var a=hm(o[hh][n]);if(q[0]==='x')LA[n]=1;else EA[n]=1;if(a>=0){if(q[0]==='a1'&&S[n])S[n]=S[n].filter(function(z){return!(z[0]>=390&&z[1]<=570)});add(n,a,q[1])}})})});   /* 周副 12/31：1A 預設 3 小時暫定，早餐單有登記就以登記為準 */   /* 預備班被叫、早餐單 */
   plDayMins.raw=S;var out={};Object.keys(S).concat(Object.keys(EA),Object.keys(LA)).forEach(function(n){if(out[n])return;var u=plUnion(S[n]||[]);out[n]=[u[0],u[1],EA[n]?1:0,LA[n]?1:0]});return out}
 /* 本月 1 號到選的那天：每人每天 [分鐘, 兩頭(隔3小時), 早, 晚] */
 function plMonthDays(){var st=PL.stats||{hist:{}},ds=PL.days[PL.days.length-1],mon=ds.slice(0,8),out=[];for(var d=new Date(mon+'01T00:00:00');;d.setDate(d.getDate()+1)){var x=d.getFullYear()+'-'+plPad(d.getMonth()+1)+'-'+plPad(d.getDate());if(x>ds)break;var j=PL.days.indexOf(x);out.push(j>=0?plDayMins(j):((st.hist||{})[x]||{}))}return out}
@@ -3316,6 +3316,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="169",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="170",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
