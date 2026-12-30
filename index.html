@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310124';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310140';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -797,12 +797,12 @@ function plDayMins(k){var L=PL.lay[k],ds=PL.days[k],R=function(c,r){return plCol
   [['x',1350],['a1',570]].forEach(function(q){var o=(st[q[0]]||{})[ds]||{};['雙','企'].forEach(function(hh){Object.keys(o[hh]||{}).forEach(function(n){var a=hm(o[hh][n]);if(q[0]==='x')LA[n]=1;else EA[n]=1;if(a>=0)add(n,a,q[1])})})});   /* 預備班被叫、早餐單 */
   plDayMins.raw=S;var out={};Object.keys(S).concat(Object.keys(EA),Object.keys(LA)).forEach(function(n){if(out[n])return;var u=plUnion(S[n]||[]);out[n]=[u[0],u[1],EA[n]?1:0,LA[n]?1:0]});return out}
 /* 本月 1 號到選的那天：每人每天 [分鐘, 兩頭(隔3小時), 早, 晚] */
-function plMonthDays(){var st=PL.stats||{hist:{}},ds=PL.days[PLD],mon=ds.slice(0,8),out=[];for(var d=new Date(mon+'01T00:00:00');;d.setDate(d.getDate()+1)){var x=d.getFullYear()+'-'+plPad(d.getMonth()+1)+'-'+plPad(d.getDate());if(x>ds)break;var j=PL.days.indexOf(x);out.push(j>=0?plDayMins(j):((st.hist||{})[x]||{}))}return out}
+function plMonthDays(){var st=PL.stats||{hist:{}},ds=PL.days[PL.days.length-1],mon=ds.slice(0,8),out=[];for(var d=new Date(mon+'01T00:00:00');;d.setDate(d.getDate()+1)){var x=d.getFullYear()+'-'+plPad(d.getMonth()+1)+'-'+plPad(d.getDate());if(x>ds)break;var j=PL.days.indexOf(x);out.push(j>=0?plDayMins(j):((st.hist||{})[x]||{}))}return out}
 /* 上方小表（周副 12/31）：大主管、小主管、櫃台、冠傑 本月早班（有上 1）、晚班（有上 3）、兩頭班（同一天早晚都上；早上支援廚師也算）次數 */
 function plMiniHtml(){if(!PL.stats)return'';var D=plMonthDays(),C={};D.forEach(function(o){Object.keys(o).forEach(function(n){var v=o[n],c=C[n]=C[n]||[0,0,0];if(v[2])c[0]++;if(v[3])c[1]++;if(v[2]&&v[3])c[2]++})});
   var ppl=PL.staff.filter(function(s){return s.name!=='盈潔'&&(/^(大主管|小主管|櫃台)$/.test(s.dept)||s.name==='冠傑')});
   return'<table class="plt plmini"><tr><th>本月</th>'+ppl.map(function(s){return'<td>'+plChip(s.name)+'</td>'}).join('')+'</tr>'+[['早班',0],['晚班',1],['兩頭班',2]].map(function(q){return'<tr><th>'+q[0]+'</th>'+ppl.map(function(s){var c=C[s.name]||[0,0,0];return'<td>'+(c[q[1]]||'')+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
-function plStatHtml(){var st=PL.stats;if(!st)return'';var ds=PL.days[PLD],mon=ds.slice(0,8),T={};
+function plStatHtml(){var st=PL.stats;if(!st)return'';var ds=PL.days[PL.days.length-1],mon=ds.slice(0,8),T={};   /* 周副 12/31：一律算到這張的最後一天 */
   plMonthDays().forEach(function(o){Object.keys(o).forEach(function(n){T[n]=(T[n]||0)+o[n][0]})});
   var offL=function(n){var L2=(st.off[n]||[]).filter(function(x){return x<=ds});PL.days.forEach(function(x,j){if(x>ds)return;var L3=PL.lay[j];L3.boxes.forEach(function(b){if(b.label!=='休假')return;for(var c=b.c;c<=b.c+1;c++)for(var r=b.r0;r<=b.r1;r++){var t=plTok(PLV[plCol(c+L3.dc)+(r+L3.dr)]);if(t&&t.name===n)L2.push(x)}})});L2.sort();return L2[L2.length-1]||''};
   var lb=function(x){if(!x)return'—';var d2=new Date(x+'T00:00:00');return(d2.getMonth()+1)+'/'+d2.getDate()+'('+'日一二三四五六'[d2.getDay()]+')'};
@@ -3281,6 +3281,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="156",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="157",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
