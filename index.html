@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310243';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310256';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -281,17 +281,25 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plc{min-width:66px;height:26px;cursor:pointer}.plc:hover{background:#eff6ff}.plc.plsel{outline:3px solid #f59e0b;outline-offset:-3px;background:#fffbeb}.plc.plneed{box-shadow:inset 0 0 0 2px #fca5a5}
 .plnm{display:inline-block;padding:1px 5px;border-radius:4px;white-space:nowrap;font-weight:bold;border:1px solid #64748b}.pltx{font-weight:bold;white-space:nowrap}
 .plrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.plctr{width:fit-content;max-width:100%;margin:0 auto}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c b' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
+.plctr{width:fit-content;max-width:100%;margin:0 auto}
+/* 周副 12/31：格子再窄、格線深一點 */
+#a-plan .plc{width:48px;min-width:48px;max-width:58px;padding:2px 1px}
+#a-plan .plnm{padding:1px 2px}
+#a-plan .plt th,#a-plan .plt td{border-color:#94a3b8}
+#a-plan .plmain th{white-space:nowrap;padding:3px 2px;font-size:12px}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c b' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
 .plnew2{display:inline-flex;gap:8px;align-items:center;margin-left:8px;padding:4px 6px 4px 10px;border:1px solid #93c5fd;background:#eff6ff;border-radius:8px;font-size:14px}.plnew2 button{width:auto;padding:5px 12px}
 .plchk{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;background:#fff7ed;border:1px solid #fdba74}.plchk pre{white-space:pre-wrap;margin:6px 0 0;font-family:inherit;font-size:13px;max-height:260px;overflow:auto}.plchk button{width:auto;padding:4px 10px}
 .plclip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}.plclip button{width:auto;padding:5px 10px;font-size:13px}
 .plmini{align-self:flex-start}.plmini td,.plmini th{padding:2px 7px;font-size:13px}.plmini td{font-weight:bold;text-align:center;min-width:34px}.plmini th{white-space:nowrap}
-.plstat{margin:6px 0 12px}.plstat select{width:auto;padding:2px 6px;margin-left:auto}.plstat .plt td,.plstat .plt th{padding:2px 6px;font-size:13px}.plstat .plt td:nth-child(2){text-align:right;font-weight:bold}
+.plstat{margin:6px 0 12px}
+.plst2{display:flex;gap:8px;align-items:flex-start}.plstat select{width:auto;padding:2px 6px;margin-left:auto}.plstat .plt td,.plstat .plt th{padding:2px 6px;font-size:13px}.plstat .plt td:nth-child(2){text-align:right;font-weight:bold}
 .plmf{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:14px}.plmf label{display:flex;gap:6px;align-items:center}.plmf select{width:auto;padding:2px 4px}.plmf input{width:auto}.plmf button{width:100%}
 .plright{display:flex;flex-direction:column;gap:6px;min-width:260px;max-width:360px}
-.plright:not(.plckcol){min-width:0;width:auto;max-width:240px}   /* 周副 12/31：核對移走，累計欄縮窄 */
+.plright:not(.plckcol){min-width:0;width:auto;max-width:440px}   /* 周副 12/31：核對移走，累計欄縮窄 */
 .plright:not(.plckcol) .plt{width:auto}
-.plright.plckcol{flex:1;min-width:240px;max-width:380px}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
+.plckwin{position:fixed;right:16px;top:140px;width:340px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:4px 10px 10px;z-index:50}
+.plckwin .plckp{margin:0}.plckwin .plbh{position:sticky;top:0;background:#fff;padding:6px 0;z-index:1;cursor:move;user-select:none}
+@media(max-width:640px){.plckwin{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:60vh}}.plckp{margin:6px 0 4px;font-size:13px}.plckp .plbh button{width:auto;padding:2px 8px;font-size:12px}.plckd{border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;background:#fff}.plckh{font-weight:bold;margin-bottom:4px}.plckr{color:#b91c1c;margin:2px 0}.plcko{color:#92400e;margin:2px 0}.plckm{margin:2px 0 4px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.plckm b{color:#475569;font-size:12px}
 .plroles{margin-top:6px}.plroles summary{cursor:pointer;padding:6px 0}
 .plpop{position:fixed;z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:10px;max-height:80vh;overflow:auto;font-size:14px}
 .plpop.plsheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto!important;max-height:70vh}
@@ -814,8 +822,9 @@ function plStatHtml(){var st=PL.stats;if(!st)return'';var ds=PL.days[PL.days.len
   /* 周副 12/31：不列盈潔；上面選單分主管／櫃台／MA／PT（PT＝PT櫃台、早PT、晚PT） */
   /* 周副 12/31：只有兩組：主管櫃台（大主管、小主管、櫃台＋冠傑，不列盈潔）、PT（PT櫃台、早PT、晚PT＋宇翔） */
   var GRP={'主管櫃台':function(s){return s.name==='冠傑'||/^(大主管|小主管|櫃台)$/.test(s.dept)},'PT':function(s){return s.name==='宇翔'||/PT/.test(s.dept)}},gk=GRP[PLSTF]?PLSTF:'主管櫃台',sel='<select id="plstf">'+Object.keys(GRP).map(function(g){return'<option'+(gk===g?' selected':'')+'>'+g+'</option>'}).join('')+'</select>';
-  return'<div class="plstat"><div class="plbh"><b>本月累計</b><span class="muted" style="font-size:12px">'+(+ds.slice(5,7))+'/1～'+lb(ds)+'</span>'+sel+'</div><table class="plt"><tr><th>人員</th><th>時數</th><th>上次休假</th></tr>'+
-    PL.staff.filter(function(s){return s.name!=='盈潔'&&GRP[gk](s)}).map(function(s){var m=T[s.name]||0;return'<tr><td>'+plChip(s.name)+'</td><td>'+(m?(Math.round(m/6)/10):'')+'</td><td>'+lb(offL(s.name))+'</td></tr>'}).join('')+'</table>'+
+  return'<div class="plstat"><div class="plbh"><b>本月累計</b><span class="muted" style="font-size:12px">'+(+ds.slice(5,7))+'/1～'+lb(ds)+'</span>'+sel+'</div>'+(function(){var tb=function(L){return'<table class="plt"><tr><th>人員</th><th>時數</th><th>上次休假</th></tr>'+L.map(function(s){var m=T[s.name]||0;return'<tr><td>'+plChip(s.name)+'</td><td>'+(m?(Math.round(m/6)/10):'')+'</td><td>'+lb(offL(s.name))+'</td></tr>'}).join('')+'</table>'},L0=PL.staff.filter(function(s){return s.name!=='盈潔'&&GRP[gk](s)});
+    if(gk!=='PT')return tb(L0);   /* 周副 12/31：PT 太長 → 早 PT 放左邊，晚 PT 放右邊（PT 櫃台、宇翔放右邊上面） */
+    var lf=L0.filter(function(s){return s.dept==='早PT'}),rt=L0.filter(function(s){return s.dept!=='早PT'&&s.dept!=='晚PT'}).concat(L0.filter(function(s){return s.dept==='晚PT'}));return'<div class="plst2">'+tb(lf)+tb(rt)+'</div>'})()+
     (miss.length?'<div class="muted" style="font-size:12px;margin-top:4px">'+miss.map(function(x){return(+x.slice(5,7))+'/'+(+x.slice(8))}).join('、')+' 沒有班表資料，時數沒算到（傳班表核對過就會有）</div>':'')+'<div class="muted" style="font-size:12px;margin-top:4px">預備班 X 不算；預備班群組、早餐單有叫才算。'+((st.read||[]).length?'<br>這次自動讀了：'+esc(st.read.join('、')):'')+'</div></div>'}
 /* 核對結果（周副 12/31）：右上角「核對」＝用現在排的對假表核對 4 天（每個人的班、休假），沒排到的人和問題列在最右邊 */
 /* 核對時間（周副 12/31）：排的時間要在假表班別／可上班時間裡面 */
@@ -830,7 +839,7 @@ function plCkHtml(){if(!PLCK)return'';var at=PLCKAT?plPad(PLCKAT.getHours())+':'
     var miss=d.miss.length?'<div class="plckm"><b>沒排到</b>'+d.miss.map(function(n){return plChip(n)}).join(' ')+'</div>':'';if(L.length||miss)any=true;
     var dd=new Date(d.ds+'T00:00:00'),lb=(dd.getMonth()+1)+'/'+dd.getDate()+'('+'日一二三四五六'[dd.getDay()]+')';
     return'<div class="plckd"><div class="plckh">'+lb+(L.length||miss?'':' <span style="color:#16a34a">✓ 沒有問題</span>')+'</div>'+miss+L.map(function(x){return'<div class="plck'+x[0]+'">'+esc(x[1])+'</div>'}).join('')+'</div>'}).join('');
-  return'<div class="plckp"><div class="plbh"><b>核對</b><span class="muted" style="font-size:12px">'+at+' 排的內容；改了再按一次</span><button class="g" id="plckx" style="margin-left:auto">關閉</button></div>'+body+'</div>'}
+  return'<div class="plckp"><div class="plbh"><b>核對</b><span class="muted" style="font-size:12px">'+at+' 排的內容；改了再按一次；按住這裡可以拖</span><button class="g" id="plckx" style="margin-left:auto">關閉</button></div>'+body+'</div>'}
 function plAbbr(v){var t=plTok(v);if(!t||!t.name||t.pai)return'';return t.name==='施總'?'N':t.name.charAt(0)}
 function plAuto3(){var before=JSON.stringify(PLV);
   PL.days.forEach(function(ds,k){var L=PL.lay[k],R=function(c,r){return plCol(c+L.dc)+(r+L.dr)},A=PL.avail[ds]||{};
@@ -892,11 +901,11 @@ function drawPlan(){
     bs.forEach(function(b){for(var c4=b.c;c4<=b.c+1;c4++)for(var r4=b.r0;r4+1<=b.r1;r4+=2)rows+='<tr>'+cell(c4,r4,'plsupn')+cell(c4,r4+1)+'</tr>'});
     return rows?'<div class="plbox" style="grid-area:b"><div class="plbh"><b>可支援</b><span class="muted" style="font-size:12px">名字｜班別或休X</span></div><table class="plt">'+rows+'</table></div>':''};
   var seen0={};   /* 指定班｜可支援／上班上課｜可支援、訓練／休假｜待排 */
-  h+='</div><div class="plboxes plgrid">'+supHtml()+L.boxes.map(function(b,i){if(b.label==='連續假日'||b.label==='可支援'||b.label==='報到'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div><div class="plright">'+plStatHtml()+'</div>'+(plCkHtml()?'<div class="plright plckcol">'+plCkHtml()+'</div>':'')+'</div>';   /* 周副 12/31：核對放最右邊一欄，不擠下本月累計 */
+  h+='</div><div class="plboxes plgrid">'+supHtml()+L.boxes.map(function(b,i){if(b.label==='連續假日'||b.label==='可支援'||b.label==='報到'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div><div class="plright">'+plStatHtml()+'</div>'+'</div>';   /* 周副 12/31：核對放最右邊一欄，不擠下本月累計 */
   /* 職務設定 */
   h+='<details class="plroles"'+(PLRS?' open':'')+'><summary><b>職務設定</b>（誰可以排哪個位置'+(R.seeded?'；先照你說過的規則和最近的班表勾好了，請檢查':'')+'）</summary><div style="overflow:auto"><table class="plt"><tr><th>人員</th>'+R.roleList.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+
     R.staff.map(function(s){return'<tr><td>'+plChip(s.name)+'</td>'+R.roleList.map(function(x){var on=(PLR[s.name]||[]).indexOf(x)>=0;return'<td><input type="checkbox" class="plrk" data-n="'+esc(s.name)+'" data-x="'+esc(x)+'"'+(on?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><button class="p" id="plrsave" style="width:auto;margin-top:8px">儲存職務</button></details>';
-  h+='</div>';$('a-plan').innerHTML=h;
+  h+='</div>'+(PLCK?'<div class="plckwin">'+plCkHtml()+'</div>':'');$('a-plan').innerHTML=h;   /* 周副 12/31：核對改成浮在右邊的小視窗，不跟表格擠 */
   [].forEach.call(document.querySelectorAll('.pldt'),function(b){b.onclick=function(){PLD=+b.dataset.k;plPopClose();drawPlan()}});
   $('plgo').onclick=function(){var v=$('plst0').value;if(v)loadPlan(v)};
   if($('plchkx'))$('plchkx').onclick=function(){PLCHK='';drawPlan()};
@@ -911,6 +920,11 @@ function drawPlan(){
   if($('plstf'))$('plstf').onchange=function(){PLSTF=this.value;drawPlan()};
   $('plck').onclick=function(){var b=this;b.disabled=true;b.textContent='核對中…';call('adminPlanCheck',APIN,PL.start,PLV).then(function(r){(r||[]).forEach(function(d){var i=PL.days.indexOf(d.ds);if(i>=0)d.tm=plTimeIssues(i)});PLCK=r;PLCKAT=new Date();drawPlan()}).catch(function(e){b.disabled=false;b.textContent='核對';err(e)})};
   if($('plckx'))$('plckx').onclick=function(){PLCK=null;drawPlan()};
+  /* 核對小視窗可以拖（按住標題列），位置記住，重畫也不跑掉 */
+  var ckw=document.querySelector('#a-plan .plckwin');if(ckw){if(window.PLCKPOS){ckw.style.left=PLCKPOS[0]+'px';ckw.style.top=PLCKPOS[1]+'px';ckw.style.right='auto';ckw.style.maxHeight=Math.max(150,window.innerHeight-PLCKPOS[1]-10)+'px'}
+    var hd=ckw.querySelector('.plbh');if(hd&&window.innerWidth>640)hd.onmousedown=function(e){if(e.target.tagName==='BUTTON')return;var r0=ckw.getBoundingClientRect(),dx=e.clientX-r0.left,dy=e.clientY-r0.top;e.preventDefault();
+      var mv=function(ev){var x=Math.max(0,Math.min(window.innerWidth-80,ev.clientX-dx)),y=Math.max(0,Math.min(window.innerHeight-150,ev.clientY-dy));ckw.style.left=x+'px';ckw.style.top=y+'px';ckw.style.right='auto';ckw.style.maxHeight=(window.innerHeight-y-10)+'px';window.PLCKPOS=[x,y]};
+      var up=function(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)};document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)}}
   $('plrsave').onclick=function(){var o={};[].forEach.call(document.querySelectorAll('.plrk'),function(x){if(x.checked)(o[x.dataset.n]=o[x.dataset.n]||[]).push(x.dataset.x)});var b=this;b.disabled=true;call('adminPlanRoles',APIN,o).then(function(r){PLR=r;PL.seeded=false;b.disabled=false;toast('已儲存職務')}).catch(function(e){b.disabled=false;err(e)})};
   document.querySelector('.plroles').ontoggle=function(){PLRS=this.open};
 }
@@ -940,6 +954,7 @@ function plPop(td){plPopClose();td.classList.add('plsel');
   var rank=(PL.rank[S.role]||{}),near=function(n){return(used[n]||[]).some(function(u){var m=/^([A-Z]+)/.exec(u.ref)[1];return m===/^([A-Z]+)/.exec(k)[1]})};
   var list=PL.staff.map(function(s){var q=plCan(s.name,S,used,k);q.s=s;q.role=!S.role||(PLR[s.name]||[]).indexOf(S.role)>=0;q.near=near(s.name);return q});
   if(S.box==='休假')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=A.off&&/休|出行|假/.test(A.v)?2:1;q.role=true});
+  if(S.role==='1A'||/1F電/.test(S.title))list.forEach(function(q){if(/^(施總|育蘋|佩瑾)$/.test(q.s.name)){q.ok=0;q.role=true;q.why='不排 1A、1F電'}});   /* 周副 12/31：這三位不排 1A、1F電 */
   if(S.box==='待排')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=/PT/.test(q.s.dept)&&!A.off&&A.v&&!used[q.s.name]?2:1;q.role=true});   /* 周副 12/31：待排＝假表有寫、這天還沒排到的 PT */
   if(S.box==='上班上課')list.forEach(function(q){var A=(PL.avail[PL.days[PLD]]||{})[q.s.name]||{};q.ok=/^(上班|上課)$/.test(A.v)?2:1;q.role=true});
   var ord=function(a,b){return(b.near-a.near)||((rank[a.s.name]!=null?rank[a.s.name]:99)-(rank[b.s.name]!=null?rank[b.s.name]:99))||PL.staff.indexOf(a.s)-PL.staff.indexOf(b.s)};
@@ -3295,6 +3310,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="162",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="163",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
