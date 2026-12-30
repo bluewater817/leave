@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310052';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310058';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -292,7 +292,7 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plpi{display:flex;gap:6px;margin-bottom:6px}.plpi input{flex:1;min-width:0;padding:6px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}.plpi button{width:auto;padding:6px 10px}
 .plpt{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:6px;color:#475569}.plpt select{padding:2px}
 .plgl{font-size:13px;font-weight:bold;margin:8px 0 4px;cursor:pointer}.plfoot{border-top:1px solid #e2e8f0;margin-top:8px;padding-top:8px}.plfoot .plpi{margin:6px 0 0}
-.plpop2 .plcols{display:flex;gap:12px;align-items:flex-start}.plpop2 .plL{flex:1 1 auto;min-width:0;max-height:62vh;overflow:auto;padding-right:4px}.plpop2 .plR{flex:0 0 170px;min-width:0;position:sticky;top:0}.plpop2 .plL .plcd{display:inline-flex;gap:4px;margin:0 4px 4px 0;padding:3px 6px;vertical-align:top}.plpop2 .plL .plwhy{flex:none;font-size:11px}.plpop2 .plL details .plcd{display:flex}
+.plpop2 .plcols{display:flex;gap:12px;align-items:flex-start}.plpop2 .plL{flex:0 0 150px;min-width:0;max-height:62vh;overflow:auto;padding-right:4px}.plpop2 .plR{flex:0 0 170px;min-width:0;position:sticky;top:0}.plpop2 .plL .plcd{display:flex;gap:4px;margin:0 0 3px;padding:3px 6px}.plpop2 .plL .plwhy{flex:none;font-size:11px}.plpop2 .plL details .plcd{display:flex}
 .plpop2 .plcd{padding:4px 8px;margin-bottom:3px}.plpop2 .plcd.on{border-color:#1d4ed8;background:#eff6ff;box-shadow:0 0 0 1px #1d4ed8}.plpop2 .plcd.plo .plwhy{color:#64748b}
 .plopt{display:flex;flex-direction:column;gap:4px;font-size:14px;margin-bottom:8px}.plopt label{display:flex;gap:6px;align-items:center}.plopt input{width:auto}.plpart{display:flex;flex-direction:column;gap:6px;margin-left:22px;font-size:13px}.plpart label{white-space:nowrap}label.plopt{flex-direction:row;gap:6px;align-items:center}.plpart.hide{display:none}.plpart select{padding:2px}
 .plprev{font-size:13px;color:#475569;margin:4px 0 8px}.plmk{display:block;color:#b45309!important;font-weight:bold!important}.plprev b{font-size:16px;color:#111}
@@ -918,7 +918,7 @@ function plPop(td){plPopClose();td.classList.add('plsel');
     '</div><div class="plR"><div id="plsel"><div class="muted" style="font-size:13px">先點左邊的名字</div></div>'+
     '<div class="plfoot"><div class="muted" style="font-size:12px">或自己打</div><div class="plpi"><input id="plin" value="'+esc(cur)+'" placeholder="例 5冠傑、N11、休2"><button class="p" id="plok">確定</button></div>'+(cur?'<button class="g" id="plrm" style="width:100%;margin-top:6px">清空這格（'+esc(cur)+'）</button>':'')+'</div></div></div>';
   var p=document.createElement('div');p.className='plpop plpop2';p.innerHTML=h;document.body.appendChild(p);PLPOP=p;
-  var rc=td.getBoundingClientRect(),W=Math.min(430,window.innerWidth-16);p.style.width=W+'px';
+  var rc=td.getBoundingClientRect(),W=Math.min(370,window.innerWidth-16);p.style.width=W+'px';
   if(window.innerWidth<640){p.classList.add('plsheet')}else{var x=Math.min(rc.right+6,window.innerWidth-W-8);if(x<rc.right&&rc.left-W-6>8)x=rc.left-W-6;p.style.left=Math.max(8,x)+'px';p.style.top=Math.max(8,Math.min(rc.top,window.innerHeight-Math.min(p.offsetHeight,window.innerHeight*0.8)-8))+'px'}
   p.onclick=function(e){e.stopPropagation()};
   var put=function(v){v=String(v||'').trim();if(v){PLV[k]=v;var tk=plTok(v);if(tk&&tk.name&&!tk.pai)PLCLIP=v}else delete PLV[k];plSave();plPopClose();drawPlan()};
@@ -3246,6 +3246,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="153",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="154",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
