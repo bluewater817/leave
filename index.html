@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310256';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310302';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -295,7 +295,7 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plst2{display:flex;gap:8px;align-items:flex-start}.plstat select{width:auto;padding:2px 6px;margin-left:auto}.plstat .plt td,.plstat .plt th{padding:2px 6px;font-size:13px}.plstat .plt td:nth-child(2){text-align:right;font-weight:bold}
 .plmf{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:14px}.plmf label{display:flex;gap:6px;align-items:center}.plmf select{width:auto;padding:2px 4px}.plmf input{width:auto}.plmf button{width:100%}
 .plright{display:flex;flex-direction:column;gap:6px;min-width:260px;max-width:360px}
-.plright:not(.plckcol){min-width:0;width:auto;max-width:440px}   /* 周副 12/31：核對移走，累計欄縮窄 */
+.plright:not(.plckcol){min-width:0;width:430px;max-width:430px}   /* 固定寬，切換一欄／兩欄不會左右跳 */   /* 周副 12/31：核對移走，累計欄縮窄 */
 .plright:not(.plckcol) .plt{width:auto}
 .plckwin{position:fixed;right:16px;top:140px;width:340px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:4px 10px 10px;z-index:50}
 .plckwin .plckp{margin:0}.plckwin .plbh{position:sticky;top:0;background:#fff;padding:6px 0;z-index:1;cursor:move;user-select:none}
@@ -917,7 +917,8 @@ function drawPlan(){
     var f=r.fill||{};fxConfirm('已匯出班表',r.file+' 存在雲端「'+r.folder+'」（範本 '+r.tpl+'）。'+(f.done?'間數、團、夜櫃也自動填好了。':f.err?'自動填間數沒成功：'+f.err:''),r.url?'開啟檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出班表 Excel';err(e)})};
   [].forEach.call(document.querySelectorAll('#a-plan .plc'),function(td){td.onclick=function(ev){ev.stopPropagation();plPop(td)}});
   [].forEach.call(document.querySelectorAll('.plauto'),function(b){b.onclick=function(){plAuto(L.boxes[+b.dataset.b])}});
-  if($('plstf'))$('plstf').onchange=function(){PLSTF=this.value;drawPlan()};
+  /* 周副 12/31：切換主管櫃台／PT 只換本月累計那一塊，不重畫整頁（畫面不跳） */
+  var plStfBind=function(){if($('plstf'))$('plstf').onchange=function(){PLSTF=this.value;var o=document.querySelector('#a-plan .plstat');if(!o){drawPlan();return}var d=document.createElement('div');d.innerHTML=plStatHtml();o.replaceWith(d.firstChild);plStfBind()}};plStfBind();
   $('plck').onclick=function(){var b=this;b.disabled=true;b.textContent='核對中…';call('adminPlanCheck',APIN,PL.start,PLV).then(function(r){(r||[]).forEach(function(d){var i=PL.days.indexOf(d.ds);if(i>=0)d.tm=plTimeIssues(i)});PLCK=r;PLCKAT=new Date();drawPlan()}).catch(function(e){b.disabled=false;b.textContent='核對';err(e)})};
   if($('plckx'))$('plckx').onclick=function(){PLCK=null;drawPlan()};
   /* 核對小視窗可以拖（按住標題列），位置記住，重畫也不跑掉 */
@@ -3310,6 +3311,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="163",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="164",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
