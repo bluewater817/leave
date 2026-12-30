@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310233';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310243';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -777,7 +777,7 @@ function plTok(v){v=String(v||'').trim();if(!v||PL_LBL.test(v))return null;var o
 function plS(n){return PL.staff.filter(function(s){return s.name===n})[0]}
 function plChip(v){if(v==='網訂')return'<span class="plnm" style="background:#99CC00;color:#000">網訂</span>';var FX={'X':'#000;color:#fff','房X':'#FF6600;color:#000','夜支X':'#00CCFF;color:#000','雙支X':'#000;color:#fff'}[String(v)];if(FX)return'<span class="plnm" style="background:'+FX+'">'+esc(v)+'</span>';if(/^.排$/.test(String(v)))return'<span class="plnm" style="background:#C00000;color:#fff">'+esc(v)+'</span>';var t=plTok(v),s=t&&t.name?plS(t.name):null;if(!s)return'<span class="pltx">'+esc(v)+'</span>';return'<span class="plnm"'+(s&&(s.bg||s.fg)?' style="'+(s.bg?'background:'+s.bg+';':'')+(s.fg?'color:'+s.fg:'')+'"':'')+'>'+esc(v)+'</span>'}
 function plDayLb(k){var d=new Date(PL.days[k]+'T00:00:00');return(d.getMonth()+1)+'/'+d.getDate()+'('+'日一二三四五六'[d.getDay()]+')'}
-function loadPlan(st){ld('a-plan');call('adminPlanGet',APIN,st||(PL&&PL.start)||'').then(function(r){PL=r;PLR=r.roles||{};PLV=r.plan||plSeed();if(PLD>3)PLD=0;drawPlan()}).catch(function(e){$('a-plan').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
+function loadPlan(st){ld('a-plan');call('adminPlanGet',APIN,st||(PL&&PL.start)||'').then(function(r){PL=r;PLR=r.roles||{};PLV=r.plan||plSeed();if(PLD>3)PLD=0;drawPlan();if(r.ovl){var od=new Date(r.ovl.ds+'T00:00:00');var bn=document.createElement('div');bn.className='banner';bn.innerHTML='<div style="flex:1"><b>已自動更新 '+(od.getMonth()+1)+'/'+od.getDate()+'('+'日一二三四五六'[od.getDay()]+')</b>：這天跟週六班表重疊，已照最新的「'+esc(r.ovl.name)+'」帶入那天排好的班（'+r.ovl.n+' 格）。同一版只帶一次，之後你自己改的不會被蓋掉。</div><button class="g" style="width:auto">知道了</button>';bn.querySelector('button').onclick=function(){bn.remove()};var pb=document.querySelector('#a-plan .plbar');if(pb)pb.after(bn)}})   /* 周副 12/31 */.catch(function(e){$('a-plan').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function plSeed(){var o={};PL.days.forEach(function(ds,k){var w=new Date(ds+'T00:00:00').getDay(),L=PL.lay[k];if(w>=1&&w<=5){o[plCol(5+L.dc)+(10+L.dr)]='X';o[plCol(11+L.dc)+(10+L.dr)]='X'}});return o}   /* 週一～五 1A 的 E10、K10 是 X */
 function plSave(){clearTimeout(PLSV);$('plst')&&($('plst').textContent='儲存中…');PLSV=setTimeout(function(){call('adminPlanSave',APIN,PL.start,PLV).then(function(r){if($('plst'))$('plst').textContent='已存 '+r.at}).catch(function(e){if($('plst'))$('plst').textContent='沒存到：'+e.message})},1200)}
 /* 這天已經排在哪（時間軸）：{名字:[{seg, ref, where}]} */
@@ -3295,6 +3295,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="161",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="162",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
