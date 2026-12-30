@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612302059';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612302220';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1377,7 +1377,7 @@ function renderStaff(d){d.tip=d.tip1;
   /* 6 天都交給公司排（正職）：自己填了任何一天休假就反灰 */
   if(d.canCo&&d.open&&d.isTarget!==false){var own=d.values.some(function(v,i){var x=d.pending.hasOwnProperty(i+1)?d.pending[i+1]:v;return x==='休'||x==='必休'});
     b+='<div class="cpy'+(own&&!d.coArr?' off':'')+(d.coArr?' on':'')+'"><b>🏢 不想自己劃假？</b><button id="coBtn"'+(own&&!d.coArr?' disabled':'')+'>'+(d.coArr?'✓ 已交給公司排':'都交給公司排')+'</button></div>'}
-  (d.flexAsk||[]).forEach(function(f){b+='<div class="banner fxb"><div style="flex:1"><b>'+(f.tell?(f.kind==='待排'?'休假通知（待排）':'彈性休假通知'):f.kind==='指定'?'指定班詢問':f.shift?'支援詢問':'彈性休假詢問')+'</b><br>'+esc(f.q||('周副幫你安排了 '+f.label+' 彈性休假，要休嗎？'))+'</div><div class="fxbb">'+(f.tell?'<button class="p" data-fy="'+esc(f.id)+'">好的</button>':'<button class="p" data-fy="'+esc(f.id)+'">'+(f.kind==='指定'?'要指定':f.shift?'可以支援':'可以休')+'</button><button class="g" data-fn="'+esc(f.id)+'">'+(f.kind==='指定'?'不用':f.shift?'不行':'不要')+'</button>')+'</div></div>'});
+  (d.flexAsk||[]).forEach(function(f){b+='<div class="banner fxb"><div style="flex:1"><b>'+(f.tell?(f.kind==='待排'?'休假通知（待排）':'彈性休假通知'):f.kind==='指定'?'指定班詢問':f.shift?'支援詢問':'彈性休假詢問')+'</b><br>'+esc(f.q||('周副幫你安排了 '+f.label+' 彈性休假，要休嗎？'))+'</div><div class="fxbb">'+(f.tell?'<button class="p" data-fy="'+esc(f.id)+'">好的</button>'+(f.kind==='待排'?'':'<button class="g" data-fw="'+esc(f.id)+'">先不要</button>'):'<button class="p" data-fy="'+esc(f.id)+'">'+(f.kind==='指定'?'要指定':f.shift?'可以支援':'可以休')+'</button><button class="g" data-fn="'+esc(f.id)+'">'+(f.kind==='指定'?'不用':f.shift?'不行':'不要')+'</button>')+'</div></div>'});
   var hk=Object.keys(d.hol||{}).filter(function(k){return d.hol[k].named||d.hol[k].r});
   /* 國定假日、固定指定的提醒：按「知道了」就收起來（記在這支手機）；國定假日有新的日子、固定指定內容改了，才會再出現 */
   var bxk=function(k){return'bx:'+d.name+':'+k},bxOn=function(k){try{return!localStorage.getItem(bxk(k))}catch(e){return true}},bxB=function(k){return'<button class="g bnx" data-bx="'+esc(k)+'">知道了</button>'};
@@ -1393,6 +1393,10 @@ function renderStaff(d){d.tip=d.tip1;
     if(!on&&!confirm('取消「交給公司排」，改成自己填？'))return;
     this.disabled=true;call('saveMyCo',TOKEN,on).then(function(){toast(on?'已交給公司排':'已取消，請自己填休假');enterStaff()}).catch(function(e){alert(e.message);enterStaff()})};
   [].forEach.call($('sbanner').querySelectorAll('[data-bx]'),function(x){x.onclick=function(){try{localStorage.setItem(bxk(x.dataset.bx),'1')}catch(e){}var p=x.closest('.banner');if(p)p.remove()}});
+  [].forEach.call($('sbanner').querySelectorAll('[data-fw]'),function(x){x.onclick=function(){var id=x.dataset.fw,bb=x.parentNode;bb.style.flex='1 1 100%';   /* 周副 12/30：彈休告知按「先不要」→ 填原因再送出 */
+    bb.innerHTML='<div style="display:flex;flex-direction:column;gap:6px;width:100%"><textarea id="fxwT" rows="3" placeholder="原因（可以不填）" style="width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid #cbd5e1;border-radius:8px"></textarea><div style="display:flex;gap:6px;justify-content:flex-end"><button class="g" id="fxwC">取消</button><button class="p" id="fxwS">送出先不要</button></div></div>';
+    $('fxwT').focus();$('fxwC').onclick=function(){enterStaff()};
+    $('fxwS').onclick=function(){var b=this,why=$('fxwT').value.trim();b.disabled=true;call('saveMyFlex',TOKEN,id,false,why).then(function(r){if(r&&r.already){okBox('你已經回覆過了','這件事你之前已經在 LINE 回覆過了，不用再回覆一次（畫面已幫你更新）。要更改請聯絡周副。');enterStaff();return}toast(why?'好的，原因已經轉給周副':'好的，先不排休假');enterStaff()}).catch(function(e){alert(e.message);b.disabled=false})}}});
   [].forEach.call($('sbanner').querySelectorAll('[data-fy],[data-fn]'),function(x){x.onclick=function(){var y=!!x.dataset.fy,id=x.dataset.fy||x.dataset.fn;x.disabled=true;call('saveMyFlex',TOKEN,id,y).then(function(r){if(r&&r.already){okBox('你已經回覆過了','這件事你之前已經在 LINE 回覆過了，不用再回覆一次（畫面已幫你更新）。要更改請聯絡周副。');enterStaff();return}toast(r.kind==='指定'?(r.status==='同意'?'好的，已幫你指定 '+r.shift+' 班':'好的，不指定'):r.shift?(r.status==='同意'?'謝謝你！已排支援 '+r.shift:'好的，了解'):(r.status==='同意'?'已排休假'+(r.note||''):'好的，不排休假'));enterStaff()}).catch(function(e){alert(e.message);x.disabled=false})}});
   VALS=[];ORIG=[];
   for(var i=0;i<d.days;i++){var v=d.pending.hasOwnProperty(i+1)?d.pending[i+1]:d.values[i];VALS.push(v);ORIG.push(v)}
@@ -2841,12 +2845,12 @@ function loadSettings(){
         '<div class="muted" style="font-size:12px;margin-top:4px">例：9/11 開學，填 7 和 14 → 選修前 8/1～9/4，選修後 9/11～9/25</div></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="v_save">儲存寒暑假詢問</button></div></div></div>'+
       '</div><div data-sp="xp" class="hide">'+
-      '<div class="gsec" style="--c:#0d9488;--c1:#f0fdfa"><div class="gsh"><div class="gic">📤</div><div><b>自動匯出 Excel</b><small>每天 15:00 看本月假表（下個月已建立也一起看），前一天 15:00 之後有人更新過才匯出存到雲端，用 LINE 傳檔案連結給你</small></div></div><div class="gsb">'+
-      '<label class="grow"><span class="gt"><b>開啟自動匯出</b><small>每天 15:00 檢查：跟上次匯出比，假表有人改過（網頁、LINE、直接改試算表，或有人回覆彈休／支援，不管可以還是不要都算）才匯出並傳 LINE；沒變動就不傳。Google 排程會在 15:00～16:00 之間執行</small></span><input type="checkbox" id="s_xauto" class="gsw"'+(s.exportAuto?' checked':'')+'></label>'+
+      '<div class="gsec" style="--c:#0d9488;--c1:#f0fdfa"><div class="gsh"><div class="gic">📤</div><div><b>自動匯出 Excel</b><small>每週二、五 18:00（發班表的日子）匯出本月假表（下個月已建立也一起匯出）存到雲端，用 LINE 傳檔案連結給你，並列出跟上次匯出比改了什麼</small></div></div><div class="gsb">'+
+      '<label class="grow"><span class="gt"><b>開啟自動匯出</b><small>每週二、五 18:00 一定匯出並傳 LINE，卡片上會列出誰哪天改了什麼（網頁、LINE、直接改試算表都算）。Google 排程會在 18:00～19:00 之間執行</small></span><input type="checkbox" id="s_xauto" class="gsw"'+(s.exportAuto?' checked':'')+'></label>'+
       '<div class="grow gcol"><span class="gt"><b>假表存放的雲端資料夾</b><small>底下會自動分成「更新假表／116年1月」（每次匯出，同一天會覆蓋）、「歷史假表」和「時數小幫手歷史」（每月 15 號封存上個月）。目前：'+(s.exportFolder&&s.exportFolder.url?'<a href="'+esc(s.exportFolder.url)+'" target="_blank">'+esc(s.exportFolder.name)+'</a>':esc((s.exportFolder&&s.exportFolder.name)||'劃假系統假表'))+(s.exportFolder&&s.exportFolder.custom?'':'（預設）')+'。要換的話，在 Google 雲端打開資料夾、複製網址貼在下面；留空＝改回預設</small></span>'+
       '<div style="display:flex;gap:8px;margin-top:6px"><input id="s_xfold" class="ginp" style="margin:0" placeholder="https://drive.google.com/drive/folders/…"><button class="g" id="s_xfsave" style="width:auto;white-space:nowrap">儲存資料夾</button></div></div>'+
       '<div class="gbtnr"><button class="p gbtn" id="s_xnow">現在匯出一次並傳給我</button></div></div></div>'+
-      '<div class="gsec" style="--c:#1e3a8a;--c1:#eef2fb"><div class="gsh"><div class="gic">🗂️</div><div><b>夜櫃、廚師的假表</b><small>夜櫃、廚師的假表各自匯出一個 Excel（不放進櫃台組的假表）。開啟後跟上面一樣每天 15:00 檢查，有變動才匯出，用 LINE 傳給下面勾選的主管；沒勾主管就傳給你。主管要先綁定 LINE 才收得到。「現在匯出一次」會把全部的檔傳給你。</small></div></div><div class="gsb">'+
+      '<div class="gsec" style="--c:#1e3a8a;--c1:#eef2fb"><div class="gsh"><div class="gic">🗂️</div><div><b>夜櫃、廚師的假表</b><small>夜櫃、廚師的假表各自匯出一個 Excel（不放進櫃台組的假表）。開啟後跟上面一樣每週二、五 18:00 匯出，用 LINE 傳給下面勾選的主管；沒勾主管就傳給你。主管要先綁定 LINE 才收得到。「現在匯出一次」會把全部的檔傳給你。</small></div></div><div class="gsb">'+
         [['night','夜櫃'],['chef','廚師']].map(function(g){var c=(s.exportGrp&&s.exportGrp[g[0]])||{on:false,to:[]};
           return'<label class="grow"><span class="gt"><b>匯出'+g[1]+'假表</b><small>關＝不匯出'+g[1]+'的假表</small></span><input type="checkbox" id="xg_on_'+g[0]+'" class="gsw"'+(c.on?' checked':'')+'></label>'+
             pickSecHtml(s,'xg'+g[0],g[1]+'假表傳給哪位主管','可以勾一位或多位；都不勾＝傳給你',c.to,'儲存接收主管')}).join('')+
@@ -2894,7 +2898,7 @@ function loadSettings(){
     $('s_hrem').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursRemind',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：截止日早上會用卡片提醒還沒交的人':'已關閉：不會提醒員工')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_hsum').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursSum',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每月 3 號早上 9 點傳上個月總時數給每個人':'已關閉每月總時數通知')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_hcopy').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursCopy',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開放：員工可以複製時數貼到 LINE':'已關閉：員工頁不再顯示「複製給主管」')}).catch(function(e){cb.checked=!on;err(e)})};
-    $('s_xauto').onchange=function(){var cb=this,on=cb.checked;call('adminExportAuto',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每天 15:00 假表有變動就自動匯出並傳 LINE':'已關閉自動匯出')}).catch(function(e){cb.checked=!on;err(e)})};
+    $('s_xauto').onchange=function(){var cb=this,on=cb.checked;call('adminExportAuto',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每週二、五 18:00 自動匯出並傳 LINE':'已關閉自動匯出')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xfsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSetExportFolder',APIN,$('s_xfold').value).then(function(f){b.disabled=false;toast('之後會存到「'+f.name+'」');loadSettings()}).catch(function(e){b.disabled=false;err(e)})};
     $('s_xnow').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportNow',APIN).then(function(r){b.disabled=false;b.textContent='現在匯出一次並傳給我';toast(r.err?'匯出了，但 LINE 沒送到：'+r.err:'已傳到你的 LINE：'+r.list.map(function(x){return x.name}).join('、'))}).catch(function(e){b.disabled=false;b.textContent='現在匯出一次並傳給我';err(e)})};
     SHL=(s.shifts||[]).map(function(x){return{code:x.code,time:x.time,group:x.group}});SYSC=s.sysCodes||['休','必休','上班','上課','全'];drawShiftSet();
@@ -2991,6 +2995,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="144",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="146",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
