@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310030';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310052';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -280,10 +280,11 @@ th,td{border-bottom:1px solid #eceff6;padding:7px 8px;text-align:left}
 .plseg{background:#f8fafc;font-weight:bold;white-space:nowrap}.plseg small{display:block;font-weight:normal;color:#64748b;font-size:11px}
 .plc{min-width:66px;height:26px;cursor:pointer}.plc:hover{background:#eff6ff}.plc.plsel{outline:3px solid #f59e0b;outline-offset:-3px;background:#fffbeb}.plc.plneed{box-shadow:inset 0 0 0 2px #fca5a5}
 .plnm{display:inline-block;padding:1px 5px;border-radius:4px;white-space:nowrap;font-weight:bold;border:1px solid #64748b}.pltx{font-weight:bold;white-space:nowrap}
-.plrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c d' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
-.plnew{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.plnew button{width:auto;padding:6px 12px}
+.plrow{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.plboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;flex:1;min-width:300px;align-content:flex-start;align-items:flex-start}.plbcol{display:flex;flex-direction:column;gap:12px}.plgrid{display:grid!important;grid-template-columns:auto auto;grid-template-areas:'a b' 'c b' 'c e' 'f g';gap:12px 14px;justify-content:start;align-items:start;flex:0 1 auto!important}.plbox .plc{min-width:64px}.plbox .plbh{display:flex;gap:6px;align-items:center;margin-bottom:3px;font-size:13px}.plbox .plbh button{width:auto;padding:2px 8px;font-size:12px}
+.plnew2{display:inline-flex;gap:8px;align-items:center;margin-left:8px;padding:4px 6px 4px 10px;border:1px solid #93c5fd;background:#eff6ff;border-radius:8px;font-size:14px}.plnew2 button{width:auto;padding:5px 12px}
 .plchk{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;background:#fff7ed;border:1px solid #fdba74}.plchk pre{white-space:pre-wrap;margin:6px 0 0;font-family:inherit;font-size:13px;max-height:260px;overflow:auto}.plchk button{width:auto;padding:4px 10px}
 .plclip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}.plclip button{width:auto;padding:5px 10px;font-size:13px}
+.plstat{margin:6px 0 12px}.plstat .plt td,.plstat .plt th{padding:2px 6px;font-size:13px}.plstat .plt td:nth-child(2){text-align:right;font-weight:bold}
 .plroles{margin-top:6px}.plroles summary{cursor:pointer;padding:6px 0}
 .plpop{position:fixed;z-index:60;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 30px #0003;padding:10px;max-height:80vh;overflow:auto;font-size:14px}
 .plpop.plsheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto!important;max-height:70vh}
@@ -767,7 +768,7 @@ function plTok(v){v=String(v||'').trim();if(!v||PL_LBL.test(v))return null;var o
   if(t==='N'){o.name='施總';return o}var ns=PL.staff.map(function(s){return s.name});if(ns.indexOf(t)>=0){o.name=t;return o}
   var c=ns.filter(function(n){return n.indexOf(t)>=0});o.name=c.length===1?c[0]:'';o.core=t;return o}
 function plS(n){return PL.staff.filter(function(s){return s.name===n})[0]}
-function plChip(v){if(v==='網訂')return'<span class="plnm" style="background:#99CC00;color:#000">網訂</span>';var FX={'X':'#000;color:#fff','房X':'#FF6600;color:#000','夜支X':'#00CCFF;color:#000','雙支X':'#00CCFF;color:#000'}[String(v)];if(FX)return'<span class="plnm" style="background:'+FX+'">'+esc(v)+'</span>';if(/^.排$/.test(String(v)))return'<span class="plnm" style="background:#C00000;color:#fff">'+esc(v)+'</span>';var t=plTok(v),s=t&&t.name?plS(t.name):null;if(!s)return'<span class="pltx">'+esc(v)+'</span>';return'<span class="plnm"'+(s&&(s.bg||s.fg)?' style="'+(s.bg?'background:'+s.bg+';':'')+(s.fg?'color:'+s.fg:'')+'"':'')+'>'+esc(v)+'</span>'}
+function plChip(v){if(v==='網訂')return'<span class="plnm" style="background:#99CC00;color:#000">網訂</span>';var FX={'X':'#000;color:#fff','房X':'#FF6600;color:#000','夜支X':'#00CCFF;color:#000','雙支X':'#000;color:#fff'}[String(v)];if(FX)return'<span class="plnm" style="background:'+FX+'">'+esc(v)+'</span>';if(/^.排$/.test(String(v)))return'<span class="plnm" style="background:#C00000;color:#fff">'+esc(v)+'</span>';var t=plTok(v),s=t&&t.name?plS(t.name):null;if(!s)return'<span class="pltx">'+esc(v)+'</span>';return'<span class="plnm"'+(s&&(s.bg||s.fg)?' style="'+(s.bg?'background:'+s.bg+';':'')+(s.fg?'color:'+s.fg:'')+'"':'')+'>'+esc(v)+'</span>'}
 function plDayLb(k){var d=new Date(PL.days[k]+'T00:00:00');return(d.getMonth()+1)+'/'+d.getDate()+'('+'日一二三四五六'[d.getDay()]+')'}
 function loadPlan(st){ld('a-plan');call('adminPlanGet',APIN,st||(PL&&PL.start)||'').then(function(r){PL=r;PLR=r.roles||{};PLV=r.plan||plSeed();if(PLD>3)PLD=0;drawPlan()}).catch(function(e){$('a-plan').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function plSeed(){var o={};PL.days.forEach(function(ds,k){var w=new Date(ds+'T00:00:00').getDay(),L=PL.lay[k];if(w>=1&&w<=5){o[plCol(5+L.dc)+(10+L.dr)]='X';o[plCol(11+L.dc)+(10+L.dr)]='X'}});return o}   /* 週一～五 1A 的 E10、K10 是 X */
@@ -778,6 +779,28 @@ function plUsed(){var L=PL.lay[PLD],u={};PL_ROWS.forEach(function(r){Object.keys
    早班網訂：盈潔上班＝63X、X12、盈網N、83盈；盈潔休＝網訂、63X、X網、網訂；X＝翊庭（庭）→ 翊庭休換小晴（晴）→ 兩個都休寫 X */
 function plMk(sg){var L=PL.lay[PLD],g=function(c,r){return PLV[plCol(c+L.dc)+(r+L.dr)]||''},a=sg==='1b'?[g(6,15),g(11,15)]:sg==='2a'?[g(5,21),g(10,21)]:sg==='2b'?[g(6,21),g(11,21)]:null;if(!a)return'';
   var s=[['雙',a[0]],['企',a[1]]].filter(function(x){return/^多/.test(x[1])}).map(function(x){return x[0]+x[1]}).join(' ');return s?'<small class="plmk">'+esc(s)+'</small>':''}
+/* ---- 右邊「本月累計」（周副 12/31）：本月 1 號到選的那天；前幾張照核對時記下的時段，這張照現在排的；
+   預備班 X 不算，預備班群組／早餐單有叫才算；兩頭班＝同一天中間隔開 3 小時以上 ---- */
+function plConv(n,w){var h2=n<=12?n:Math.floor(n/10),mm=n<=12?0:30,c=h2*60+mm,c2=c+720,ok=function(x){return x>=w[0]-30&&x<=w[1]+30};return ok(c)?c:ok(c2)?c2:(Math.abs(c-w[0])<Math.abs(c2-w[0])?c:c2)}
+function plUnion(L){L=L.filter(function(x){return x[1]>x[0]}).sort(function(a,b){return a[0]-b[0]});var u=[];L.forEach(function(x){var l=u[u.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else u.push(x.slice())});var m=0,sp=0;u.forEach(function(x,i){m+=x[1]-x[0];if(i&&x[0]-u[i-1][1]>=180)sp=1});return[m,sp]}
+function plDayMins(k){var L=PL.lay[k],ds=PL.days[k],R=function(c,r){return plCol(c+L.dc)+(r+L.dr)},S={},add=function(n,a,b){(S[n]=S[n]||[]).push([a,b])};
+  var segW=function(sg){var a=null,b=null;Object.keys(L.rows).forEach(function(r){if(L.rows[r][0]!==sg)return;var m=plMin(L.rows[r][1]);if(m==null)return;if(a==null||m<a)a=m;if(b==null||m>b)b=m});return a!=null&&b>a?[a,b]:({'1a':[390,570],'1b':[570,720],'2a':[720,900],'2b':[900,1080],'3a':[1080,1260],'3b':[1260,1350]})[sg]||[0,0]};
+  PL_ROWS.forEach(function(r){var w=segW(L.rows[r][0]);[4,5,6,7,9,10,11,12].forEach(function(c){var t=plTok(PLV[R(c,r)]);if(!t||!t.name||t.pai||t.x)return;add(t.name,t.from!=null?plConv(t.from,w):w[0],t.to!=null?plConv(t.to,w):w[1])})});
+  [10,11].forEach(function(r){[5,6,10,11].forEach(function(c){var t=plTok(PLV[R(c,r)]);if(t&&t.name&&!t.pai&&!t.x)add(t.name,390,570)})});   /* 1A */
+  var yj=PL.yj&&PL.yj[ds];[9,10,11,12].forEach(function(c){var t=plTok(PLV[R(c,7)]);if(!t||!t.name||t.pai)return;if(t.name==='盈潔')add(t.name,510,1080);else add(t.name,390,yj?720:900)});   /* 早班網訂 */
+  [4,9].forEach(function(c){var t=plTok(PLV[R(c,32)]);if(t&&t.name&&t.to!=null)add(t.name,1350,plConv(t.to,[1350,1440]))});   /* 最後：做到 23:00 */
+  var st=PL.stats||{},hm=function(s){var m=/^(\d{1,2}):(\d{2})$/.exec(String(s||''));return m?+m[1]*60+ +m[2]:-1};
+  [['x',1350],['a1',570]].forEach(function(q){var o=(st[q[0]]||{})[ds]||{};['雙','企'].forEach(function(hh){Object.keys(o[hh]||{}).forEach(function(n){var a=hm(o[hh][n]);if(a>=0)add(n,a,q[1])})})});   /* 預備班被叫、早餐單 */
+  var out={};Object.keys(S).forEach(function(n){out[n]=plUnion(S[n])});return out}
+function plStatHtml(){var st=PL.stats;if(!st)return'';var ds=PL.days[PLD],mon=ds.slice(0,8),T={},SP={},cur={};
+  for(var d=new Date(mon+'01T00:00:00');;d.setDate(d.getDate()+1)){var x=d.getFullYear()+'-'+plPad(d.getMonth()+1)+'-'+plPad(d.getDate());if(x>ds)break;
+    var j=PL.days.indexOf(x),o=j>=0?plDayMins(j):(st.hist[x]||{});Object.keys(o).forEach(function(n){T[n]=(T[n]||0)+o[n][0];SP[n]=(SP[n]||0)+o[n][1]})}
+  var offL=function(n){var L2=(st.off[n]||[]).filter(function(x){return x<=ds});PL.days.forEach(function(x,j){if(x>ds)return;var L3=PL.lay[j];L3.boxes.forEach(function(b){if(b.label!=='休假')return;for(var c=b.c;c<=b.c+1;c++)for(var r=b.r0;r<=b.r1;r++){var t=plTok(PLV[plCol(c+L3.dc)+(r+L3.dr)]);if(t&&t.name===n)L2.push(x)}})});L2.sort();return L2[L2.length-1]||''};
+  var lb=function(x){if(!x)return'—';var d2=new Date(x+'T00:00:00');return(d2.getMonth()+1)+'/'+d2.getDate()+'('+'日一二三四五六'[d2.getDay()]+')'};
+  var miss=(st.miss||[]).filter(function(x){return x.slice(0,8)===mon});
+  return'<div class="plstat"><div class="plbh"><b>本月累計</b><span class="muted" style="font-size:12px">'+(+ds.slice(5,7))+'/1～'+lb(ds)+'</span></div><table class="plt"><tr><th>人員</th><th>時數</th><th>上次休假</th><th>兩頭班</th></tr>'+
+    PL.staff.map(function(s){var m=T[s.name]||0;return'<tr><td>'+plChip(s.name)+'</td><td>'+(m?(Math.round(m/6)/10):'')+'</td><td>'+lb(offL(s.name))+'</td><td>'+(SP[s.name]||'')+'</td></tr>'}).join('')+'</table>'+
+    (miss.length?'<div class="muted" style="font-size:12px;margin-top:4px">'+miss.map(function(x){return(+x.slice(5,7))+'/'+(+x.slice(8))}).join('、')+' 沒有班表資料，時數沒算到（傳班表核對過就會有）</div>':'')+'<div class="muted" style="font-size:12px;margin-top:4px">預備班 X 不算；預備班群組、早餐單有叫才算。</div></div>'}
 function plAbbr(v){var t=plTok(v);if(!t||!t.name||t.pai)return'';return t.name==='施總'?'N':t.name.charAt(0)}
 function plAuto3(){var before=JSON.stringify(PLV);
   PL.days.forEach(function(ds,k){var L=PL.lay[k],R=function(c,r){return plCol(c+L.dc)+(r+L.dr)},A=PL.avail[ds]||{};
@@ -811,9 +834,7 @@ function plAuto3(){var before=JSON.stringify(PLV);
 function drawPlan(){
   if(plAuto3())plSave();
   var R=PL,L=R.lay[PLD],ds=R.days[PLD],h='';
-  h+='<div class="plbar"><b style="font-size:17px">排班</b><input type="date" id="plst0" value="'+R.start+'"><button class="g" id="plgo">換這張</button>'+R.days.map(function(d,k){return'<button class="'+(k===PLD?'p':'g')+' pldt" data-k="'+k+'">'+plDayLb(k)+'</button>'}).join('')+'<span style="flex:1"></span><span class="muted" id="plst">'+(R.savedAt?'已存 '+esc(R.savedAt):'還沒存')+'</span><button class="g" id="plrooms">更新間數</button><button class="g" id="plimp">匯入班表</button><button class="g" id="plclr">清空這天</button><button class="p" id="plx">匯出班表 Excel</button></div>';
-  h+='<div class="muted" style="margin:4px 0 10px">範本：'+esc(R.tpl)+'（'+esc(R.tplAt)+'）。點格子 → 跳出那段時間可以上、職務也符合的人；點名字排進去。格子會自動存。</div>';
-  if(R.newer)h+='<div class="banner plnew"><div style="flex:1">雲端有新版本 <b>'+esc(R.newer.name)+'</b>（'+esc(R.newer.at)+'），要匯入嗎？匯入會換掉這張現在排的內容。</div><button class="p" id="plnwy">匯入</button><button class="g" id="plnwn">先不要</button></div>';
+  h+='<div class="plbar"><b style="font-size:17px">排班</b><input type="date" id="plst0" value="'+R.start+'"><button class="g" id="plgo">換這張</button>'+R.days.map(function(d,k){return'<button class="'+(k===PLD?'p':'g')+' pldt" data-k="'+k+'">'+plDayLb(k)+'</button>'}).join('')+''+(R.newer?'<span class="plnew2">雲端有新版本 <b>'+esc(R.newer.name)+'</b>（'+esc(R.newer.at)+'）<button class="p" id="plnwy">匯入</button></span>':'')+'<span style="flex:1"></span><span class="muted" id="plst">'+(R.savedAt?'已存 '+esc(R.savedAt):'還沒存')+'</span><button class="g" id="plrooms">更新間數</button><button class="g" id="plclr">清空這天</button><button class="p" id="plx">匯出班表 Excel</button></div>';
   if(PLCHK)h+='<div class="banner plchk"><div style="flex:1;min-width:0"><b>匯入的班表核對（對假表）</b><pre>'+esc(PLCHK)+'</pre></div><button class="g" id="plchkx">關閉</button></div>';
   var sn=R.san[ds]||{};
   var cell=function(c,r,cls){var k=plRef(c,r),v=PLV[k]||'';return'<td class="plc'+(cls?' '+cls:'')+(v?'':' ple')+'" data-r="'+k+'" data-c="'+c+'" data-rw="'+r+'">'+(v?plChip(v):'')+'</td>'};
@@ -835,20 +856,23 @@ function drawPlan(){
   /* 框：可支援、報到、指定班、訓練、上班上課、休假、待排 */
   /* 周副 12/31：框排成四直排：指定班＋上班上課｜可支援＋報到｜休假＋待排｜訓練；連續假日不顯示 */
   var BXA={'指定班':'a','可支援':'b','上班上課':'c','報到':'d','訓練':'e','休假':'f','待排':'g'},bxHtml=function(b,bi){var rows='',r1=b.label==='訓練'?Math.min(b.r1,b.r0+3):b.r1;for(var r=b.r0;r<=r1;r++)rows+='<tr>'+cell(b.c,r)+cell(b.c+1,r)+'</tr>';
-    var auto=/^(上班上課|休假|待排)$/.test(b.label);return'<div class="plbox"'+(BXA[b.label]?' style="grid-area:'+BXA[b.label]+'"':'')+'><div class="plbh"><b>'+esc(b.label)+'</b>'+(auto?'<button class="g plauto" data-b="'+bi+'">自動帶入</button>':'')+'</div><table class="plt">'+rows+'</table></div>'};
-  var seen0={};   /* 周副 12/31：指定班｜可支援／上班上課｜報到、訓練／休假｜待排 */
-  h+='</div><div class="plboxes plgrid">'+L.boxes.map(function(b,i){if(b.label==='連續假日'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div></div>';
+    var auto=/^(上班上課|休假|待排)$/.test(b.label);return'<div class="plbox"'+(BXA[b.label]?' style="grid-area:'+BXA[b.label]+'"':'')+'><div class="plbh"><b>'+esc(b.label)+'</b>'+(b.label==='指定班'?'<span class="muted" style="font-size:12px">名字｜班別</span>':'')+(auto?'<button class="g plauto" data-b="'+bi+'">自動帶入</button>':'')+'</div><table class="plt">'+rows+'</table></div>'};
+  /* 周副 12/31：可支援＋報到合成一個「可支援」，橫的一列一人（名字｜下面那格寫的：1、休2?）；報到框不另外顯示 */
+  var supHtml=function(){var bs=L.boxes.filter(function(b){return b.label==='可支援'||b.label==='報到'}),rows='';
+    bs.forEach(function(b){for(var c4=b.c;c4<=b.c+1;c4++)for(var r4=b.r0;r4+1<=b.r1;r4+=2)rows+='<tr>'+cell(c4,r4,'plsupn')+cell(c4,r4+1)+'</tr>'});
+    return rows?'<div class="plbox" style="grid-area:b"><div class="plbh"><b>可支援</b><span class="muted" style="font-size:12px">名字｜班別或休X</span></div><table class="plt">'+rows+'</table></div>':''};
+  var seen0={};   /* 指定班｜可支援／上班上課｜可支援、訓練／休假｜待排 */
+  h+='</div><div class="plboxes plgrid">'+supHtml()+L.boxes.map(function(b,i){if(b.label==='連續假日'||b.label==='可支援'||b.label==='報到'||(BXA[b.label]&&seen0[b.label]))return'';seen0[b.label]=1;return bxHtml(b,i)}).join('')+'</div>'+plStatHtml()+'</div>';
   /* 職務設定 */
   h+='<details class="plroles"'+(PLRS?' open':'')+'><summary><b>職務設定</b>（誰可以排哪個位置'+(R.seeded?'；先照你說過的規則和最近的班表勾好了，請檢查':'')+'）</summary><div style="overflow:auto"><table class="plt"><tr><th>人員</th>'+R.roleList.map(function(x){return'<th>'+esc(x)+'</th>'}).join('')+'</tr>'+
     R.staff.map(function(s){return'<tr><td>'+plChip(s.name)+'</td>'+R.roleList.map(function(x){var on=(PLR[s.name]||[]).indexOf(x)>=0;return'<td><input type="checkbox" class="plrk" data-n="'+esc(s.name)+'" data-x="'+esc(x)+'"'+(on?' checked':'')+'></td>'}).join('')+'</tr>'}).join('')+'</table></div><button class="p" id="plrsave" style="width:auto;margin-top:8px">儲存職務</button></details>';
   $('a-plan').innerHTML=h;
   [].forEach.call(document.querySelectorAll('.pldt'),function(b){b.onclick=function(){PLD=+b.dataset.k;plPopClose();drawPlan()}});
   $('plgo').onclick=function(){var v=$('plst0').value;if(v)loadPlan(v)};
-  $('plimp').onclick=function(ev){ev.stopPropagation();plImport(this)};
   if($('plchkx'))$('plchkx').onclick=function(){PLCHK='';drawPlan()};
   $('plrooms').onclick=function(){var b=this;b.disabled=true;b.textContent='讀取中…';call('adminPlanRooms',APIN).then(function(t){toast(String(t||'已更新').split('\n').slice(-1)[0].slice(0,80));loadPlan(PL.start)}).catch(function(e){b.disabled=false;b.textContent='更新間數';err(e)})};
   if($('plnwy'))$('plnwy').onclick=function(){var b=this;b.disabled=true;call('adminPlanImport',APIN,R.newer.id).then(function(r){toast('已匯入 '+r.name+'（'+r.n+' 格）');PLD=0;PLCHK=r.chk||'';loadPlan(r.start)}).catch(function(e){b.disabled=false;err(e)})};
-  if($('plnwn'))$('plnwn').onclick=function(){call('adminPlanSkip',APIN,R.start,R.newer.p).then(function(){PL.newer=null;drawPlan()}).catch(err)};
+
   $('plclr').onclick=function(){if(!confirm(plDayLb(PLD)+' 這天排的全部清掉？'))return;var L2=PL.lay[PLD];Object.keys(PLV).forEach(function(k){var m=/^([A-Z]+)(\d+)$/.exec(k),c=0;for(var i=0;i<m[1].length;i++)c=c*26+m[1].charCodeAt(i)-64;if((c>=20)===(L2.dc>0)&&((+m[2]>=33)===(L2.dr>0)))delete PLV[k]});plSave();drawPlan()};
   $('plx').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';clearTimeout(PLSV);call('adminPlanSave',APIN,PL.start,PLV).then(function(){return call('adminPlanExport',APIN,PL.start)}).then(function(r){b.disabled=false;b.textContent='匯出班表 Excel';
     var f=r.fill||{};fxConfirm('已匯出班表',r.file+' 存在雲端「'+r.folder+'」（範本 '+r.tpl+'）。'+(f.done?'間數、團、夜櫃也自動填好了。':f.err?'自動填間數沒成功：'+f.err:''),r.url?'開啟檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出班表 Excel';err(e)})};
@@ -886,7 +910,7 @@ function plPop(td){plPopClose();td.classList.add('plsel');
   var good=list.filter(function(q){return q.ok===2&&q.role}).sort(ord),part=list.filter(function(q){return q.ok===1&&q.role}).sort(ord),other=list.filter(function(q){return q.ok>0&&!q.role}).sort(ord),no=list.filter(function(q){return q.ok===0&&q.role});
   var sw=function(q){var t=String(q.why||'').replace(/^假表空白（正職）|^假表空白/,'').replace(/^假表「([^」]*)」/,'$1').replace(/^[；，]/,'').replace(/（待問）/,' 待問');if(q.near)t=t?t+'；接著上':'接著上';return t};
   var row=function(q,cls){var t=sw(q);return'<div class="plcd'+(cls?' '+cls:'')+'" data-n="'+esc(q.s.name)+'"'+(q.from!=null?' data-f="'+q.from+'" data-t="'+q.to+'"':'')+'>'+plChip(q.s.name)+(t?'<span class="plwhy">'+esc(t)+'</span>':'')+'</div>'};
-  var h='<div class="plph"><b>'+esc(plDayLb(PLD)+' '+S.title)+'</b>'+(S.w&&S.time?'<span class="muted">'+plHm(S.w[0])+'～'+plHm(S.w[1])+'</span>':'')+'<span style="flex:1"></span><button class="g" id="plpc">✕</button></div>'+((PLCLIP&&PLCLIP!==cur)||cur?'<div class="plclip">'+(PLCLIP&&PLCLIP!==cur?'<button class="p" id="plpaste">貼上「'+esc(PLCLIP)+'」</button>':'')+(cur?'<button class="g" id="plcopy">複製這格（'+esc(cur)+'）</button>':'')+'<span class="muted" style="font-size:12px">Ctrl+V 也可以貼</span></div>':'')+'<div class="plcols"><div class="plL">'+
+  var h='<div class="plph"><b>'+esc(plDayLb(PLD)+' '+S.title)+'</b>'+(S.w&&S.time?'<span class="muted">'+plHm(S.w[0])+'～'+plHm(S.w[1])+'</span>':'')+'<span style="flex:1"></span><button class="g" id="plpc">✕</button></div>'+((PLCLIP&&PLCLIP!==cur)||cur||(S.seg==='3a'&&c>=9)?'<div class="plclip">'+(S.seg==='3a'&&c>=9&&cur!=='雙支X'?'<button class="g" id="plsz" style="background:#000;color:#fff">雙支X</button>':'')+(PLCLIP&&PLCLIP!==cur?'<button class="p" id="plpaste">貼上「'+esc(PLCLIP)+'」</button>':'')+(cur?'<button class="g" id="plcopy">複製這格（'+esc(cur)+'）</button>':'')+(PLCLIP&&PLCLIP!==cur?'<span class="muted" style="font-size:12px">Ctrl+V 也可以貼</span>':'')+'</div>':'')+'<div class="plcols"><div class="plL">'+
     '<div class="plgl" style="color:#16a34a">可以上（'+good.length+'）</div>'+(good.map(function(q){return row(q,q.warn?'plw':'')}).join('')||'<div class="muted" style="font-size:13px">沒有</div>')+
     (part.length?'<div class="plgl" style="color:#b45309">只有一部分時間（'+part.length+'）</div>'+part.map(function(q){return row(q,'plw')}).join(''):'')+
     (other.length?'<div class="plgl" style="color:#64748b;cursor:default">職務沒勾的人（'+other.length+'）</div>'+other.map(function(q){return row(q,'plo')}).join(''):'')+
@@ -898,7 +922,8 @@ function plPop(td){plPopClose();td.classList.add('plsel');
   if(window.innerWidth<640){p.classList.add('plsheet')}else{var x=Math.min(rc.right+6,window.innerWidth-W-8);if(x<rc.right&&rc.left-W-6>8)x=rc.left-W-6;p.style.left=Math.max(8,x)+'px';p.style.top=Math.max(8,Math.min(rc.top,window.innerHeight-Math.min(p.offsetHeight,window.innerHeight*0.8)-8))+'px'}
   p.onclick=function(e){e.stopPropagation()};
   var put=function(v){v=String(v||'').trim();if(v){PLV[k]=v;var tk=plTok(v);if(tk&&tk.name&&!tk.pai)PLCLIP=v}else delete PLV[k];plSave();plPopClose();drawPlan()};
-  PLPOP.plPut=put;PLPOP.plCur=cur;if($('plpaste'))$('plpaste').onclick=function(){put(PLCLIP)};if($('plcopy'))$('plcopy').onclick=function(){PLCLIP=cur;toast('已複製「'+cur+'」，點別的格子按「貼上」');plPopClose()};
+  PLPOP.plPut=put;PLPOP.plCur=cur;if($('plsz'))$('plsz').onclick=function(){put('雙支X')};   /* 周副 12/31：企業家 3A 可以選雙支X */
+  if($('plpaste'))$('plpaste').onclick=function(){put(PLCLIP)};if($('plcopy'))$('plcopy').onclick=function(){PLCLIP=cur;toast('已複製「'+cur+'」，點別的格子按「貼上」');plPopClose()};
   $('plpc').onclick=plPopClose;$('plok').onclick=function(){put($('plin').value)};$('plin').onkeydown=function(e){if(e.key==='Enter')put(this.value)};
   if($('plrm'))$('plrm').onclick=function(){put('')};
   var code=function(m){var h2=Math.floor(m/60)%12||12;return h2+(m%60===30?'3':'')};
@@ -3221,6 +3246,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="152",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="153",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
