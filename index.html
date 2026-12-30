@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310353';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612310403';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -864,9 +864,10 @@ function plAuto3(){var before=JSON.stringify(PLV);
       var kept=refs.map(function(k3){return PLV[k3]||''}).filter(function(v3){if(!v3)return false;var t3=plTok(v3);return!(t3&&t3.name&&on2[t3.name])});
       if(kept.length===refs.filter(function(k3){return PLV[k3]}).length)return;refs.forEach(function(k3,i3){if(kept[i3])PLV[k3]=kept[i3];else delete PLV[k3]})});
     /* 多幾人（周副 12/31，照歷史班表）：1b 雙外場有寫全名（上到 12:00）＝F15 多1，只寫一個字＝T1；
-       2a／2b 外場：整段＝1、有寫幾點上下（5冠傑、詠芯5）＝.5、預備班 X 不算；0＝T2／E2 */
+       2a／2b：整段＝1、有寫幾點上下（5冠傑、詠芯5）＝.5、預備班 X 不算；0＝T2／E2 */
     var MK=/^(多[\d.]+|[TE]\d)$/,setM=function(ref,v){var cur=PLV[ref]||'';if(!cur||MK.test(cur))PLV[ref]=v};
-    var w=function(c0,rows){var n=0;rows.forEach(function(r){[c0,c0+1].forEach(function(c){var t=plTok(PLV[R(c,r)]);if(!t||!t.name||t.pai||t.x)return;n+=t.from!=null||t.to!=null?0.5:1})});return n};
+    /* 周副 12/31：2a／2b 改成整段（主管、外場、櫃台四欄）全部人加起來，減掉基本的一主管一櫃台（例 育蘋＋呂副5＋5家勝＋5皓誠＋品若＝3.5－2＝多1.5；呂副5 接 5周副＝一個主管） */
+    var w=function(c0,rows){var n=0;rows.forEach(function(r){[c0-1,c0,c0+1,c0+2].forEach(function(c){var t=plTok(PLV[R(c,r)]);if(!t||!t.name||t.pai||t.x)return;n+=t.from!=null||t.to!=null?0.5:1})});return Math.max(0,Math.round((n-2)*2)/2)};
     var fm=function(n,d){return n>0?'多'+String(n).replace(/^0\./,'.'):d};
     var full=[16,17].some(function(r){return[5,6].some(function(c){var t=plTok(PLV[R(c,r)]);return t&&t.name&&!t.pai&&!t.x&&!t.core})});
     setM(R(5,15),'T1');setM(R(6,15),full?'多1':'T1');setM(R(10,15),'E1');setM(R(11,15),'E1');
@@ -942,7 +943,7 @@ function plSlot(c,r){var L=PL.lay[PLD];
   var b=L.boxes.filter(function(x){return c>=x.c&&c<=x.c+1&&r>=x.r0&&r<=x.r1})[0];return{seg:'',w:null,role:'',title:b?b.label:'',box:b?b.label:''}}
 /* 一個人能不能排這格：{ok:2 可以／1 部分／0 不行, why} */
 /* 周副 12/31：同一段已排在別格的人不再列「不行」→ 照時間判斷，註明「在 X，排入會搬過來」 */
-function plCan(n,S,used,ref){var o=S.time&&used[n]?used[n].filter(function(u){return u.seg===S.seg&&u.ref!==ref})[0]:null,q=plCan0(n,S,used,ref);if(o&&q.ok>0)q.why=(q.why?q.why+'；':'')+'在 '+o.where+'，排入會搬過來';return q}
+function plCan(n,S,used,ref){var o=S.time&&used[n]?used[n].filter(function(u){return u.seg===S.seg&&u.ref!==ref})[0]:null,q=plCan0(n,S,used,ref);if(o&&q.ok>0)q.why=(q.why?q.why+'；':'')+'也在 '+o.where;return q}
 function plCan0(n,S,used,ref){var A=(PL.avail[PL.days[PLD]]||{})[n]||{w:null},why=A.v?'假表「'+A.v+'」':A.blank==='av'?(A.av?'可上班 '+A.av:'可上班時間這天沒勾'):A.blank==='ft'?'假表空白（正職）':'假表空白';
   if(A.off)return{ok:0,why:why};
   if(!S.w)return{ok:2,why:why};
@@ -992,15 +993,17 @@ function plPop(td){plPopClose();td.classList.add('plsel');
     var SEGS=['1a','1b','2a','2b','3a','3b'],si=SEGS.indexOf(S.seg);if(S.time&&si>=0&&si<5)r+='<label class="plopt">一路排到 <select id="plthru"><option value="">只有這段</option>'+SEGS.slice(si+1).map(function(x){return'<option value="'+x+'">'+x+'</option>'}).join('')+'</select></label>';
     if(S.time&&n!=='施總')r+='<label class="plopt"><input type="checkbox" id="pl1c"> 只寫一個字（'+esc(n.charAt(n.length-1))+'，主管判斷要不要留）</label>';
     /* 周副 12/31：同一段他已經排在別格 → 「搬過來」預設勾，排入時原本那格清掉，不用先去取消 */
-    var CRM={'1a':[13,14],'1b':[16,17],'2a':[19,20],'2b':[22,23],'3a':[25,26,27],'3b':[29,30,31]},elsewhere=function(sg){var out=[];if(!CRM[sg])return out;Object.keys(PL_COLS).forEach(function(cc){CRM[sg].forEach(function(rr){var rf=plRef(+cc,rr);if(rf===k)return;var tk=plTok(PLV[rf]);if(tk&&tk.name===n&&!tk.pai){var C2=PL_COLS[cc];out.push({ref:rf,lb:(C2[0]==='雙'?'雙星':'企業家')+' '+sg+' '+C2[1]})}})});return out};
+    var CRM={'1a':[13,14],'1b':[16,17],'2a':[19,20],'2b':[22,23],'3a':[25,26,27],'3b':[29,30,31]},elsewhere=function(sg){var out=[];if(!CRM[sg])return out;Object.keys(PL_COLS).forEach(function(cc){CRM[sg].forEach(function(rr){var rf=plRef(+cc,rr);if(rf===k)return;var tk=plTok(PLV[rf]);if(tk&&tk.name===n&&!tk.pai){var C2=PL_COLS[cc],ww=plSegW(sg)||[0,1440];out.push({ref:rf,lb:(C2[0]==='雙'?'雙星':'企業家')+' '+sg+' '+C2[1],a:tk.from!=null?plConv(tk.from,ww):ww[0],b:tk.to!=null?plConv(tk.to,ww):ww[1]})}})});return out};
     var mv=S.time?elsewhere(S.seg):[];PLPOP.plMvSegs=elsewhere;
-    if(mv.length)r+='<label class="plopt" style="color:#1d4ed8"><input type="checkbox" id="plmv" checked> 從 '+esc(mv.map(function(x){return x.lb}).join('、'))+' 搬過來（原本那格清掉）</label>';
+    /* 周副 12/31：只有時間重疊才算撞班（例 櫃台 周副4＋主管 4周副＝16:00 交接，不搬） */
+    var myW=function(){var part=p.querySelector('input[name=plwh]:checked'),np=!part||part.value==='1',fr=!np&&$('plfr')?+$('plfr').value:0,to=!np&&$('plto')?+$('plto').value:0,w0=S.w||[0,1440];return[fr||w0[0],to||w0[1]]},ovl=function(){var m=myW();return mv.filter(function(x){return x.a<m[1]&&m[0]<x.b})};
+    if(mv.length)r+='<label class="plopt" id="plmvl" style="color:#1d4ed8"><input type="checkbox" id="plmv" checked> <span id="plmvt"></span></label>';
     r+='<label class="plopt"><input type="checkbox" id="plx1"> 預備班（X）</label><div class="plprev">寫成：<b id="plpv"></b></div><button class="p" id="plgo2" style="width:100%">排入</button>';
     $('plsel').innerHTML='<div style="margin-bottom:8px">'+plChip(n)+'</div>'+r;
     var val=function(){var part=p.querySelector('input[name=plwh]:checked'),np=!part||part.value==='1',fr=!np&&$('plfr')?$('plfr').value:'',to=!np&&$('plto')?$('plto').value:'';return(fr?code(+fr):'')+($('pl1c')&&$('pl1c').checked?n.charAt(n.length-1):core)+(to?code(+to):'')+($('plx1').checked?'X':'')};
-    var upd=function(){var part=p.querySelector('input[name=plwh]:checked');if($('plpart'))$('plpart').classList.toggle('hide',!part||part.value==='1');$('plpv').textContent=val()};
+    var upd=function(){var part=p.querySelector('input[name=plwh]:checked');if($('plpart'))$('plpart').classList.toggle('hide',!part||part.value==='1');$('plpv').textContent=val();if($('plmvl')){var o2=ovl();$('plmvl').style.display=o2.length?'':'none';$('plmvt').textContent='從 '+o2.map(function(x){return x.lb}).join('、')+' 搬過來（原本那格清掉）'}};
     [].forEach.call($('plsel').querySelectorAll('input,select'),function(x){x.onchange=upd});upd();
-    $('plgo2').onclick=function(){var v=val(),th=$('plthru')?$('plthru').value:'',mvOn=$('plmv')&&$('plmv').checked,clr=function(sg){if(mvOn)elsewhere(sg).forEach(function(x){delete PLV[x.ref]})};clr(S.seg);if(!th){put(v);return}
+    $('plgo2').onclick=function(){var v=val(),th=$('plthru')?$('plthru').value:'',mvOn=$('plmv')&&$('plmv').checked&&$('plmvl').style.display!=='none',clr=function(sg){if(mvOn)(sg===S.seg?ovl():elsewhere(sg)).forEach(function(x){delete PLV[x.ref]})};clr(S.seg);if(!th){put(v);return}
       /* 一路排到（周副 12/31）：同一欄後面幾段也排這個人（整段、不加時間），每段放在跟這格同樣位置，有人了就放那段另一格 */
       var CR={'1a':[13,14],'1b':[17,16],'2a':[19,20],'2b':[23,22],'3a':[25,26,27],'3b':[31,30,29]},pos=(CR[S.seg]||[]).indexOf(+td.dataset.rw),miss=[];
       PLV[k]=v;SEGS.slice(si+1,SEGS.indexOf(th)+1).forEach(function(sg){clr(sg);var rows=CR[sg],tr=rows[Math.max(0,Math.min(pos,rows.length-1))],cand=[tr].concat(rows.filter(function(x){return x!==tr})),hit=cand.filter(function(x){return!PLV[plRef(c,x)]})[0];
@@ -3312,6 +3315,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="166",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="167",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
