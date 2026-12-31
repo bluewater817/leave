@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612311740';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612311804';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -520,8 +520,9 @@ html{scrollbar-gutter:stable}
   <div id="splash" class="hide" style="text-align:center;padding:72px 16px 20px">
     <img src="icon-192-v4.png" alt="" onerror="this.style.display='none'" style="width:84px;height:84px;border-radius:20px;box-shadow:0 4px 14px #0002">
     <h2 id="splashT" style="margin:18px 0 6px">歡迎回來！</h2>
-    <p class="muted" style="margin:0">正在打開你的假表…</p>
-    <div class="spin"></div>
+    <p class="muted" id="splashS" style="margin:0">正在打開你的假表…</p>
+    <div class="spin" id="splashSp"></div>
+    <button class="p hide" id="splashR" style="width:auto;margin-top:14px;padding:8px 22px">再試一次</button>
   </div>
   <div id="login" class="card hide" style="max-width:520px;margin:20px auto">
     <h3 style="margin-top:0">登入</h3>
@@ -706,7 +707,7 @@ function openLog(){if(!TOKEN||TESTRET||String(TOKEN).indexOf('test:')===0||Date.
     dev=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone|iPod/.test(u)?'iPhone':/Android/.test(u)?'安卓':'電腦';
   try{callRaw('logOpen',TOKEN,how,dev).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&TOKEN&&!$('staff').classList.contains('hide'))openLog()});
-function enterStaff(){
+function enterStaff(rt){rt=typeof rt==='number'?rt:0;
   var def=VIEWYM===null&&!TESTRET;   // 打開時的預設月份才記起來，下次先秒開（測試身分不記）
   return gms().then(function(d){
     renderStaff(d);show('staff');$('schedCard').classList.remove('stale');
@@ -718,7 +719,9 @@ function enterStaff(){
     if(TESTRET){alert('測試身分打不開：'+e.message);endTest();return}   // 測試中出錯：回管理頁，不要把你自己的登入清掉
     localStorage.removeItem('sdc');
     if(e.message==='NOT_BOUND'){showBind()}
-    else{localStorage.removeItem('tk');TOKEN='';$('lmsg').textContent=e.message;show('login')}
+    else if(/登入已失效/.test(e.message)){localStorage.removeItem('tk');TOKEN='';$('lmsg').textContent=e.message;show('login')}
+    else if(rt<2){setTimeout(function(){enterStaff(rt+1)},2500)}   /* 周副 12/31：網路不穩、系統剛更新時一下出錯就把登入清掉 → 改成保留登入、自動再試 */
+    else{show('splash');$('splashT').textContent='暫時連不上系統';$('splashS').textContent=e.message+'。登入還在，不用重新登入，稍後再試就好。';$('splashSp').classList.add('hide');var rb=$('splashR');rb.classList.remove('hide');rb.onclick=function(){rb.classList.add('hide');$('splashSp').classList.remove('hide');$('splashT').textContent='再試一次…';$('splashS').textContent='正在打開你的假表…';enterStaff()}}
   });
 }
 if(TOKEN){
@@ -3318,6 +3321,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="176",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="177",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
