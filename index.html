@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612310512';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612311740';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -863,7 +863,7 @@ function plAuto3(){var before=JSON.stringify(PLV);
     set(R(11,11),x==='庭'?'翊庭X':x==='晴'?'小晴X':'',/^(翊庭|小晴)X$/);
     /* 上班上課框（周副 12/31）：休假的人太多時會問上班上課的人能不能來，時間軸有排他，就從上班上課框刪掉 */
     var on2={};PL_ROWS.forEach(function(r2){[4,5,6,7,9,10,11,12].forEach(function(c2){var t2=plTok(PLV[R(c2,r2)]);if(t2&&t2.name&&!t2.pai)on2[t2.name]=1})});
-    L.boxes.filter(function(b){return b.label==='上班上課'||b.label==='待排'}).forEach(function(b){var refs=[],vals=[];   /* 周副 12/31：待排的人排到班了也自動消失 */for(var c3=b.c;c3<=b.c+1;c3++)for(var r3=b.r0;r3<=b.r1;r3++)refs.push(R(c3,r3));
+    L.boxes.filter(function(b){return b.label==='上班上課'||b.label==='待排'}).forEach(function(b){var refs=[],vals=[],cs=b.label==='待排'?[b.c+1,b.c]:[b.c,b.c+1];cs.forEach(function(c3){for(var r3=b.r0;r3<=b.r1;r3++)refs.push(R(c3,r3))});   /* 周副 12/31：待排的人排到班了也自動消失；待排從右邊那欄開始放 */
       var kept=refs.map(function(k3){return PLV[k3]||''}).filter(function(v3){if(!v3)return false;var t3=plTok(v3);return!(t3&&t3.name&&on2[t3.name])});
       if(kept.length===refs.filter(function(k3){return PLV[k3]}).length)return;refs.forEach(function(k3,i3){if(kept[i3])PLV[k3]=kept[i3];else delete PLV[k3]})});
     /* 多幾人（周副 12/31，照歷史班表）：1b 雙外場有寫全名（上到 12:00）＝F15 多1，只寫一個字＝T1；
@@ -1037,7 +1037,7 @@ function plAuto(b){var ds=PL.days[PLD],A=PL.avail[ds]||{},used=plUsed(),pick=[];
     if(b.label==='休假'&&a.off&&!/^(上班|上課)$/.test(a.v))pick.push(s.name);
     if(b.label==='待排'&&/PT/.test(s.dept)&&!a.off&&a.v&&!used[s.name])pick.push(s.name)});
   if(b.label==='休假'){var li=function(n){var i=PL_OFFL.indexOf(n);return i<0?99:i};pick.sort(function(x,y){return li(x)-li(y)})}
-  var cells=[];for(var c=b.c;c<=b.c+1;c++)for(var r=b.r0;r<=b.r1;r++)cells.push(plRef(c,r));
+  var cells=[];(b.label==='待排'?[b.c+1,b.c]:[b.c,b.c+1]).forEach(function(c){for(var r=b.r0;r<=b.r1;r++)cells.push(plRef(c,r))});   /* 周副 12/31：待排從右邊那欄開始放 */
   var cur=cells.filter(function(k){return PLV[k]}).length;if(cur&&!confirm(b.label+'框已經有 '+cur+' 格，要換成自動帶入的嗎？'))return;
   cells.forEach(function(k,i){var n=pick[i];if(n)PLV[k]=n==='施總'?'N':n;else delete PLV[k]});
   if(pick.length>cells.length)toast(b.label+'框放不下：'+pick.slice(cells.length).join('、'));
@@ -3318,6 +3318,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="175",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="176",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
