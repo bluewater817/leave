@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612311820';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612311829';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -116,7 +116,7 @@ button.r{background:#d64545;color:#fff;border:0;border-radius:8px;padding:6px 11
 .dued{width:auto!important;margin:0!important;padding:6px 14px!important;font-size:14px!important;font-weight:800}.duhl{flex:none;background:#2f4fd0;color:#fff;border-radius:10px;padding:7px 10px;font-weight:800}.duoth{margin-top:6px;font-size:12.5px;color:#99a}
 .dusum{margin:10px 2px;font-size:13.5px;color:#556}.duRow .dun0{border-radius:12px;padding:8px 16px;font-weight:800;font-size:22px;line-height:1.2;letter-spacing:1px}.duRow .hdh{align-items:center}.duRow .hdh small{color:#889;margin-left:6px;font-size:14px}
 .duaddr{display:flex;gap:8px;margin-top:6px}.duaddr input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;font-size:16px;font-weight:700;color:#2f4fd0}.duaddr button{width:auto;margin:0;padding:0 18px;min-height:46px;border-radius:12px;font-size:16px}.duaddp select{width:100%;margin:6px 0 0;padding:10px;border-radius:12px;border:1.5px dashed #b7c3ef;background:#fff;color:#2f4fd0;font-weight:700}
-.dutw{overflow-x:auto;margin-top:6px}.dutb{width:100%;border-collapse:collapse;font-size:13px}.dutb th,.dutb td{border-bottom:1px solid #eef0f5;padding:6px 5px;text-align:center;white-space:nowrap}.dutb th{background:#f5f7fd;color:#556}.dutb tr.sub td{background:#eef2ff;font-weight:800}.dutb tr.all td{background:#fef3c7;font-weight:800}.dutb td.l{text-align:left}
+.dutw{overflow-x:auto;margin-top:6px}.dutrt{width:100%;border-collapse:collapse;font-size:13px}   /* 周副 12/31：表格跟按鈕列 .dutb 撞名，表頭跑到左邊 → 改名 */.dutrt th,.dutrt td{border-bottom:1px solid #eef0f5;padding:6px 8px;text-align:center;white-space:nowrap}.dutrt th{background:#f5f7fd;color:#556}.dutrt tr.sub td{background:#eef2ff;font-weight:800}.dutrt tr.all td{background:#fef3c7;font-weight:800}.dutrt td.l{text-align:left}
 .duas{background:#fff;border:1px solid #e3e7f3;border-radius:12px;padding:8px 10px;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.duas b{min-width:56px}.duas small{color:#778;flex-basis:100%}.duas button{width:auto;margin:0;padding:6px 10px;font-size:13px}
 /* 手機鍵盤打開時（body.kbd），藏起下面浮著的統計列和「回到最上面」，不要擋住輸入欄 */
 @media (hover:none){body.kbd .hfoot,body.kbd .htop{display:none!important}}
@@ -2308,15 +2308,16 @@ function drawDutyAdmin(){var R=AD,el=$('ahDuty');if(!el||!R)return;var ask=R.lis
   h+='<div class="grow gcol"><span class="gt"><b>還沒對上（'+bad.length+'）</b><small>已用 LINE 請員工自己看；員工改到一樣就會自動消失</small></span>'+(bad.length?(ADO.bad?bad:bad.slice(0,5)).map(function(x){return it(x,0)}).join('')+(bad.length>5?'<button class="g" id="adMore" style="width:auto">'+(ADO.bad?'收起來':'全部 '+bad.length+' 筆')+'</button>':''):'<div class="muted">沒有</div>')+'</div>';
   if(dec.length)h+='<div class="grow gcol"><span class="gt"><b>已決定（'+dec.length+'）</b></span>'+(ADO.dec?dec.map(function(x){return it(x,0)}).join(''):'<button class="g" id="adDec" style="width:auto">打開看</button>')+'</div>';
   h+='<div class="grow gcol"><span class="gt"><b>'+P.m+' 月部門時數月報</b><small>每一館以時數表（主管記的）為準；那館主管沒記的用員工記的。每月 3 號早上會用 LINE 傳給你</small></span>';
-  if(P.depts.length){h+='<div class="dutw"><table class="dutb"><thead><tr><th>部門</th><th>姓名</th><th>合計</th>'+HL.map(function(k){return'<th>'+esc(k)+'</th>'}).join('')+((P.roles||[]).map(function(k){return'<th>'+esc(k.replace('外場','外'))+'</th>'}).join(''))+'<th>主管記</th><th>用員工記</th></tr></thead><tbody>';
-    P.depts.forEach(function(g){if(ADO['g'+g.dept])g.people.forEach(function(p){h+='<tr><td class="l">'+esc(g.dept)+'</td><td>'+esc(p.name)+'</td><td><b>'+hFmt(p.m)+'</b></td>'+HL.map(function(k){return'<td>'+(p.hall[k]?hFmt(p.hall[k]):'')+'</td>'}).join('')+duRC(p)+'<td>'+(p.sup||'')+'</td><td>'+(p.emp||'')+'</td></tr>'});
+  if(P.depts.length){h+='<div class="dutw"><table class="dutrt"><thead><tr><th>部門</th><th>姓名</th><th>合計</th>'+HL.map(function(k){return'<th>'+esc(k)+'</th>'}).join('')+((P.roles||[]).map(function(k){return'<th>'+esc(k.replace('外場','外'))+'</th>'}).join(''))+'<th>主管記</th><th>用員工記</th></tr></thead><tbody>';
+    if(ADO.depts)P.depts.forEach(function(g){if(ADO['g'+g.dept])g.people.forEach(function(p){h+='<tr><td class="l">'+esc(g.dept)+'</td><td>'+esc(p.name)+'</td><td><b>'+hFmt(p.m)+'</b></td>'+HL.map(function(k){return'<td>'+(p.hall[k]?hFmt(p.hall[k]):'')+'</td>'}).join('')+duRC(p)+'<td>'+(p.sup||'')+'</td><td>'+(p.emp||'')+'</td></tr>'});
       h+='<tr class="sub" data-adg="'+esc(g.dept)+'" style="cursor:pointer"><td class="l">'+(ADO['g'+g.dept]?'▾ ':'▸ ')+esc(g.dept)+'</td><td>'+g.people.length+' 人</td><td>'+hFmt(g.m)+'</td>'+HL.map(function(k){return'<td>'+(g.hall[k]?hFmt(g.hall[k]):'')+'</td>'}).join('')+duRC(g)+'<td></td><td></td></tr>'});
-    h+='<tr class="all"><td class="l">全部合計</td><td></td><td>'+hFmt(P.all.m)+'</td>'+HL.map(function(k){return'<td>'+(P.all.hall[k]?hFmt(P.all.hall[k]):'')+'</td>'}).join('')+duRC(P.all)+'<td></td><td></td></tr></tbody></table></div><div class="gbtnr"><button class="p" id="adX" style="width:auto">匯出部門月報 Excel</button></div>'}
+    h+='<tr class="all"><td class="l">全部合計</td><td></td><td>'+hFmt(P.all.m)+'</td>'+HL.map(function(k){return'<td>'+(P.all.hall[k]?hFmt(P.all.hall[k]):'')+'</td>'}).join('')+duRC(P.all)+'<td></td><td></td></tr></tbody></table></div><div class="gbtnr"><button class="g" id="adDp" style="width:auto;margin-right:8px">'+(ADO.depts?'收起來（只看合計）':'打開各部門（'+P.depts.length+' 個）')+'</button><button class="p" id="adX" style="width:auto">匯出部門月報 Excel</button></div>'}   /* 周副 12/31：預設只看全部合計，要看再打開 */
   else h+='<div class="muted">這個月還沒有時數。</div>';
   el.innerHTML=h+'</div></div></div>';
   [].forEach.call(el.querySelectorAll('[data-add]'),function(b){b.onclick=function(){var p=b.dataset.add.split('|');if(!confirm(p[0]+' '+p[1].slice(5).replace('-','/')+' '+p[3]+'館的時數用「'+p[2]+'」記的？\n會用 LINE 告訴'+p[0]+'。'))return;b.disabled=true;
     call('adminDutyDecide',APIN,p[0],p[1],p[3],p[2]).then(function(r){R.list.forEach(function(x){if(x.name===p[0]&&x.ds===p[1]&&x.h===p[3]){x.dec=r.dec;x.decBy=r.decBy}});drawDutyAdmin();toast('已決定：'+p[0]+' 用'+p[2]+'的')}).catch(function(e){b.disabled=false;err(e)})}});
   [].forEach.call(el.querySelectorAll('[data-adg]'),function(t){t.onclick=function(){var k='g'+t.dataset.adg;ADO[k]=!ADO[k];drawDutyAdmin()}});
+  if($('adDp'))$('adDp').onclick=function(){ADO.depts=!ADO.depts;drawDutyAdmin()};
   if($('adMore'))$('adMore').onclick=function(){ADO.bad=!ADO.bad;drawDutyAdmin()};if($('adDec'))$('adDec').onclick=function(){ADO.dec=1;drawDutyAdmin()};
   if($('adX'))$('adX').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportDuty',APIN,R.ym).then(function(r){b.disabled=false;b.textContent='匯出部門月報 Excel';if(r.b64)dlB64(r.name,r.b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     fxConfirm('已匯出部門月報',r.name+(r.b64?'（已開始下載）':'（測試頁不會真的產生檔案）')+(r.url?'。也存了一份在 Google 雲端「'+esc(r.path||'工作時數')+'」。':''),r.url?'開啟雲端檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出部門月報 Excel';err(e)})}}
@@ -3323,6 +3324,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="179",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="180",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
