@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612311829';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612311935';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -1918,7 +1918,8 @@ function hMonthH(){var R=HR,B=R.bonus||{},ks=Object.keys(B).map(Number).sort(fun
   if(rp&&!HMO)return'<div class="hrep"><b>✓ 已回報 '+R.m+' 月整月時數</b><div>一般 <b>'+hFmt(rp.g*60)+'</b> 小時'+ks.map(function(k){return'、'+R.m+'/'+k+' '+esc(B[k])+' <b>'+hFmt((rp.bd[k]||0)*60)+'</b> 小時'}).join('')+'，合計 <b>'+hFmt((rp.g+rp.b)*60)+'</b> 小時</div><small>'+esc(rp.at)+' 回報；公司以這個為準。</small>'+(R.edit&&R.repOpen!==false?'<div class="hrepb"><button class="g" id="hmEdit">修改</button><button class="g" id="hmDel">取消回報</button></div>':'')+'</div>';
   if(!R.edit)return'';
   var HMWR='<div class="hnr"><span class="hni">⚠️</span><span class="hnt">若時限內未回報，則以公司記的總時數為主</span></div>',HMW='<div class="hmNote">'+HMWR+'</div>';
-  if(R.repOpen===false){var W=R.win||{s:28,d:1,h:12};return'<div class="hmNote"><div class="hnr"><span class="hni">📅</span><span class="hnt"><b>整月時數回報</b><div><span class="hnk">開放：</span>每月 <b>'+W.s+' 日</b>起</div><div><span class="hnk">截止：</span>次月 <b>'+W.d+' 日'+(W.h===12?'中午 12 點':W.h+' 點')+'</b></div></span></div>'+HMWR+'</div>'}   // 不在回報期間：不出現回報按鈕
+  function hHourTxt(h){return h===12?'中午 12 點':h<6?'凌晨 '+h+' 點':h<12?'早上 '+h+' 點':h<18?'下午 '+(h-12)+' 點':'晚上 '+(h-12)+' 點'}
+  if(R.repOpen===false){var W=R.win||{s:28,d:1,h:12};return'<div class="hmNote"><div class="hnr"><span class="hni">📅</span><span class="hnt"><b>整月時數回報</b><div><span class="hnk">開放：</span>每月 <b>'+W.s+' 日'+(W.sh?hHourTxt(W.sh):'')+'</b>起</div><div><span class="hnk">截止：</span>次月 <b>'+W.d+' 日'+(W.h===12?'中午 12 點':W.h+' 點')+'</b></div></span></div>'+HMWR+'</div>'}   // 不在回報期間：不出現回報按鈕
   if(!HMO)return'<button class="p hmBtn" id="hmOpen">有自己記了嗎？點此回報整月時數</button>'+HMW;
   return'<div class="hmon"><b>'+R.m+' 月整月時數</b><small>直接輸入這個月的總時數就好，例如 120 或 96.5。'+(ks.length?'特殊日的時數另外填，不要算進一般時數。':'')+'若時限內未回報，則以公司記的總時數為主。</small>'+
     '<label>一般時數<input id="hmG" inputmode="decimal" placeholder="例：120" value="'+(rp?rp.g:'')+'"><span>小時</span></label>'+
@@ -2013,7 +2014,7 @@ function drawHours(){
     '<div class="hcalw">'+(HCM==='tab'?'<div class="hcf" id="hcf">'+hCfH()+'</div>':'')+'<div class="hcal'+(HCM==='cell'?' hcm':'')+'">'+c+'</div><div class="hlg"><span><i style="background:#dbe4ff"></i>4 小時內</span><span><i style="background:#8fa6f5"></i>4～8</span><span><i style="background:#2f4fd0"></i>8 以上</span><span><i style="background:#fdeeee"></i>休假</span>'+(hasB?'<span><i style="box-shadow:inset 0 0 0 2px #f59e0b"></i>特殊日</span>':'')+'<span class="g">點日期會跳到那一天</span></div></div>'+
     (R.edit?'<div class="htip">直接打 4 個數字，例 0630 會變成 06:30，打完自動跳到下班時間。1 分鐘也算，算到小數點後兩位（06:30～09:45＝3.25）。每一段都要點選在<b>雙</b>或<b>企</b>上班。一天上兩段按「＋ 時段」；跨過半夜（22:00～02:00）也會自動算。休假日去支援也可以填。<b>改完按那天右下角的「儲存」才會存</b>，存好按鈕會消失。<br><b>每天記好、存好，就會自動交給主管</b>，不用另外回報或傳 LINE。</div>':'<div class="banner warn" style="margin-top:10px">上個月的時數已經在 1 號中午 12 點截止，只能看、不能改（以公司記的為準）。</div>')+
     '<div style="margin-top:12px">'+(h||'<div class="muted" style="padding:14px 4px">這個月還沒有記任何時數。</div>')+'</div>'+
-    '</div><div class="hfoot z'+HFZ+'"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+(R.copy&&!R.co?'<button id="hCopy">複製給主管</button>':'')+hFinH()+'</div>';
+    '</div><div class="hfoot z'+HFZ+'"><div><span id="hFt">'+hFootH(o)+'</span> <small id="hSt"></small></div>'+hFinH()+'</div>';
   hFzBind();
   $('hPrev').onclick=function(){if(R.prev&&hLeaveOk())loadHours(R.prev)};$('hNext').onclick=function(){if(R.next&&hLeaveOk())loadHours(R.next)};   // 換月份前：還有沒存的先提醒
   if($('hCopy'))$('hCopy').onclick=hCopy;
@@ -2334,7 +2335,7 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
       h+='<tr class="det"><td colspan="'+(n+3+ex)+'">'+RP+(L?'<div class="hdl">'+L+'</div>':RP?'':'<span class="muted">這個月沒有填。</span>')+'</td></tr>'}
   });
   $('a-hours').innerHTML='<div class="hmh"><button class="g mnv" id="ahPrev">‹ '+pmo(R.m)+'月</button><h3>'+(R.y-1911)+'年'+R.m+'月 工作時數</h3><button class="g mnv" id="ahNext">'+nmo(R.m)+'月 ›</button><span style="flex:1"></span><button class="p" id="ahX" style="width:auto">匯出 Excel</button></div>'+
-    '<div class="muted" style="margin:8px 0 10px">員工自己在「時數小幫手」分頁填，填了就會出現在這裡。點名字看每天的時段和備註；有<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px;vertical-align:2px"></span>的格子有備註（滑過去看）。員工「複製給主管」目前：<b>'+(R.copy?'開放':'關閉')+'</b>（設定 → 工作時數 切換）</div>'+
+    '<div class="muted" style="margin:8px 0 10px">員工自己在「時數小幫手」分頁填，填了就會出現在這裡。點名字看每天的時段和備註；有<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px;vertical-align:2px"></span>的格子有備註（滑過去看）。</div>'+
     (R.bonusMissing?'<div class="banner warn">'+R.bonusMissing+' 年的特殊日還沒輸入。公司公布後請到「設定 → 特殊日」輸入，特殊日的時數才會分開算。</div>':'')+
     '<div class="hsum'+(hasB?' b3':'')+'" style="margin:0 0 12px"><div><b>'+fill+' / '+R.people.length+'</b><small>已填人數</small></div><div><b>'+nFin+' 人</b><small>已回報（按了全部記好了／整月）</small></div><div><b>'+hFmt(all)+'</b><small>全部合計（小時）</small></div>'+(hasB?'<div><b>'+hFmt(all-allB)+'</b><small>一般日</small></div><div class="bb"><b>'+hFmt(allB)+'</b><small>特殊日<i>'+Object.keys(B).map(function(k){return R.m+'/'+k+B[k]}).join('、')+'</i></small></div>':'')+'</div>'+
     '<div id="ahDuty"></div>'+
@@ -3204,14 +3205,12 @@ function loadSettings(){
       '<div class="grow gcol"><span class="gt"><b>時數表：主管階級（由大到小）</b><small>同一館同一班段主管欄有兩位主管時，階級大的算主管、其他算櫃台（接待）。例：施總、呂副、周副、于靖；空白＝不分</small></span><div class="tdr hwin"><input id="d_rank" class="ginp" style="flex:1;min-width:0" placeholder="施總、呂副、周副…" value="'+esc(s.dutyRank||'')+'"><button class="p" id="d_ranksave">儲存</button></div></div>'+
       '<div class="grow gcol"><span class="gt"><b>時數表：差幾分鐘算對不上</b><small>主管記的和員工記的，同一天同一館差超過這個分鐘數，晚上 21 點會用 LINE 請員工自己看；員工覺得沒錯可以按「請周副確認」</small></span><div class="tdr hwin">差超過 <input id="d_tol" type="number" min="0" max="240" class="ginp" value="'+(s.dutyTol!=null?s.dutyTol:10)+'"> 分鐘<button class="p" id="d_tolsave">儲存</button></div></div>'+
       splitSecHtml(s)+
-      '<label class="grow"><span class="gt"><b>員工可以「複製給主管」貼到 LINE</b><small>開＝員工頁最下面有「複製給主管」按鈕；關＝隱藏，改成只在管理頁看</small></span><input type="checkbox" id="s_hcopy" class="gsw"'+(s.hoursCopy!==false?' checked':'')+'></label>'+
-      (function(){var W=s.hoursWin||{s:28,d:1,h:12};return'<div class="grow gcol"><span class="gt"><b>整月時數回報開放期間</b><small>員工頁「有自己記了嗎？點此回報整月時數」和「複製給主管」只在這段時間出現；截止後上個月就鎖住。預設每月 28 日 ～ 次月 1 日中午 12 點</small></span>'+
-        '<div class="tdr hwin">每月 <input id="h_ws" type="number" min="1" max="31" class="ginp" value="'+W.s+'"> 日 ～ 次月 <input id="h_wd" type="number" min="1" max="14" class="ginp" value="'+W.d+'"> 日 <input id="h_wh" type="number" min="1" max="23" class="ginp" value="'+W.h+'"> 點<button class="p" id="h_wsave">儲存</button></div></div>'+
-        '<label class="grow"><span class="gt"><b>截止日早上用 LINE 卡片提醒員工</b><small>開＝次月 '+W.d+' 日早上 9 點，用卡片提醒還沒記、也沒回報上個月時數的人；關＝不提醒員工（你還是會收到沒交的名單）。大家還不習慣時可以先關著</small></span><input type="checkbox" id="s_hrem" class="gsw"'+(s.hoursRemind?' checked':'')+'></label>'})()+
+      (function(){var W=s.hoursWin||{s:28,d:1,h:12};return'<div class="grow gcol"><span class="gt"><b>整月時數回報開放期間</b><small>員工頁「有自己記了嗎？點此回報整月時數」只在這段時間出現；截止後上個月就鎖住。預設每月 28 日 0 點 ～ 次月 1 日中午 12 點。開始時間在早上 9 點以前，「可以回報了」的 LINE 通知早上 9 點發；9 點以後就在那個時間發</small></span>'+
+        '<div class="tdr hwin">每月 <input id="h_ws" type="number" min="1" max="31" class="ginp" value="'+W.s+'"> 日 <input id="h_wsh" type="number" min="0" max="23" class="ginp" value="'+(W.sh||0)+'"> 點 ～ 次月 <input id="h_wd" type="number" min="1" max="14" class="ginp" value="'+W.d+'"> 日 <input id="h_wh" type="number" min="1" max="23" class="ginp" value="'+W.h+'"> 點<button class="p" id="h_wsave">儲存</button></div></div>'+
+        '<div class="grow gcol"><span class="gt"><b>截止前提醒還沒回報的人</b><small>用 LINE 一個一個提醒還沒按「全部記好了」、也沒回報整月的人。填 0＝截止當天（時間要早於截止時間）。設定的時間沒跑，下一個整點會補跑並告訴你；截止日早上也會再檢查一次</small></span>'+
+        '<div class="tdr hwin">截止前 <input id="h_rb" type="number" min="0" max="7" class="ginp" value="'+(W.rb===undefined?1:W.rb)+'"> 天 <input id="h_rh" type="number" min="6" max="22" class="ginp" value="'+(W.rh||18)+'"> 點<button class="p" id="h_rsave">儲存</button></div><div class="muted" id="h_rex" style="font-size:12px;margin-top:4px"></div></div>'})()+
         '<label class="grow"><span class="gt"><b>每月 3 號通知每個人上個月的總時數</b><small>開＝每月 3 號早上 9 點，用 LINE 卡片傳給每個人：總時數、上班天數、兩頭班天數（兩頭班津貼人員才有）。以公司計算時數為主、上個月一天都沒記的人不發</small></span><input type="checkbox" id="s_hsum" class="gsw"'+(s.hoursSum?' checked':'')+'></label>'+
       '</div></div>'+
-      '<div class="gsec" style="--c:#dc2626;--c1:#fef2f2"><div class="gsh"><div class="gic">📣</div><div><b>工作時數 LINE 催繳</b><small>回報截止日（上面設的次月幾號）早上 9 點檢查上個月沒交的人，中午 12 點截止後鎖住。關＝手動：先把名單傳給你，你按「催促」才發給員工。開＝自動：直接催員工，再把結果傳給你。大家都交了也會通知你。</small></div></div><div class="gsb">'+
-      '<label class="grow"><span class="gt"><b>工作時數：自動催促</b><small>'+(s.urge&&s.urge.hours==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）')+'</small></span><input type="checkbox" id="s_urgeH" class="gsw"'+(s.urge&&s.urge.hours==='自動'?' checked':'')+'></label></div></div>'+
       '</div>'+
       '<div data-sp="flex" class="hide">'+fxNotiHtml(s.flexNoti)+box+'<div id="fxmsgset">'+LDH+'</div></div></div>'+
       '<div data-sp="card" class="hide">'+box+'<div id="fxcardset">'+LDH+'</div></div></div>'+
@@ -3221,12 +3220,12 @@ function loadSettings(){
     var stSel=function(k){SET_TAB=k;[].forEach.call(document.querySelectorAll('#a-settings [data-sp]'),function(p){p.classList.toggle('hide',p.dataset.sp!==k)});[].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.classList.toggle('on',t.dataset.st===k)})};
     [].forEach.call(document.querySelectorAll('#a-settings [data-st]'),function(t){t.onclick=function(){stSel(t.dataset.st)}});stSel(document.querySelector('#a-settings [data-st="'+SET_TAB+'"]')?SET_TAB:'gen');
     $('s_tipsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSaveTips',APIN,$('s_tip1').value,$('s_tipc').value,$('s_tipi').value,$('s_tipo').value,$('s_tipn').value,{ok:$('s_rp_ok').value,no:$('s_rp_no').value,avOk:$('s_rp_avOk').value,avNo:$('s_rp_avNo').value,itOk:$('s_rp_itOk').value,itNo:$('s_rp_itNo').value}).then(function(){b.disabled=false;toast('已儲存提示語')}).catch(function(e){b.disabled=false;err(e)})};
-    [['s_urgeL','leave','假表'],['s_urgeH','hours','工作時數']].forEach(function(u){$(u[0]).onchange=function(){var cb=this,md=cb.checked?'自動':'手動';
+    [['s_urgeL','leave','假表']].forEach(function(u){$(u[0]).onchange=function(){var cb=this,md=cb.checked?'自動':'手動';
       call('adminSetUrge',APIN,u[1],md).then(function(r){var m=r[u[1]];cb.checked=m==='自動';cb.closest('label').querySelector('small').textContent=m==='自動'?'目前：自動（直接催員工）':'目前：手動（先問你）';toast(u[2]+'催繳改成'+m)}).catch(function(e){cb.checked=!cb.checked;err(e)})}});
-    $('h_wsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSetHoursWin',APIN,$('h_ws').value,$('h_wd').value,$('h_wh').value).then(function(r){b.disabled=false;toast('已改成：每月 '+r.s+' 日 ～ 次月 '+r.d+' 日 '+r.h+' 點')}).catch(function(e){b.disabled=false;err(e)})};
-    $('s_hrem').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursRemind',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：截止日早上會用卡片提醒還沒交的人':'已關閉：不會提醒員工')}).catch(function(e){cb.checked=!on;err(e)})};
+    $('h_wsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSetHoursWin',APIN,$('h_ws').value,$('h_wd').value,$('h_wh').value,$('h_wsh').value).then(function(r){b.disabled=false;toast('已改成：每月 '+r.s+' 日 '+r.sh+' 點 ～ 次月 '+r.d+' 日 '+r.h+' 點')}).catch(function(e){b.disabled=false;err(e)})};
+    var hrex=function(){var rb=+$('h_rb').value,rh=+$('h_rh').value,d=+$('h_wd').value||1,dt=new Date(2027,0,d-rb);$('h_rex').textContent='例如截止 1/'+d+'：'+(rb?(dt.getMonth()+1)+'/'+dt.getDate()+'（截止前 '+rb+' 天）':'1/'+d+'（截止當天）')+' '+rh+':00 提醒'};$('h_rb').oninput=hrex;$('h_rh').oninput=hrex;$('h_wd').addEventListener('input',hrex);hrex();
+    $('h_rsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSetHoursEve',APIN,$('h_rb').value,$('h_rh').value).then(function(r){b.disabled=false;toast('已改成：'+(r.rb?'截止前 '+r.rb+' 天':'截止當天')+' '+r.rh+':00 提醒')}).catch(function(e){b.disabled=false;err(e)})};
     $('s_hsum').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursSum',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每月 3 號早上 9 點傳上個月總時數給每個人':'已關閉每月總時數通知')}).catch(function(e){cb.checked=!on;err(e)})};
-    $('s_hcopy').onchange=function(){var cb=this,on=cb.checked;call('adminSetHoursCopy',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開放：員工可以複製時數貼到 LINE':'已關閉：員工頁不再顯示「複製給主管」')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xauto').onchange=function(){var cb=this,on=cb.checked;call('adminExportAuto',APIN,on).then(function(r){cb.checked=!!r;toast(r?'已開啟：每週二、五 18:00 自動匯出並傳 LINE':'已關閉自動匯出')}).catch(function(e){cb.checked=!on;err(e)})};
     $('s_xfsave').onclick=function(){busy(this);var b=this;b.disabled=true;call('adminSetExportFolder',APIN,$('s_xfold').value).then(function(f){b.disabled=false;toast('之後會存到「'+f.name+'」');loadSettings()}).catch(function(e){b.disabled=false;err(e)})};
     $('s_xnow').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportNow',APIN).then(function(r){b.disabled=false;b.textContent='現在匯出一次並傳給我';toast(r.err?'匯出了，但 LINE 沒送到：'+r.err:'已傳到你的 LINE：'+r.list.map(function(x){return x.name}).join('、'))}).catch(function(e){b.disabled=false;b.textContent='現在匯出一次並傳給我';err(e)})};
@@ -3324,6 +3323,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="180",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="181",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
