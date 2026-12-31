@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612311814';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612311820';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -148,7 +148,9 @@ input.hnote{flex:1;border:0;border-bottom:1px solid #e6e9f2;border-radius:0;padd
 .hrt thead th{position:sticky;top:0;background:#f5f7ff;z-index:2;font-weight:600}.hrt thead th.we{color:#dc2626}.hrt .nm{position:sticky;left:0;background:#fff;z-index:1;text-align:left;cursor:pointer}.hrt thead .nm{z-index:3;background:#f5f7ff}
 .hrt td.tt{font-weight:800;color:#2f4fd0}.hrt td.hn{position:relative}.hrt td.hn:after{content:'';position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#f59e0b}.hrt tr.dh td{background:#f8f9fc;text-align:left;font-weight:700;color:#556}
 .hrt tr.det td{text-align:left;white-space:normal;background:#fcfcff}.hdl{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;font-size:13px}.hdl .q{color:#b45309}
-.hsum.b3{grid-template-columns:repeat(4,1fr)}.hsum .bb{background:#fffbeb}.hsum .bb b{color:#b45309}.hsum div small i{font-style:normal;display:block;font-size:11px;color:#99a}
+.hsum.b3{grid-template-columns:repeat(4,1fr)}.hsum .bb{background:#fffbeb}
+#a-hours .hsum{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.hrt td.hrfin{white-space:nowrap;font-size:12px;text-align:center}.hrfin .hfok{color:#15803d;font-weight:bold}.hrfin small{display:block;color:#64748b;font-size:11px}.hrfin .hfno{color:#b45309;font-weight:bold}.hsum .bb b{color:#b45309}.hsum div small i{font-style:normal;display:block;font-size:11px;color:#99a}
 .hrt thead th.bon{background:#fde68a;color:#92400e}.hrt td.bt{color:#b45309;font-weight:700}
 .bny{font-weight:700;margin:14px 0 6px;color:#92400e}.bnr{display:flex;gap:8px;align-items:center;margin-bottom:6px}.bnr input{margin:0}.bnr input[type=date]{width:160px;flex:none}.bnr .w{font-size:12.5px;color:#889;width:22px;flex:none}
 @media(max-width:600px){.hsum.b3{grid-template-columns:1fr 1fr}.bnr input[type=date]{width:140px}}
@@ -2319,11 +2321,11 @@ function drawDutyAdmin(){var R=AD,el=$('ahDuty');if(!el||!R)return;var ask=R.lis
   if($('adX'))$('adX').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportDuty',APIN,R.ym).then(function(r){b.disabled=false;b.textContent='匯出部門月報 Excel';if(r.b64)dlB64(r.name,r.b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     fxConfirm('已匯出部門月報',r.name+(r.b64?'（已開始下載）':'（測試頁不會真的產生檔案）')+(r.url?'。也存了一份在 Google 雲端「'+esc(r.path||'工作時數')+'」。':''),r.url?'開啟雲端檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出部門月報 Excel';err(e)})}}
 function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,B=R.bonus||{},hasB=Object.keys(B).length>0,ex=hasB?2:0;
-  var HL=R.halls||[];if(R.split)ex++;ex+=HL.length;var th='<tr><th class="nm">姓名</th><th>合計</th>'+HL.map(function(k){return'<th class="hlt">'+esc(k)+'</th>'}).join('')+(hasB?'<th>一般日</th><th class="bon">特殊日</th>':'')+'<th>天數</th>'+(R.split?'<th>兩頭班</th>':'');
+  var HL=R.halls||[];if(R.split)ex++;ex+=HL.length;ex++;var nFin=0,th='<tr><th class="nm">姓名</th><th>合計</th><th>回報</th>'   /* 周副 12/31：看得出誰按了「全部記好了」 */+HL.map(function(k){return'<th class="hlt">'+esc(k)+'</th>'}).join('')+(hasB?'<th>一般日</th><th class="bon">特殊日</th>':'')+'<th>天數</th>'+(R.split?'<th>兩頭班</th>':'');
   for(d=1;d<=n;d++){var w=new Date(R.y,R.m-1,d).getDay();th+='<th class="'+(B[d]?'bon':w%6===0?'we':'')+'"'+(B[d]?' title="'+esc(B[d])+'"':'')+'>'+d+(B[d]?'★':'')+'<br><small>'+WKN[w]+'</small></th>'}
   R.people.forEach(function(p){var pb=p.bon||0;all+=p.total;allB+=pb;if(p.total)fill++;   // pb：特殊日時數（有整月回報＝回報的數字）
     if(p.dept!==cur){cur=p.dept;h+='<tr class="dh"><td class="nm">'+esc(cur)+'</td><td colspan="'+(n+2+ex)+'"></td></tr>'}
-    h+='<tr><td class="nm" data-ahp="'+esc(p.name)+'">'+nameChip(p.name,p.bg,p.fg,true)+' <small class="muted">'+(AHO[p.name]?'▲':'▼')+'</small></td><td class="tt"'+(p.rep?' title="整月回報（'+esc(p.rep.at)+'）；每天記的合計 '+hFmt(p.rep.dayTotal)+' 小時"':'')+'>'+(p.total?hFmt(p.total):p.co?'<span class="muted">公司計</span>':'<span class="muted">未填</span>')+(p.co&&p.total?'<span class="rp">公司計</span>':'')+(p.rep?'<span class="rp">整月</span>':'')+'</td>'+HL.map(function(k){var v=(p.hall||{})[k];return'<td class="hlt">'+(v?hFmt(v):'')+'</td>'}).join('')+(hasB?'<td>'+(p.total?hFmt(p.total-pb):'')+'</td><td class="bt">'+(pb?hFmt(pb):'')+'</td>':'')+'<td>'+(p.cnt||'')+'</td>'+(R.split?'<td class="spt">'+(p.sp?p.sp+' 天':'')+'</td>':'');
+    h+='<tr><td class="nm" data-ahp="'+esc(p.name)+'">'+nameChip(p.name,p.bg,p.fg,true)+' <small class="muted">'+(AHO[p.name]?'▲':'▼')+'</small></td><td class="tt"'+(p.rep?' title="整月回報（'+esc(p.rep.at)+'）；每天記的合計 '+hFmt(p.rep.dayTotal)+' 小時"':'')+'>'+(p.total?hFmt(p.total):p.co?'<span class="muted">公司計</span>':'<span class="muted">未填</span>')+(p.co&&p.total?'<span class="rp">公司計</span>':'')+(p.rep?'<span class="rp">整月</span>':'')+'</td><td class="hrfin">'+(p.rep?(nFin++,'<b class="hfok">✓ 整月</b><small>'+esc(String(p.rep.at||'').slice(5))+'</small>'):p.fin?(nFin++,'<b class="hfok">✓ 已確認</b><small>'+esc(String(p.fin).slice(5,16))+'</small>'):p.co?'<span class="muted">公司計</span>':p.total?'<span class="hfno">尚未確認</span>':'<span class="muted">—</span>')+'</td>'+HL.map(function(k){var v=(p.hall||{})[k];return'<td class="hlt">'+(v?hFmt(v):'')+'</td>'}).join('')+(hasB?'<td>'+(p.total?hFmt(p.total-pb):'')+'</td><td class="bt">'+(pb?hFmt(pb):'')+'</td>':'')+'<td>'+(p.cnt||'')+'</td>'+(R.split?'<td class="spt">'+(p.sp?p.sp+' 天':'')+'</td>':'');
     for(d=1;d<=n;d++){var x=p.days[d];h+='<td'+(x&&x.n?' class="hn" title="'+esc(x.n)+'"':'')+'>'+(x&&x.m?hFmt(x.m):'')+'</td>'}
     h+='</tr>';
     if(AHO[p.name]){var L=Object.keys(p.days).map(Number).sort(function(a,b){return a-b}).map(function(k){var x=p.days[k];return'<span>'+(B[k]?'★':'')+R.m+'/'+k+'（'+WKN[new Date(R.y,R.m-1,k).getDay()]+'）</span><b>'+(x.m?hFmt(x.m)+' 時':'')+'</b><span>'+(x.p?'<b class="spb">兩頭班</b> ':'')+(x.lt?'<b class="spb">遲到自填 '+x.lt+' 時</b> ':'')+esc(x.s)+(x.ov?' <span class="q">（重疊 '+hFmt(x.ov)+' 時已從上班扣掉）</span>':'')+(x.n?' <span class="q">｜'+esc(x.n)+'</span>':'')+'</span>'}).join('');
@@ -2333,7 +2335,7 @@ function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,
   $('a-hours').innerHTML='<div class="hmh"><button class="g mnv" id="ahPrev">‹ '+pmo(R.m)+'月</button><h3>'+(R.y-1911)+'年'+R.m+'月 工作時數</h3><button class="g mnv" id="ahNext">'+nmo(R.m)+'月 ›</button><span style="flex:1"></span><button class="p" id="ahX" style="width:auto">匯出 Excel</button></div>'+
     '<div class="muted" style="margin:8px 0 10px">員工自己在「時數小幫手」分頁填，填了就會出現在這裡。點名字看每天的時段和備註；有<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;margin:0 3px;vertical-align:2px"></span>的格子有備註（滑過去看）。員工「複製給主管」目前：<b>'+(R.copy?'開放':'關閉')+'</b>（設定 → 工作時數 切換）</div>'+
     (R.bonusMissing?'<div class="banner warn">'+R.bonusMissing+' 年的特殊日還沒輸入。公司公布後請到「設定 → 特殊日」輸入，特殊日的時數才會分開算。</div>':'')+
-    '<div class="hsum'+(hasB?' b3':'')+'" style="margin:0 0 12px"><div><b>'+fill+' / '+R.people.length+'</b><small>已填人數</small></div><div><b>'+hFmt(all)+'</b><small>全部合計（小時）</small></div>'+(hasB?'<div><b>'+hFmt(all-allB)+'</b><small>一般日</small></div><div class="bb"><b>'+hFmt(allB)+'</b><small>特殊日<i>'+Object.keys(B).map(function(k){return R.m+'/'+k+B[k]}).join('、')+'</i></small></div>':'')+'</div>'+
+    '<div class="hsum'+(hasB?' b3':'')+'" style="margin:0 0 12px"><div><b>'+fill+' / '+R.people.length+'</b><small>已填人數</small></div><div><b>'+nFin+' 人</b><small>已回報（按了全部記好了／整月）</small></div><div><b>'+hFmt(all)+'</b><small>全部合計（小時）</small></div>'+(hasB?'<div><b>'+hFmt(all-allB)+'</b><small>一般日</small></div><div class="bb"><b>'+hFmt(allB)+'</b><small>特殊日<i>'+Object.keys(B).map(function(k){return R.m+'/'+k+B[k]}).join('、')+'</i></small></div>':'')+'</div>'+
     '<div id="ahDuty"></div>'+
     '<div class="hrw"><table class="hrt"><thead>'+th+'</thead><tbody>'+h+'</tbody></table></div>';
   if(AD&&AD.ym===R.ym)drawDutyAdmin();else loadDutyAdmin(R.ym);   // 當班主管記的：對不上清單＋部門月報
@@ -3321,6 +3323,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="178",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="179",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
