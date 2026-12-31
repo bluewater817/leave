@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612311935';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202612312208';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -2910,10 +2910,10 @@ function drawRoster(){var el=$('a-roster');if(!el)return;
   if($('rcagain'))$('rcagain').onclick=function(){run(RC_LAST.b64,RC_LAST.f)}}
 /* 雲端「核對用資料」資料夾（周副 12/25）：列出資料夾裡的班表，點一張＋勾要做的項目就核對；也可以開「放進資料夾自動核對」（LINE 傳結果） */
 var RC_FD=null,RC_FID='',RC_OPT={san:1,night:1,chk:1,staff:1,flex:1},RC_OPTS_W=[['san','填間數、團體'],['night','填夜櫃、廚師、夜支X'],['chk','核對排班'],['staff','人力參考'],['flex','彈休對不上']];
-function rcFolderHtml(){var d=RC_FD,h='<div class="fxask rcfd2"><div style="flex:1;min-width:0"><b>📂 雲端「核對用資料」資料夾</b><div class="muted" style="margin-top:2px">團檔、間數表、夜櫃班表、廚師班表、班表都放這個資料夾（桌面有捷徑），不用上傳、也不用傳 LINE。夜櫃、廚師班表的月份看檔名（例：202612夜櫃班表、12月廚師班表），跨月兩張都放。填好的會另存「-已填入間數」新檔在同一個資料夾，原檔不動。</div>';
+function rcFolderHtml(){var d=RC_FD,h='<div class="fxask rcfd2"><div style="flex:1;min-width:0"><b>📂 雲端「核對用資料」資料夾</b><div class="muted" style="margin-top:2px">團檔、間數表、夜櫃班表、廚師班表、班表都放這個資料夾（桌面有捷徑），不用上傳、也不用傳 LINE。夜櫃、廚師班表 Excel 或圖片（.jpg、.png）都可以，月份看檔名（例：202612夜櫃班表、1月廚師班表、廚師班表11512），跨月兩張都放。圖片會用 Gemini 看，認不出的名字會列出來給你看。填好的會另存「-已填入間數」新檔到「班表」資料夾，原檔不動。</div>';
   if(!d)h+='<div style="margin-top:8px"><button class="p" id="rcfdload">讀取資料夾</button></div>';
   else if(!d.ok)h+='<div class="rcb warn" style="margin-top:8px">找不到雲端「班表」資料夾裡的「核對用資料」。</div>';
-  else{h+='<div class="fxlast">資料夾：<a href="'+esc(d.url)+'" target="_blank">'+esc(d.name)+'</a>　'+d.src.map(esc).join('、')+'</div>'+(d.read&&d.read.length?'<div class="fxlast">剛讀進來：'+d.read.map(esc).join('；')+'</div>':'');
+  else{h+='<div class="fxlast">資料夾：<a href="'+esc(d.url)+'" target="_blank">'+esc(d.name)+'</a>　'+d.src.map(esc).join('、')+'</div>'+(d.read&&d.read.length?'<div class="fxlast">剛讀進來：<br>'+d.read.map(function(x){return esc(x).replace(/\n/g,'<br>')}).join('<br>')+'</div>':'');
     h+='<div class="rcfl">'+(d.files.length?d.files.map(function(f){return'<label class="rcfi2'+(RC_FID===f.id?' on':'')+'"><input type="radio" name="rcfid" value="'+esc(f.id)+'"'+(RC_FID===f.id?' checked':'')+'> <b>'+esc(f.name)+'</b> <span class="muted">'+esc(f.at)+'</span></label>'}).join(''):'<div class="muted">資料夾裡還沒有班表（檔名「班表-」開頭的 .xlsx）。</div>')+'</div>';
     h+='<div class="rcop"><label class="rcall"><input type="checkbox" id="rcoall"'+(RC_OPTS_W.every(function(q){return RC_OPT[q[0]]})?' checked':'')+'> <b>全選</b></label>'+RC_OPTS_W.map(function(q){return'<label><input type="checkbox" class="rco" value="'+q[0]+'"'+(RC_OPT[q[0]]?' checked':'')+'> '+q[1]+'</label>'}).join('')+'</div>';
     h+='<div class="fxr" style="margin-top:8px"><button class="p" id="rcfdrun"'+(RC_FID?'':' disabled')+'>核對這張</button><button class="g" id="rcfdload">重新讀取資料夾</button><button class="g" id="rcauto">放進資料夾自動核對：'+(d.auto?'開（按了關掉）':'關（按了打開）')+'</button></div>'+(d.auto?'<div class="muted" style="margin-top:4px">每 10 分鐘看一次，班表存檔後 5 分鐘沒再改就自動核對，結果用 LINE 傳給你。</div>':'')}
@@ -3323,6 +3323,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="181",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="182",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
