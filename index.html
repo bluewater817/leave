@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202701011424';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202701011436';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -860,9 +860,9 @@ function plAuto3(){var before=JSON.stringify(PLV);
        企：櫃台是品若、詠芯、雅涵、宇翔就寫櫃台，不然寫主管 */
     var PAB={'施總':'N','呂副':'呂','周副':'周','于靖':'于','育蘋':'育','心妤':'心','雅涵':'涵','品若':'若','詠芯':'芯','宇翔':'翔'},ab=function(n){return PAB[n]||n.charAt(0)};
     var nm=function(ref){var t=plTok(PLV[ref]);return t&&t.name&&!t.pai?t.name:''};
-    [['雙星',4,7],['企業家',9,12]].forEach(function(hh){var pai=(PL.pai||{})[hh[0]]||[],mg=[nm(R(hh[1],17)),nm(R(hh[1],16))].filter(Boolean),ct=nm(R(hh[2],16)),can=function(n){return pai.indexOf(n)>=0},who='';
-      if(hh[0]==='雙星')who=mg.filter(can)[0]||(can(ct)?ct:'');
-      else who=(['品若','詠芯','雅涵','宇翔'].indexOf(ct)>=0&&can(ct)?ct:'')||mg.filter(can)[0]||(can(ct)?ct:'')||mg[0]||'';
+    [['雙星',4,7],['企業家',9,12]].forEach(function(hh){var pai=(PL.pai||{})[hh[0]]||[],mg=[nm(R(hh[1],17)),nm(R(hh[1],16))].filter(Boolean),ct=nm(R(hh[2],16)),ef=[nm(R(hh[1]+1,17)),nm(R(hh[1]+1,16)),nm(R(hh[1]+2,17)),nm(R(hh[1]+2,16))].filter(Boolean),can=function(n){return pai.indexOf(n)>=0},who='';   /* 周副 1/1：主管、櫃台都不會排 → 換會排的外場（例 1/8 雙星女外場品若） */
+      if(hh[0]==='雙星')who=mg.filter(can)[0]||(can(ct)?ct:'')||ef.filter(can)[0]||'';
+      else who=(['品若','詠芯','雅涵','宇翔'].indexOf(ct)>=0&&can(ct)?ct:'')||mg.filter(can)[0]||(can(ct)?ct:'')||ef.filter(can)[0]||mg[0]||'';
       set(R(hh[2],17),who?ab(who)+'排':'',/^.排$/)});    var on=function(n){var a=A[n];return!!a&&!a.off},x=on('翊庭')?'庭':on('小晴')?'晴':'X',y=PL.yj&&PL.yj[ds];
     (y?['63'+x,x+'12','盈網N','83盈']:['網訂','63'+x,x+'網','網訂']).forEach(function(v,i){PLV[R(9+i,7)]=v});
     set(R(11,11),x==='庭'?'翊庭X':x==='晴'?'小晴X':'',/^(翊庭|小晴)X$/);
@@ -3324,6 +3324,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="185",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="186",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
