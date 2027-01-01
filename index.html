@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202612312255';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202701011424';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -791,7 +791,7 @@ function plTok(v){v=String(v||'').trim();if(!v||PL_LBL.test(v))return null;var o
   if(t==='N'){o.name='施總';return o}var ns=PL.staff.map(function(s){return s.name});if(ns.indexOf(t)>=0){o.name=t;return o}
   var c=ns.filter(function(n){return n.indexOf(t)>=0});o.name=c.length===1?c[0]:'';o.core=t;return o}
 /* 一個字的寫法：照班表慣用（呂、周、于、育、涵、若、芯、翔、N），其他用最後一個字；會跟別人撞（盈潔／依潔）就用第一個字，再撞就寫全名 */
-function plShort(n){var PAB={'施總':'N','呂副':'呂','周副':'周','于靖':'于','育蘋':'育','心妤':'心','雅涵':'涵','品若':'若','詠芯':'芯','宇翔':'翔'};if(PAB[n])return PAB[n];var ns=PL.staff.map(function(s){return s.name}),uniq=function(c){return ns.filter(function(x){return x.indexOf(c)>=0}).length===1};var a=n.charAt(n.length-1),b=n.charAt(0);return uniq(a)?a:uniq(b)?b:n}
+function plShort(n){var PAB={'施總':'N','呂副':'呂','周副':'周','于靖':'于','育蘋':'育','心妤':'心','雅涵':'涵','品若':'若','詠芯':'芯','宇翔':'翔'};if(PAB[n])return PAB[n];var ns=PL.staff.map(function(s){return s.name}),uniq=function(c){return ns.filter(function(x){return x.indexOf(c)>=0}).length===1};var a=n.charAt(n.length-1);return uniq(a)?a:n}   /* 周副 1/1：最後一個字跟別人撞（依潔、盈潔都有潔）就寫全名 5依潔，不改寫第一個字 */
 function plS(n){return PL.staff.filter(function(s){return s.name===n})[0]}
 function plChip(v){if(v==='網訂')return'<span class="plnm" style="background:#99CC00;color:#000">網訂</span>';var FX={'X':'#000;color:#fff','房X':'#FF6600;color:#000','夜支X':'#00CCFF;color:#000','雙支X':'#000;color:#fff'}[String(v)];if(FX)return'<span class="plnm" style="background:'+FX+'">'+esc(v)+'</span>';if(/^.排$/.test(String(v)))return'<span class="plnm" style="background:#C00000;color:#fff">'+esc(v)+'</span>';var t=plTok(v),s=t&&t.name?plS(t.name):null;if(!s)return'<span class="pltx">'+esc(v)+'</span>';return'<span class="plnm"'+(s&&(s.bg||s.fg)?' style="'+(s.bg?'background:'+s.bg+';':'')+(s.fg?'color:'+s.fg:'')+'"':'')+'>'+esc(v)+'</span>'}
 function plDayLb(k){var d=new Date(PL.days[k]+'T00:00:00');return(d.getMonth()+1)+'/'+d.getDate()+'('+'日一二三四五六'[d.getDay()]+')'}
@@ -1026,6 +1026,7 @@ function plPop(td){plPopClose();td.classList.add('plsel');
     var any=p.querySelector('#plsel input,#plsel select');if(any&&any.onchange)any.onchange()}
 }
 document.addEventListener('click',function(){if(PLPOP)plPopClose()});
+document.addEventListener('keydown',function(e){if(e.key!=='Delete'||e.ctrlKey||e.metaKey||e.altKey||!PLPOP||!PLPOP.plPut||!PLPOP.plCur)return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='checkbox'&&ae.type!=='radio')return;e.preventDefault();PLPOP.plPut('')});   /* 周副 1/1：選單打開時按 Delete＝清空這格（在打字框裡不算） */
 document.addEventListener('keydown',function(e){if(!PLPOP||!PLPOP.plPut||!(e.ctrlKey||e.metaKey))return;if(document.activeElement&&document.activeElement.id==='plin')return;var kk=String(e.key||'').toLowerCase();   /* 選單打開時：Ctrl+V 貼上、Ctrl+C 複製這格 */
   if(kk==='v'&&PLCLIP){e.preventDefault();PLPOP.plPut(PLCLIP)}else if(kk==='c'&&PLPOP.plCur){e.preventDefault();PLCLIP=PLPOP.plCur;toast('已複製「'+PLCLIP+'」');plPopClose()}});
 /* 匯入班表（周副 12/30：施總會先預排雙星主管）：選一張班表，已經排的讀進來，接著排 */
@@ -3323,6 +3324,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="184",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="185",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
