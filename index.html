@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202701020838';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202701020850';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -465,7 +465,8 @@ h3{font-size:20px}
 .mcal{gap:4px}.mcal .gh{font-size:15px;padding:4px 0}
 .mcal .mc{min-height:76px;padding:5px 2px;border-radius:10px}.mcal .mc b{font-size:17px;margin-bottom:4px}
 .mm{display:flex;flex-direction:column;align-items:stretch;gap:1px;text-align:center;border:1.5px dashed #e08a2e;border-radius:7px;padding:2px 1px;background:#fff7ec}.yb.mu{color:#c0392b}.yb.mu.on{background:#ffe1e1;border-color:#c0392b}
-#sheetYN .yb.off{background:#ffeef5;border-color:#f3a6c4;color:#c2185b}#sheetYN .yb.off.on{background:#ffd3e6;border-color:#e0578f;color:#a3124a}#sheetYN .yb[data-m=pick]{background:#e9f8ef;border-color:#8fd3a8;color:#16794a}#sheetYN .yb[data-m=pick].on{background:#c9efd9;border-color:#1b9e5a;color:#0d5c36}.sb.ovl{background:#f1f2f6!important;border-color:#e1e4ec!important;opacity:.5;cursor:not-allowed}.mm .c{margin:0 auto}.mm .rs{font-style:normal;font-size:12px;font-weight:800;color:#c2670f;line-height:1.1}.mm.or{border-color:#2a9d6a;background:#effaf4}.mm.or .rs{color:#1b8a58}.cur .mm{display:inline-flex;vertical-align:middle;flex-direction:row;align-items:center;gap:4px;padding:2px 6px}
+#sheetYN .yb.off{background:#ffeef5;border-color:#f3a6c4;color:#c2185b}#sheetYN .yb.off.on{background:#ffd3e6;border-color:#e0578f;color:#a3124a}#sheetYN .yb[data-m=all]{background:#ecfdf3;border-color:#86efac;color:#15803d}#sheetYN .yb[data-m=all].on{background:#bbf7d0;border-color:#16a34a;color:#14532d}
+#sheetYN .yb[data-m=pick]{background:#e9f8ef;border-color:#8fd3a8;color:#16794a}#sheetYN .yb[data-m=pick].on{background:#c9efd9;border-color:#1b9e5a;color:#0d5c36}.sb.ovl{background:#f1f2f6!important;border-color:#e1e4ec!important;opacity:.5;cursor:not-allowed}.mm .c{margin:0 auto}.mm .rs{font-style:normal;font-size:12px;font-weight:800;color:#c2670f;line-height:1.1}.mm.or{border-color:#2a9d6a;background:#effaf4}.mm.or .rs{color:#1b8a58}.cur .mm{display:inline-flex;vertical-align:middle;flex-direction:row;align-items:center;gap:4px;padding:2px 6px}
 .mcal .c{font-size:13px;padding:2px 3px;border-radius:6px;min-width:0;max-width:100%;overflow:hidden;white-space:normal;word-break:break-all;line-height:1.15}
 .mcal .mc.chg,.mcal .mc.pnd{border-width:3px}
 input,select{font-size:17px;padding:13px 12px}
@@ -1774,10 +1775,10 @@ var SEL={},SHT={m:'',c:'',j:'+'},REASON={},EDITING=false,PICKC=['1a','1','12a','
 function canEdit(){return SD&&((SD.open&&(!SD.submitted||EDITING))||(SD.late&&EDITING))}   /* late＝開放期間過了：按「申請變更」後才能點 */
 function saveBtn(){var s=SD,chg=s.submitted||s.late;$('save').textContent=!chg?'送出':EDITING?'送出申請':'申請變更';$('saveX').classList.toggle('hide',!(chg&&EDITING))}
 function drawYN(){
-  var l=selList(),vv=function(i){return String(VALS[i]||'').trim()},allRest=l.length&&l.every(function(i){return vv(i)==='休'||vv(i)==='必休'}),all1=l.length&&l.every(function(i){return vv(i)==='休'}),allM=l.length&&l.every(function(i){return vv(i)==='必休'});
-  var bo='<button class="yb off'+(SHT.m==='off'?' on':'')+'" data-m="off">休</button>',bm='<button class="yb mu'+(SHT.m==='must'?' on':'')+'" data-m="must">必休</button>',bn='<button class="yb'+(SHT.m==='on'?' on':'')+'" data-m="on">不休</button>',bp='<button class="yb'+(SHT.m==='pick'?' on':'')+'" data-m="pick">指定班</button>';
-  $('sheetYN').innerHTML=(allRest?bn:'')+(all1?'':bo)+(allM?'':bm)+bp;
-  if(all1&&SHT.m==='off')SHT.m='';if(allM&&SHT.m==='must')SHT.m='';if(!allRest&&SHT.m==='on')SHT.m='';
+  var l=selList(),vv=function(i){return String(VALS[i]||'').trim()},allRest=l.length&&l.every(function(i){return vv(i)==='休'||vv(i)==='必休'}),all1=l.length&&l.every(function(i){return vv(i)==='休'}),allM=l.length&&l.every(function(i){return vv(i)==='必休'}),allA=l.length&&l.every(function(i){return vv(i)==='全'});
+  var bo='<button class="yb off'+(SHT.m==='off'?' on':'')+'" data-m="off">休</button>',bm='<button class="yb mu'+(SHT.m==='must'?' on':'')+'" data-m="must">必休</button>',bn='<button class="yb'+(SHT.m==='on'?' on':'')+'" data-m="on">不休</button>',bp='<button class="yb'+(SHT.m==='pick'?' on':'')+'" data-m="pick">指定班</button>',ba='<button class="yb'+(SHT.m==='all'?' on':'')+'" data-m="all">全</button>';   /* 周副 1/2：多一個「全」（整天都可以上） */
+  $('sheetYN').innerHTML=(allRest?bn:'')+(all1?'':bo)+(allM?'':bm)+(allA?'':ba)+bp;
+  if(all1&&SHT.m==='off')SHT.m='';if(allM&&SHT.m==='must')SHT.m='';if(allA&&SHT.m==='all')SHT.m='';if(!allRest&&SHT.m==='on')SHT.m='';
   [].forEach.call($('sheetYN').querySelectorAll('.yb'),function(b){b.onclick=function(){SHT.m=b.dataset.m;if(SHT.m!=='pick')SHT.c='';drawYN()}});
   $('sheetShw').classList.toggle('hide',SHT.m!=='pick');$('sheetNo').classList.toggle('hide',SHT.m!=='on');
   var cs=SHT.c?SHT.c.split('+'):[];
@@ -1839,7 +1840,7 @@ function applySel(v){
   toast('已把 '+l.map(function(i){return SD.month+'/'+(i+1)}).join('、')+' 改成'+(v?'「'+v+'」':'不休（送出後恢復成每週可上班時間或空白）')+'，尚未送出');
   closeSheet();
 }
-$('sOk').onclick=function(){if(!SHT.m)return toast('請先選一個選項');if(SHT.m==='pick'&&!SHT.c)return toast(SD&&SD.multi?'請至少選一個班別':'請選一個班別');if(SHT.m==='pick'&&SHT.c.split('+').every(function(x){return x==='休'}))return toast('只要休假請按上面的「休」；「或 休」要再選一個班別');applySel(SHT.m==='off'?'休':SHT.m==='must'?'必休':SHT.m==='on'?'':SHT.c.split('+').sort(function(a,b){return(a==='休')-(b==='休')}).join(SHT.j||'+'))};   /* 休 一律放最後：2b3/休 */
+$('sOk').onclick=function(){if(!SHT.m)return toast('請先選一個選項');if(SHT.m==='pick'&&!SHT.c)return toast(SD&&SD.multi?'請至少選一個班別':'請選一個班別');if(SHT.m==='pick'&&SHT.c.split('+').every(function(x){return x==='休'}))return toast('只要休假請按上面的「休」；「或 休」要再選一個班別');applySel(SHT.m==='off'?'休':SHT.m==='must'?'必休':SHT.m==='all'?'全':SHT.m==='on'?'':SHT.c.split('+').sort(function(a,b){return(a==='休')-(b==='休')}).join(SHT.j||'+'))};   /* 休 一律放最後：2b3/休 */
 $('sCancel').onclick=closeSheet;
 $('sheetR').onkeydown=function(e){if(e.key==='Enter')$('sOk').click()};
 $('saveX').onclick=function(){EDITING=false;SEL={};REASON={};closeSheet();gms().then(renderStaff).catch(function(e){alert(e.message)})};
@@ -3364,6 +3365,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="191",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="192",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
