@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202701020850';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202701020904';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -714,11 +714,13 @@ function openLog(){if(!TOKEN||TESTRET||String(TOKEN).indexOf('test:')===0||Date.
   var u=navigator.userAgent||'',how=isApp()?'桌面App':/Line\//i.test(u)?'LINE':'瀏覽器',
     dev=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone|iPod/.test(u)?'iPhone':/Android/.test(u)?'安卓':'電腦';
   try{callRaw('logOpen',TOKEN,how,dev).catch(function(){})}catch(e){}}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&TOKEN&&!$('staff').classList.contains('hide'))openLog()});
+function curYM(){var n=new Date();return String(n.getFullYear())+('0'+(n.getMonth()+1)).slice(-2)}
+var SDAT=0,SDDEF=false;   /* 周副 1/2：App 一直開在背景，換月了切回來還停在上個月 → 切回來時換月了或超過 30 分鐘就重新讀（看的是預設月份才換） */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&TOKEN&&!$('staff').classList.contains('hide')){openLog();if(SDDEF&&!TESTRET&&SD&&(Date.now()-SDAT>1800000||(SD.ym&&SD.ym<curYM()))){pfClear();VIEWYM=null;$('schedCard').classList.add('stale');enterStaff()}}});
 function enterStaff(rt){rt=typeof rt==='number'?rt:0;
   var def=VIEWYM===null&&!TESTRET;   // 打開時的預設月份才記起來，下次先秒開（測試身分不記）
   return gms().then(function(d){
-    renderStaff(d);show('staff');$('schedCard').classList.remove('stale');
+    SDDEF=def;if(def)SDAT=Date.now();renderStaff(d);show('staff');$('schedCard').classList.remove('stale');
     if(TESTRET)$('toAdmin').classList.add('hide');
     if(def)try{localStorage.setItem('sdc',JSON.stringify({t:TOKEN,d:d}))}catch(e){}
     setTimeout(staffPrefetch,800);openLog();
@@ -736,7 +738,7 @@ if(TOKEN){
   localStorage.removeItem('lgSt');
   var nk=tokenNick(TOKEN);$('splashT').textContent=(nk?nk+'，':'')+'歡迎回來！';
   /* 先用上次的假表秒開（淡淡的、不能按），後台的新資料到了再換上 */
-  var sdc=null;try{sdc=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}
+  var sdc=null;try{sdc=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}if(sdc&&sdc.d&&sdc.d.ym&&sdc.d.ym<curYM())sdc=null;   /* 周副 1/2：上次存的是上個月的就不先秀 */
   if(sdc&&sdc.t===TOKEN&&sdc.d){try{renderStaff(sdc.d);VIEWYM=null;show('staff');$('schedCard').classList.add('stale')}catch(e){show('splash')}}
   else show('splash');
   enterStaff();
@@ -2421,7 +2423,7 @@ function loadTerm(){
 function backToStaff(){
   $('staff').style.margin='0 auto';$('staff').style.maxWidth=$('st-itin').classList.contains('on')&&itWide()?'1280px':'640px';window.scrollTo(0,0);   // 保持置中；停在預計行程就維持寬版，不要先縮再放大
   /* 先用上次存下的假表馬上切回員工畫面（淡淡的；超過 0.6 秒會浮出貓咪），後台新資料到了再換上；不要停在管理頁乾等 */
-  var c=null;try{c=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}
+  var c=null;try{c=JSON.parse(localStorage.getItem('sdc')||'null')}catch(e){}if(c&&c.d&&c.d.ym&&c.d.ym<curYM())c=null;
   VIEWYM=null;
   if(c&&c.t===TOKEN&&c.d){try{renderStaff(c.d);show('staff');$('schedCard').classList.add('stale')}catch(e){}}
   else{show('staff');$('schedCard').classList.add('stale')}
@@ -3365,6 +3367,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="192",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="193",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
