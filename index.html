@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://bluewater817.github.io/leave/">
 <meta property="og:type" content="website">
 <script src="config.js"></script>
-<script>var BUILD='202701021443';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
+<script>var BUILD='202701021458';(function(){function go(v){var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}
 function chk(auto){try{if(new URL(location.href).searchParams.get('code'))return}catch(e){return}var l=+sessionStorage.getItem('vck')||0;if(!auto&&Date.now()-l<60000)return;sessionStorage.setItem('vck',Date.now());
 fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var BUILD='(\d{12})'/.exec(t);if(!m||m[1]===BUILD||m[1]<BUILD)return;
 if(auto){if(sessionStorage.getItem('vre')===m[1])return;sessionStorage.setItem('vre',m[1]);sessionStorage.setItem('vtoast','1');go(m[1]);return}
@@ -155,7 +155,8 @@ input.hnote{flex:1;border:0;border-bottom:1px solid #e6e9f2;border-radius:0;padd
 .hrt tr.det td{text-align:left;white-space:normal;background:#fcfcff}.hdl{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;font-size:13px}.hdl .q{color:#b45309}
 .hsum.b3{grid-template-columns:repeat(4,1fr)}.hsum .bb{background:#fffbeb}
 #a-hours .hsum{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.spa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid #e5e7eb}.spa:last-child{border-bottom:0}.spa .spd{min-width:74px;font-weight:600}.spa .hx{margin-left:4px}
+.spa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid #e5e7eb}
+.spa.spon{background:#fef9c3;border-radius:8px;box-shadow:inset 3px 0 0 #ca8a04}.spa:last-child{border-bottom:0}.spa .spd{min-width:74px;font-weight:600}.spa .hx{margin-left:4px}
 .spf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spf input,.spf select{width:auto;flex:1 1 130px;min-width:0}.spf #spNt{flex:2 1 180px}
 .hrt td.hrfin{white-space:nowrap;font-size:12px;text-align:center}.hrfin .hfok{color:#15803d;font-weight:bold}.hrfin small{display:block;color:#64748b;font-size:11px}.hrfin .hfno{color:#b45309;font-weight:bold}.hsum .bb b{color:#b45309}.hsum div small i{font-style:normal;display:block;font-size:11px;color:#99a}
 .hrt thead th.bon{background:#fde68a;color:#92400e}.hrt td.bt{color:#b45309;font-weight:700}
@@ -2352,17 +2353,20 @@ function drawDutyAdmin(){var R=AD,el=$('ahDuty');if(!el||!R)return;var ask=R.lis
   if($('adX'))$('adX').onclick=function(){var b=this;b.disabled=true;b.textContent='匯出中…';call('adminExportDuty',APIN,R.ym).then(function(r){b.disabled=false;b.textContent='匯出部門月報 Excel';if(r.b64)dlB64(r.name,r.b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     fxConfirm('已匯出部門月報',r.name+(r.b64?'（已開始下載）':'（測試頁不會真的產生檔案）')+(r.url?'。也存了一份在 Google 雲端「'+esc(r.path||'工作時數')+'」。':''),r.url?'開啟雲端檔案':'好',function(){if(r.url)window.open(r.url,'_blank')})}).catch(function(e){b.disabled=false;b.textContent='匯出部門月報 Excel';err(e)})}}
 /* ---- 兩頭班津貼：額外加的（周副 1/2）：臨時的、不在班表上，管理員幫任何人加；匯出津貼報表時一起算 ---- */
-var ASP=null,ASPF={ds:'',name:'',code:'',note:''};
+var ASP=null,ASPF={ds:'',name:'',code:'',note:''},ASPE=null;   // ASPE＝正在改的那筆（原本的 ds、name）
 function loadSplitAdmin(ym){if(!$('ahSplit'))return;$('ahSplit').innerHTML='<div class="muted" style="margin:6px 0">兩頭班津貼讀取中…</div>';call('adminSplitAdds',APIN,ym).then(function(r){ASP=r;drawSplitAdmin()}).catch(function(e){$('ahSplit').innerHTML='<div class="banner warn">'+esc(e.message)+'</div>'})}
 function drawSplitAdmin(){var R=ASP,el=$('ahSplit');if(!el||!R)return;var y=+R.ym.slice(0,4),m=+R.ym.slice(4),n=new Date(y,m,0).getDate(),p2=function(x){return(x<10?'0':'')+x},mn=y+'-'+p2(m)+'-01',mx=y+'-'+p2(m)+'-'+p2(n),SC={};R.staff.forEach(function(s){SC[s.name]=s});
   if(ASPF.ds&&(ASPF.ds<mn||ASPF.ds>mx))ASPF.ds='';
   var h='<div class="gsec" style="--c:#0f766e;--c1:#f0fdfa;margin:0 0 12px"><div class="gsh"><div class="gic">💰</div><div><b>兩頭班津貼：額外加的（'+R.list.length+'）</b><small>臨時的、班表上沒有的兩頭班，可以幫任何人加。匯出 '+m+' 月兩頭班津貼時會一起算（每次 '+R.fee+' 元）；班表上那天已經算到的不會重複算。</small></div></div><div class="gsb">';
-  h+='<div class="grow gcol">'+(R.list.length?R.list.map(function(x){var d=x.ds.split('-').map(Number),s=SC[x.name]||{};return'<div class="spa"><span class="spd">'+d[1]+'/'+d[2]+'（'+WKN[new Date(d[0],d[1]-1,d[2]).getDay()]+'）</span>'+nameChip(x.name,s.bg,s.fg,true)+'<b>'+esc(x.code)+'</b>'+(x.note?'<span class="muted">'+esc(x.note)+'</span>':'')+'<span style="flex:1"></span><small class="muted">'+esc(x.by)+' '+esc(String(x.at).slice(5))+'</small><button class="hx" data-spdel="'+esc(x.ds)+'|'+esc(x.name)+'" title="刪除">✕</button></div>'}).join(''):'<div class="muted">這個月還沒有額外加的。</div>')+'</div>';
-  h+='<div class="grow gcol"><span class="gt"><b>加一筆</b></span><div class="spf"><input type="date" id="spDs" min="'+mn+'" max="'+mx+'" value="'+esc(ASPF.ds)+'"><select id="spNm"><option value="">選人員</option>'+R.staff.map(function(s){return'<option'+(ASPF.name===s.name?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select><input id="spCd" maxlength="20" placeholder="班別（預設：支援）" value="'+esc(ASPF.code)+'"><input id="spNt" maxlength="100" placeholder="備註（選填）" value="'+esc(ASPF.note)+'"><button class="p" id="spAdd" style="width:auto">加上去</button></div></div>';
+  h+='<div class="grow gcol">'+(R.list.length?R.list.map(function(x){var d=x.ds.split('-').map(Number),s=SC[x.name]||{};var on=ASPE&&ASPE.ds===x.ds&&ASPE.name===x.name;return'<div class="spa'+(on?' spon':'')+'"><span class="spd">'+d[1]+'/'+d[2]+'（'+WKN[new Date(d[0],d[1]-1,d[2]).getDay()]+'）</span>'+nameChip(x.name,s.bg,s.fg,true)+'<b>'+esc(x.code)+'</b>'+(x.note?'<span class="muted">'+esc(x.note)+'</span>':'')+'<span style="flex:1"></span><small class="muted">'+esc(x.by)+' '+esc(String(x.at).slice(5))+'</small><button class="hx spe" data-sped="'+esc(x.ds)+'|'+esc(x.name)+'" title="修改">改</button><button class="hx" data-spdel="'+esc(x.ds)+'|'+esc(x.name)+'" title="刪除">✕</button></div>'}).join(''):'<div class="muted">這個月還沒有額外加的。</div>')+'</div>';
+  h+='<div class="grow gcol"><span class="gt"><b>'+(ASPE?'改這筆：'+esc(ASPE.name)+' '+(+ASPE.ds.slice(5,7))+'/'+(+ASPE.ds.slice(8)):'加一筆')+'</b></span><div class="spf"><input type="date" id="spDs" min="'+mn+'" max="'+mx+'" value="'+esc(ASPF.ds)+'"><select id="spNm"><option value="">選人員</option>'+R.staff.map(function(s){return'<option'+(ASPF.name===s.name?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select><input id="spCd" maxlength="20" placeholder="班別（預設：支援）" value="'+esc(ASPF.code)+'"><input id="spNt" maxlength="100" placeholder="備註（選填）" value="'+esc(ASPF.note)+'"><button class="p" id="spAdd" style="width:auto">'+(ASPE?'儲存修改':'加上去')+'</button>'+(ASPE?'<button id="spCx" style="width:auto">取消</button>':'')+'</div></div>';
   el.innerHTML=h+'</div></div>';
   ['spDs','spNm','spCd','spNt'].forEach(function(id,k){$(id).oninput=$(id).onchange=function(){ASPF[['ds','name','code','note'][k]]=this.value}});
   $('spAdd').onclick=function(){var b=this;if(!ASPF.ds){toast('請選日期');return}if(!ASPF.name){toast('請選人員');return}b.disabled=true;
-    call('adminSplitAdd',APIN,ASPF.ds,ASPF.name,ASPF.code,ASPF.note).then(function(r){var d=ASPF.ds.split('-');toast('已加：'+ASPF.name+' '+(+d[1])+'/'+(+d[2])+' 兩頭班');ASP=r;ASPF={ds:'',name:'',code:'',note:''};drawSplitAdmin()}).catch(function(e){b.disabled=false;err(e)})};
+    var E=ASPE,pr=E?call('adminSplitEdit',APIN,E.ds,E.name,ASPF.ds,ASPF.name,ASPF.code,ASPF.note):call('adminSplitAdd',APIN,ASPF.ds,ASPF.name,ASPF.code,ASPF.note);
+    pr.then(function(r){var d=ASPF.ds.split('-');toast((E?'已改：':'已加：')+ASPF.name+' '+(+d[1])+'/'+(+d[2])+' 兩頭班');ASP=r;ASPF={ds:'',name:'',code:'',note:''};ASPE=null;drawSplitAdmin()}).catch(function(e){b.disabled=false;err(e)})};
+  if($('spCx'))$('spCx').onclick=function(){ASPE=null;ASPF={ds:'',name:'',code:'',note:''};drawSplitAdmin()};
+  [].forEach.call(el.querySelectorAll('[data-sped]'),function(b){b.onclick=function(){var p=b.dataset.sped.split('|'),x=R.list.filter(function(z){return z.ds===p[0]&&z.name===p[1]})[0];if(!x)return;ASPE={ds:x.ds,name:x.name};ASPF={ds:x.ds,name:x.name,code:x.code==='支援'?'':x.code,note:x.note||''};drawSplitAdmin();var f=$('spDs');if(f){f.scrollIntoView({block:'center',behavior:'smooth'})}}});
   [].forEach.call(el.querySelectorAll('[data-spdel]'),function(b){b.onclick=function(){var p=b.dataset.spdel.split('|'),d=p[0].split('-');if(!confirm('刪除 '+p[1]+' '+(+d[1])+'/'+(+d[2])+' 的兩頭班津貼？'))return;b.disabled=true;
     call('adminSplitDel',APIN,p[0],p[1]).then(function(r){ASP=r;drawSplitAdmin();toast('已刪除')}).catch(function(e){b.disabled=false;err(e)})}})}
 function drawHoursAdmin(){var R=AH,n=R.days,h='',all=0,allB=0,fill=0,cur=null,d,B=R.bonus||{},hasB=Object.keys(B).length>0,ex=hasB?2:0;
@@ -3384,6 +3388,6 @@ function appDraw(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});if(sessionStorage.getItem('vtoast')){sessionStorage.removeItem('vtoast');setTimeout(function(){try{toast('已更新到最新版')}catch(e){}},1500)}</script>
-<div id="verFt"></div><script>(function(){var GV="195",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
+<div id="verFt"></div><script>(function(){var GV="196",b=String(window.BUILD||''),e=document.getElementById('verFt');if(e&&b.length===12)e.textContent='版本 '+(+b.slice(4,6))+'/'+(+b.slice(6,8))+' '+b.slice(8,10)+':'+b.slice(10,12)+(GV?'（第 '+GV+' 版）':'')})();</script>
 </body>
 </html>
